@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ミライ残高 | PWA 0.6.13</title><meta name="theme-color" content="#124B42"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="ミライ残高"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png?v=0613"><style>
+<title>ミライ残高 | PWA 0.6.11</title><meta name="theme-color" content="#124B42"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="ミライ残高"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png?v=0612"><style>
 :root{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;color:#1b2935;background:#f3f6f8}*{box-sizing:border-box}body{margin:0}header{background:#133d3a;color:white;padding:20px max(20px,calc((100vw - 1080px)/2))}header h1{margin:0;font-size:24px}header small{color:#b9dbd2}main{max-width:1080px;margin:24px auto;padding:0 16px 50px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{background:white;border-radius:16px;padding:20px;box-shadow:0 2px 12px #18384a10;margin-bottom:16px}.card h2{font-size:17px;margin:0 0 14px}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.row>*{min-width:0}label{font-size:13px;color:#52616c;display:block;margin:8px 0 4px}input,select{font:inherit;padding:10px;border:1px solid #ccd7dd;border-radius:9px;background:white;max-width:100%;width:100%}input[type=checkbox]{width:auto}button{font:inherit;border:0;background:#16695d;color:white;border-radius:9px;padding:10px 14px;cursor:pointer}button.secondary{background:#e5eeed;color:#22524b}button.danger{background:#fff0ef;color:#a33329}button:disabled{opacity:.5}.muted{color:#687781;font-size:12px}.hero{background:#133d3a;color:white}.hero .muted{color:#b6d7d0}.number{font-size:32px;font-weight:750;letter-spacing:-1px}.negative{color:#bd3434}.hero .negative{color:#ffc5c5}.smallnum{font-weight:700;font-size:20px}.stat{background:#f4f8f7;padding:12px;border-radius:12px}.form3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.form4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}th,td{text-align:left;padding:11px 8px;border-bottom:1px solid #e9eeee}th{color:#687781;background:#f7faf9}td.num{text-align:right;font-variant-numeric:tabular-nums}th.num{text-align:right}.pill{border-radius:100px;background:#fff3dc;color:#8b5900;font-size:11px;padding:3px 7px}.pill.ok{background:#e0f4e8;color:#246644}.warn{background:#fff5df;border-radius:10px;padding:12px;color:#805b16;font-size:13px}.bar{height:12px;background:#e6eeee;border-radius:10px;overflow:hidden}.bar>div{height:100%;background:#36a68b}.monthline{padding:10px 0;border-bottom:1px solid #eef1f2}.monthline button{padding:4px 9px;font-size:12px}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:10px}details{margin-top:12px}summary{cursor:pointer;color:#14675b;font-weight:600}.note{font-size:12px;color:#667681;line-height:1.7}.toggle{display:flex;gap:8px;align-items:center;font-size:13px}.topnav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.topnav button{background:white;color:#275b53;border:1px solid #cbded9}.topnav button.active{background:#16695d;color:white}.hidden{display:none!important}@media(max-width:720px){.grid,.form3,.form4{grid-template-columns:1fr}.number{font-size:27px}.card{padding:15px}main{margin-top:16px}}
 
 .history-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:12px 0}.history-nav button{font-size:13px}.actual{background:#e0f4e8;color:#246644}.monthline .actual-value{color:#16695d}.history-note{background:#edf7f4;padding:12px;border-radius:10px;color:#21574f;font-size:13px;line-height:1.6}.historical-value{color:#52616c}.period-label{font-weight:650}
@@ -378,6 +378,7 @@ header,main,section,.card,.form3,.form4,.btnrow,.managed-card,.managed-card .man
 .daily-ledger .ledger-quick-actions button{flex:1;min-height:40px;font-size:13px}
 @media(max-width:380px){.daily-ledger .ledger-controls{grid-template-columns:40px minmax(0,1fr) 40px;gap:6px}}
 .daily-ledger #monthSelect{width:auto;max-width:100%;flex:1 1 160px;min-height:46px}
+.daily-ledger #ledgerLastMonth{flex:1 1 160px;min-height:46px;white-space:nowrap}
 @media(max-width:390px){#cards .sectionhead:has(#showAddCard){gap:8px}#showAddCard{min-width:88px;padding:9px 11px}}
 
 /* Ver.0.4.4: compact personal-account-only experience. */
@@ -596,11 +597,6 @@ body.picker-visible{overflow:hidden;touch-action:none}
 #timeline td.timeline-balance-negative{color:#c02f36!important;font-weight:750;background:#fff0f0}
 #timeline tr.timeline-today td.timeline-balance-negative{background:#ffe8e8}
 @media(max-width:520px){#timeline .timeline-period{font-size:9px;padding:2px 5px}}
-
-.section-subheading{margin:22px 0 12px;padding:12px 14px;border-left:4px solid #7ea697;background:#f3f8f5;border-radius:8px}.section-subheading h3{margin:0 0 4px;font-size:16px}.section-subheading p{margin:0;color:#62766f;font-size:12px}
-#timeline .timeline-month-heading td{background:#eaf1ef;color:#31564b;font-weight:750;padding:10px 8px;border-top:2px solid #d6e3de}
-.card-average-toggle{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:12px;color:#48645d}
-.card-average-toggle input{width:16px;height:16px;margin:0}.card-average-detail{display:block;margin-top:3px;color:#62766f;font-size:11px}
 </style></head>
 <script>
 // Safari's home-screen runtime may report zero safe-area insets.
@@ -631,14 +627,14 @@ body.picker-visible{overflow:hidden;touch-action:none}
     <div class="month-picker-actions"><button type="button" id="cancelMonthPicker" class="secondary">キャンセル</button><button type="button" id="confirmMonthPicker">決定</button></div>
   </div>
 </div>
-<header><div class="brand"><img src="./icon-192.png?v=0613" alt=""/><div><strong>ミライ残高</strong><small>残高の未来を、もっと見やすく</small></div></div></header>
+<header><div class="brand"><img src="./icon-192.png?v=0612" alt=""/><div><strong>ミライ残高</strong><small>残高の未来を、もっと見やすく</small></div></div></header>
 <main>
 <div class="calc-guidance hidden" role="note"><strong>金額欄は電卓式で入力できます。</strong> 例：<code>50000+12000</code>、<code>(80000-10000)/2</code>、<code>3000*2</code>。入力中に計算結果を表示し、保存時は金額のみ記録します（1円未満は四捨五入）。</div>
 <nav class="topnav" aria-label="画面切り替え">
 <button type="button" class="active" data-view="dashboard"><span class="navicon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5M9.5 21v-7h5v7"/></svg></span><span>残高</span></button>
-<button type="button" data-view="salaries"><span class="navicon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7 3v4M17 3v4M3.5 10h17M8 14h3M8 17h3M14 14h3"/></svg></span><span>月別・貯金</span></button>
+<button type="button" data-view="salaries"><span class="navicon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7 3v4M17 3v4M3.5 10h17M8 14h3M8 17h3M14 14h3"/></svg></span><span>月別</span></button>
 <button type="button" data-view="cards"><span class="navicon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6 15h4"/></svg></span><span>カード</span></button>
-
+<button type="button" data-view="savings"><span class="navicon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5c-.6-1-1.8-1.5-3.5-1.5-2.2 0-3.2 1.1-3.2 2.4 0 3.5 6.6 1.2 6.6 4.9 0 1.6-1.3 2.7-3.5 2.7-1.6 0-2.9-.6-3.6-1.6M12 5.5v13"/></svg></span><span>貯金</span></button>
 <button type="button" data-view="more"><span class="navicon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg></span><span>その他</span></button>
 </nav>
 <section id="more" class="hidden">
@@ -648,7 +644,7 @@ body.picker-visible{overflow:hidden;touch-action:none}
 
 <button type="button" data-goto="settings"><span class="more-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.5" fill="#e8f4ef"/><circle cx="16" cy="17" r="2.5" fill="#e8f4ef"/></svg></span><span><b>設定</b><small>基準残高・給料日・カード支払日</small></span><span class="chevron">›</span></button>
 <button type="button" data-goto="data"><span class="more-ico">⇩</span><span><b>データ管理</b><small>JSONバックアップ・復元</small></span><span class="chevron">›</span></button>
-</div><p class="more-footer">PWA Ver.0.6.13 ・ オフライン対応</p>
+</div><p class="more-footer">PWA Ver.0.6.12 ・ オフライン対応</p>
 </section>
 <div id="subviewBar" class="hidden"><button id="backToMore" type="button">‹ その他に戻る</button><strong id="subviewLabel"></strong></div>
 <section id="dashboard"><div class="view-heading"><h2>残高予測</h2><p>これからの口座残高をひと目で確認</p></div>
@@ -661,7 +657,7 @@ body.picker-visible{overflow:hidden;touch-action:none}
 <details class="graph-options" id="graphOptions"><summary>グラフの詳細操作・見方</summary><div class="graph-options-body"><div class="chart-jump"><label for="chartJumpMonth">表示したい月へ移動</label><div class="chart-jump-controls"><input type="month" id="chartJumpMonth" aria-label="グラフの年月を指定"><button type="button" class="secondary" id="chartJumpGo">移動</button></div></div>
 <p class="axis-range-note">縦軸は固定表示。横スクロールしても上下に動きません。大きく外れる過去の参考推計はグラフ外として扱います。</p>
 <div class="chart-legend"><span><i class="legend-line actual-line"></i>確定した月末実績</span><span><i class="legend-line" style="border-color:#d49a36"></i>過去の参考推計</span><span><i class="legend-line forecast-line"></i>未来の予測（破線）</span><span class="muted">← 過去　未来 →</span></div>
-<div class="chart-actions"><button id="chartOlder" class="secondary">← 過去へ</button><button type="button" class="secondary" data-goto="salaries">貯金入力へ</button></div><p class="section-note compact-description graph-help">タップで月を選択。横スワイプで移動し、長押ししてなぞると月ごとの残高を確認できます。縦軸は固定されます。</p>
+<div class="chart-actions"><button id="chartOlder" class="secondary">← 過去へ</button><button type="button" class="secondary" data-goto="savings">貯金入力へ</button></div><p class="section-note compact-description graph-help">タップで月を選択。横スワイプで移動し、長押ししてなぞると月ごとの残高を確認できます。縦軸は固定されます。</p>
 </div></details>
 <div id="months" class="monthly-summary"></div></div>
 <div class="history-note" id="baselineInfo" style="margin-bottom:16px" role="status"></div>
@@ -674,32 +670,32 @@ body.picker-visible{overflow:hidden;touch-action:none}
  </div>
  <div id="auditStatus" class="audit-status" role="status"></div>
  <div id="auditItems" class="audit-list"></div>
- <p class="audit-help">平均予測をONにしていない未入力カードは予測上0円です。引落日が翌月になる場合は、その月も明記します。前月分が今月にずれ込む場合は別行で表示します。給与の「平均予測」は未入力と区別します。</p>
+ <p class="audit-help">未入力のカードは予測上0円です。引落日が翌月になる場合は、その月も明記します。前月分が今月にずれ込む場合は別行で表示します。給与の「平均予測」は未入力と区別します。</p>
 </div>
 <div class="card"><div class="sectionhead"><h2>給与の予測設定</h2><button class="secondary" data-goto="salaries">給与を入力</button></div><div class="kpi-grid"><div class="kpi"><div class="muted">過去の手取り平均</div><div id="avgSalary" class="value">—</div></div><div class="kpi"><div class="muted">平均に使った実績</div><div id="avgCount" class="value">—</div></div><div class="kpi"><div class="muted">平均対象期間</div><div id="avgSpan" class="value">—</div></div></div><p id="avgNote" class="inlinehelp"></p></div>
 <div id="alerts" class="warn" style="margin-bottom:16px" role="status"></div>
 <div class="hidden" aria-hidden="true"><div class="card"><div class="sectionhead"><h2>Olive・共通口座の残高予測</h2><button class="secondary" data-goto="shared">共通口座の設定</button></div><div class="grid"><div class="stat"><div class="muted">今月末の共通口座残高</div><div class="smallnum" id="sharedCurrent">未設定</div></div><div class="stat"><div class="muted">来月末の共通口座残高</div><div class="smallnum" id="sharedNext">未設定</div></div></div><p class="inlinehelp" id="sharedHint"></p></div></div>
-<div class="card daily-ledger"><div class="sectionhead"><h2 id="timelineTitle">日付別の残高</h2></div><select id="monthSelect" class="hidden" aria-hidden="true" tabindex="-1"></select><div id="ledgerSummary" class="ledger-summary" aria-live="polite"></div><p class="note">残高欄は同日の入出金をすべて反映した日末残高です。同じ日に複数の明細がある場合、最後の行に表示します。実際の振込・引落時刻は判定できません。</p><div class="tablewrap"><table><thead><tr><th>日付</th><th>内容</th><th>状態</th><th class="num">増減</th><th class="num">日末残高</th></tr></thead><tbody id="timeline"></tbody></table></div></div>
+<div class="card daily-ledger"><div class="sectionhead"><h2 id="timelineTitle">日付別の残高</h2></div><div class="ledger-controls"><button id="ledgerPrevMonth" type="button" class="ledger-step" aria-label="前の月">‹</button><select id="monthSelect" aria-label="明細を表示する月"></select><button id="ledgerNextMonth" type="button" class="ledger-step" aria-label="次の月">›</button></div><div class="ledger-quick-actions"><button id="ledgerCurrentMonth" type="button" class="secondary">今月</button><button id="ledgerLastMonth" type="button" class="secondary">最後の入出金月へ</button></div><div id="ledgerSummary" class="ledger-summary" aria-live="polite"></div><p class="note">残高欄は同日の入出金をすべて反映した日末残高です。同じ日に複数の明細がある場合、最後の行に表示します。実際の振込・引落時刻は判定できません。</p><div class="tablewrap"><table><thead><tr><th>日付</th><th>内容</th><th>状態</th><th class="num">増減</th><th class="num">日末残高</th></tr></thead><tbody id="timeline"></tbody></table></div></div>
 </section>
 <section id="shared" class="hidden legacy-shared" aria-hidden="true">
 <div class="card"><h2>共通口座の設定</h2><p class="section-note compact-description">Oliveには「本人負担額を入力」と「カード請求総額から計算」の2方式があります。本人負担額を入力した場合、メイン口座からはその金額だけを差し引きます。共通口座全体の残高は請求総額が不明なため算出できません。本人負担分のみをメイン口座に計上し、共通口座への入金や妻の入金は記録しません。</p>
 <div class="form3"><div><label for="sharedBalance">開始日時点の共通口座残高（円・任意）</label><input type="text" id="sharedBalance" placeholder="未設定のままでも可" inputmode="decimal" autocomplete="off" data-money="sharedBalance"></div><div style="align-self:end"><button id="saveSharedSettings">共通口座の設定を保存</button></div></div><p class="inlinehelp compact-description">このアプリではOliveの本人負担分のみをメイン口座の出金として計上します。共通口座への入金・妻の入金・請求総額の引き落としは記録しません。</p></div>
 <div class="card"><h2>月別のOlive精算</h2><p class="section-note compact-description">Oliveは折半後の本人負担額を入力してください。メイン口座には入力した本人負担額のみを計上します。</p><div class="tablewrap"><table><thead><tr><th>引落月</th><th class="num">Olive登録額</th><th class="num">本人負担</th><th class="num">妻負担</th><th>区分</th></tr></thead><tbody id="sharedRows"></tbody></table></div></div>
 <div class="card"><div class="sectionhead"><h2>共通口座の入出金</h2><select id="sharedMonth" aria-label="共通口座の明細月" style="width:165px"></select></div><div class="tablewrap"><table><thead><tr><th>日付</th><th>内容</th><th class="num">増減</th><th class="num">残高</th></tr></thead><tbody id="sharedTimeline"></tbody></table></div><p class="inlinehelp compact-description">※共通口座の入出金は残高予測に含めません。Oliveは本人負担分のみをメイン口座に計上します。</p></div></section>
-<section id="salaries" class="hidden"><div class="view-heading"><h2>月別・貯金</h2><p>給与・月末残高・貯金実績をまとめて管理</p></div>
+<section id="savings" class="hidden"><div class="view-heading"><h2>貯金履歴</h2><p>月ごとの実績を見直す</p></div><div class="card"><h2>月末の貯金残高を記録</h2><p class="section-note compact-description">過去の月末残高を実績として登録できます。実績値は過去の逆算の基準になり、後続の予測にも反映します。未来の「見込み」はメモとして保存しますが、入出金からの予測残高を上書きしません。共通口座を含めないメイン口座の金額を入力してください。</p><div class="form3"><div><label for="savingMonthButton">対象月</label><div class="month-chooser" data-month-chooser="savingMonth"><button type="button" class="month-step" data-month-step="-1" aria-label="前の月">‹</button><input type="month" id="savingMonth" class="month-source" aria-hidden="true" tabindex="-1"><button type="button" class="month-display" id="savingMonthButton" data-pick-month="savingMonth" aria-label="年月を選択">年月を選択 <span aria-hidden="true">▾</span></button><button type="button" class="month-step" data-month-step="1" aria-label="次の月">›</button></div></div><div><label for="savingAmount">月末の貯金残高（円）</label><input type="text" id="savingAmount" placeholder="例: 102288" inputmode="decimal" autocomplete="off" data-money="savingAmount"></div><div><label for="savingStatus">区分</label><select id="savingStatus"><option value="actual">実績（確定）</option><option value="estimate">見込み（手入力）</option></select></div></div><div class="forecast-snapshot" id="forecastSnapshotPanel">
+  <div class="forecast-snapshot-head"><strong>予測と実績の比較</strong><span class="muted">対象月の予測を事前に保存</span></div>
+  <div id="forecastSnapshotInfo" class="forecast-snapshot-info" role="status">対象月を選ぶと予測を確認できます。</div>
+  <button id="recordForecast" type="button" class="secondary">この月の予測を記録</button>
+  <p class="inlinehelp">予測はボタンを押した時点の値を保存します。月末実績を登録すると差額を表示します。過去の予測を後から生成することはありません。</p>
+</div>
+<div class="btnrow" style="margin-top:14px"><button id="saveSaving">この月の貯金残高を保存</button><span class="muted">同じ月は上書き保存します</span></div><div class="history-note" style="margin-top:14px">確定した月末実績は「基準点」として使用します。過去の未記録期間は実績ではなく「参考推計」と表示し、記録が全くない区間を実際の貯金実績として見せません。未来の見込みは参考メモで、予測計算を上書きしません。</div></div><div class="card"><h2>登録した貯金残高の履歴</h2><div class="tablewrap"><table><thead><tr><th>対象月</th><th>区分</th><th class="num">月末貯金額</th><th>予測との差</th><th>操作</th></tr></thead><tbody id="savingRows"></tbody></table></div></div></section>
+<section id="salaries" class="hidden"><div class="view-heading"><h2>月別入力</h2><p>確定した給与を記録し、未来の残高に反映</p></div>
 <div class="card"><h2>毎月の手取り給与を登録</h2><p class="section-note compact-description">給与が分かった月だけ入力します。未来の未入力月は、<b>過去に支給済みの確定給与の平均</b>で自動予測。ボーナスは「臨時入出金」に登録してください。</p>
 <div class="form3"><div><label for="salaryMonthButton">給与の支給月</label><div class="month-chooser" data-month-chooser="salaryMonth"><button type="button" class="month-step" data-month-step="-1" aria-label="前の月">‹</button><input type="month" id="salaryMonth" class="month-source" aria-hidden="true" tabindex="-1"><button type="button" class="month-display" id="salaryMonthButton" data-pick-month="salaryMonth" aria-label="年月を選択">年月を選択 <span aria-hidden="true">▾</span></button><button type="button" class="month-step" data-month-step="1" aria-label="次の月">›</button></div></div><div><label for="salaryAmount">手取り金額（円）</label><input type="text" id="salaryAmount" placeholder="例: 254000" inputmode="decimal" autocomplete="off" data-money="salaryAmount"></div><div><label for="salaryStatus">金額の状態</label><select id="salaryStatus"><option value="confirmed">確定（実績）</option><option value="estimated">未確定（手入力の見込み）</option></select></div></div>
 <div class="btnrow" style="margin-top:14px"><button id="saveSalary">この月の給与を保存</button><span class="muted">同じ月を再保存すると上書きします</span></div><p class="inlinehelp">カード請求額は「カード」画面から登録・編集してください。</p>
 </div>
 <div class="card"><h2>未来の給与の予測方法</h2><label for="averageWindow">平均に使う過去の確定給与</label><select id="averageWindow" class="compact"><option value="3">直近3件</option><option value="6">直近6件</option><option value="all">全件</option></select><p class="inlinehelp compact-description">平均の対象は計算開始日までに給料日が過ぎている「確定」登録だけです。登録が1〜2件ならその件数で平均し、0件なら予測給与を計算に入れず「未入力」と警告します。</p><div id="salaryAvgDetail" class="callout"></div></div>
 <div class="card"><h2>月ごとの給与一覧</h2><p class="section-note compact-description">「平均予測」は明細に反映されますが、実額を保存すると自動で置き換わります。給料日が開始日以前の月は、既に開始残高に反映済みとして二重計上しません。</p><div class="tablewrap"><table><thead><tr><th>支給月</th><th>金額の区分</th><th class="num">手取り給与</th><th></th></tr></thead><tbody id="salaryRows"></tbody></table></div></div>
-<div class="section-subheading"><h3>貯金・月末残高</h3><p>月末残高の実績・見込みと予測との差を管理</p></div><div class="card"><h2>月末の貯金残高を記録</h2><p class="section-note compact-description">過去の月末残高を実績として登録できます。実績値は過去の逆算の基準になり、後続の予測にも反映します。未来の「見込み」はメモとして保存しますが、入出金からの予測残高を上書きしません。共通口座を含めないメイン口座の金額を入力してください。</p><div class="form3"><div><label for="savingMonthButton">対象月</label><div class="month-chooser" data-month-chooser="savingMonth"><button type="button" class="month-step" data-month-step="-1" aria-label="前の月">‹</button><input type="month" id="savingMonth" class="month-source" aria-hidden="true" tabindex="-1"><button type="button" class="month-display" id="savingMonthButton" data-pick-month="savingMonth" aria-label="年月を選択">年月を選択 <span aria-hidden="true">▾</span></button><button type="button" class="month-step" data-month-step="1" aria-label="次の月">›</button></div></div><div><label for="savingAmount">月末の貯金残高（円）</label><input type="text" id="savingAmount" placeholder="例: 102288" inputmode="decimal" autocomplete="off" data-money="savingAmount"></div><div><label for="savingStatus">区分</label><select id="savingStatus"><option value="actual">実績（確定）</option><option value="estimate">見込み（手入力）</option></select></div></div><div class="forecast-snapshot" id="forecastSnapshotPanel">
-  <div class="forecast-snapshot-head"><strong>予測と実績の比較</strong><span class="muted">対象月の予測を事前に保存</span></div>
-  <div id="forecastSnapshotInfo" class="forecast-snapshot-info" role="status">対象月を選ぶと予測を確認できます。</div>
-  <button id="recordForecast" type="button" class="secondary">この月の予測を記録</button>
-  <p class="inlinehelp">予測はボタンを押した時点の値を保存します。月末実績を登録すると差額を表示します。過去の予測を後から生成することはありません。</p>
-</div>
-<div class="btnrow" style="margin-top:14px"><button id="saveSaving">この月の貯金残高を保存</button><span class="muted">同じ月は上書き保存します</span></div><div class="history-note" style="margin-top:14px">確定した月末実績は「基準点」として使用します。過去の未記録期間は実績ではなく「参考推計」と表示し、記録が全くない区間を実際の貯金実績として見せません。未来の見込みは参考メモで、予測計算を上書きしません。</div></div><div class="card"><h2>登録した貯金残高の履歴</h2><div class="tablewrap"><table><thead><tr><th>対象月</th><th>区分</th><th class="num">月末貯金額</th><th>予測との差</th><th>操作</th></tr></thead><tbody id="savingRows"></tbody></table></div></div>
 </section>
 <section id="cards" class="hidden"><div class="view-heading"><h2>カード</h2></div>
 <div class="card"><div class="sectionhead"><h2>カード管理</h2><button type="button" id="showAddCard" class="secondary">＋ 追加</button></div>
@@ -709,7 +705,7 @@ body.picker-visible{overflow:hidden;touch-action:none}
 <button type="button" id="applyCardDuePreset" class="secondary">以前の利用設定（日付）を反映</button>
 <small>Olive 26日・Amex 10日・ENEOS 2日・PayPay 27日・三井住友 26日。実行前に確認します。カード請求額は変更しません。</small>
 </div>
-<div id="managedCards" class="card-list"></div><p class="inlinehelp">平均予測をONにすると、請求額未入力の未来月に限り、直近3件の「確定」請求額の平均を仮計上します。手入力した請求額が常に優先されます。Oliveも本人負担額の履歴を使います。</p>
+<div id="managedCards" class="card-list"></div>
 <div id="cardEditor" class="hidden" style="margin-top:16px"><h3 id="cardEditorTitle">カードを追加</h3>
 <label for="cardManageName">カード名</label><input id="cardManageName" maxlength="40" placeholder="例: 新しいカード" autocomplete="off">
 <label for="cardIssuer">カード会社（引落日候補の参考）</label><select id="cardIssuer"><option value="other">その他</option><option value="smbc">三井住友カード</option><option value="olive">Olive</option><option value="amex">American Express</option><option value="eneos">ENEOS</option><option value="paypay">PayPayカード</option></select>
@@ -717,8 +713,7 @@ body.picker-visible{overflow:hidden;touch-action:none}
 <div class="btnrow" style="margin-top:14px"><button type="button" id="saveManagedCard">保存</button><button type="button" id="cancelManagedCard" class="secondary">キャンセル</button></div></div></div><div class="card card-entry-form" id="cardEntryForm"><h2>カード請求額の登録</h2><p class="note">引落日が土日・祝日・銀行休業日に当たる場合、翌銀行営業日に調整します（2026・2027年の祝日を収録）。カード一覧に実際の計算日を表示します。</p><p class="note">現時点の請求予定額を入力し、確定後に上書きできます。Oliveは折半済みの本人負担額を入力してください。アプリ内で再度折半しません。未入力と0円は区別します。</p><div class="form4"><div><label>対象月（引落月）</label><div class="month-chooser" data-month-chooser="cardMonth"><button type="button" class="month-step" data-month-step="-1" aria-label="前の月">‹</button><input type="month" id="cardMonth" class="month-source" aria-hidden="true" tabindex="-1"><button type="button" class="month-display" id="cardMonthButton" data-pick-month="cardMonth" aria-label="年月を選択">年月を選択 <span aria-hidden="true">▾</span></button><button type="button" class="month-step" data-month-step="1" aria-label="次の月">›</button></div></div><div><label>カード</label><select id="cardName"></select></div><div><label for="cardAmount" id="cardAmountLabel">請求予定額（円）</label><input type="text" id="cardAmount" placeholder="例: 70000" inputmode="decimal" autocomplete="off" data-money="cardAmount"></div><div><label>状態</label><select id="cardStatus"><option value="estimated">未確定</option><option value="confirmed">確定</option></select></div></div><div id="oliveBreakdown" class="callout hidden" aria-hidden="true" style="display:none!important"><strong>Oliveの金額の入力方式</strong><label for="oliveAmountMode">この欄に入力した金額は？</label><select id="oliveAmountMode"><option value="personal">すでに折半した本人負担額（推奨・従来どおり）</option><option value="total">共通カードの請求総額（内訳から負担額を計算）</option></select><p class="inlinehelp" id="oliveModeHelp"></p><div id="oliveBreakdownInputs"><div class="form3"><div><label for="oliveAhamo">ahamo：本人が全額負担（円）</label><input id="oliveAhamo" type="text" placeholder="未入力＝未配分" inputmode="decimal" autocomplete="off" data-money="oliveAhamo"></div><div><label for="oliveWife">妻が全額負担する額（円）</label><input id="oliveWife" type="text" value="0" inputmode="decimal" autocomplete="off" data-money="oliveWife"></div><div><label>折半対象額</label><div class="smallnum" id="oliveSharedAmount">—</div></div></div><p class="inlinehelp compact-description">ドコモ光などは折半対象に含めます。ahamo以外に個人負担があればそれぞれの欄へ入力してください。残額を半分ずつ負担します。</p></div></div>
 <div class="btnrow" style="margin-top:12px"><button id="saveCard">この月の請求額を保存</button><span class="muted">同じ月・カードを再保存すると上書き</span></div></div><div class="card"><h2>登録済みのカード請求</h2><div class="tablewrap"><table><thead><tr><th>引落月</th><th>カード</th><th>引落日</th><th>状態</th><th class="num">請求額</th><th>個人負担</th><th></th></tr></thead><tbody id="cardRows"></tbody></table></div></div></section>
 <section id="events" class="hidden"><div class="card"><h2>臨時の入出金を追加</h2><p class="note">ボーナス、指輪代金、旅行費などはこちら。給与の平均にボーナスは含まれません。</p><div class="form4"><div><label>日付</label><div class="date-chooser"><input type="date" id="eventDate"><button type="button" class="secondary open-date" data-open-date="eventDate" aria-label="日付をカレンダーから選択">カレンダー</button></div></div><div><label>内容</label><input id="eventTitle" placeholder="例: ボーナス、旅行、指輪"></div><div><label>金額（円）</label><input type="text" id="eventAmount" inputmode="decimal" autocomplete="off" data-money="eventAmount"></div><div><label>種類</label><select id="eventKind"><option value="expense">支出</option><option value="income">収入</option></select></div></div><button id="addEvent" style="margin-top:12px">予定を追加</button></div><div class="card"><h2>登録済みの臨時入出金</h2><div class="tablewrap"><table><thead><tr><th>日付</th><th>内容</th><th>種類</th><th class="num">金額</th><th></th></tr></thead><tbody id="eventRows"></tbody></table></div></div></section>
-<section id="settings" class="hidden"><div class="card"><h2>残高・給料日の設定</h2><div class="form3"><div><label>残高の基準日</label><div class="date-chooser"><input type="date" id="baseDate"><button type="button" class="secondary open-date" data-open-date="baseDate" aria-label="基準日をカレンダーから選択">カレンダー</button></div></div><div><label>基準日時点の残高（円）</label><input type="text" id="balance" inputmode="decimal" autocomplete="off" data-money="balance"></div><div><label>給料日（1〜31）</label><input type="number" min="1" max="31" id="salaryDay"></div></div><p class="note">基準日の残高は、その日までの給与・引き落としを反映した金額を設定してください。過去の履歴は参考推計です。</p><p class="note">開始残高には計算開始日までの入出金が反映済みとします。同日の入出金は二重計上防止のため除外します。31日など存在しない日は月末に調整します。給与は「給与入力」から月ごとに登録します。</p><div class="row" style="margin:10px 0"><div><label for="baseStatus">基準残高の状態</label><select id="baseStatus"><option value="estimate">見込み（まだ月末になっていない・未照合）</option><option value="actual">実績（銀行残高と照合済み）</option></select></div><button type="button" id="useNovAnchor" class="secondary">基準日を本日に設定</button></div><p class="inlinehelp compact-description">基準日を変更する際は、既に反映済みの給与・カード・臨時収支を再加算しないようご注意ください。「基準日を本日に設定」でも登録済みの給与・カード情報は消えません。新しい基準残高は必ず本日の実残高を入力してください。</p><button id="saveSettings">設定を保存</button></div></section>
-<section id="data" class="hidden"><div class="view-heading"><h2>データ管理</h2><p>バックアップ・復元・保存データの点検</p></div><div class="card"><h2>データのバックアップ</h2><p class="note">データはこのブラウザに保存されますが、ファイルを移動したりブラウザのデータを消したりすると引き継げない場合があります。旧版から移す場合は旧版の「JSONでバックアップ」から書き出して、こちらで読み込んでください。新規データは0円から始まります。iPhone版のJSONバックアップを読み込むか、正しい残高を設定してください。旧版のJSONを復元すると、その旧版に記録されていた基準日・残高が優先されます。違っていたら設定画面で変更してください。外部同期はありません。</p><div class="row"><button id="export">JSONでバックアップ</button><label style="margin:0"><span class="muted">バックアップを復元：</span><input type="file" id="import" accept=".json,application/json" style="max-width:250px"></label><button class="danger" id="reset">全データを初期化</button></div>
+<section id="settings" class="hidden"><div class="card"><h2>残高・給料日の設定</h2><div class="form3"><div><label>残高の基準日</label><div class="date-chooser"><input type="date" id="baseDate"><button type="button" class="secondary open-date" data-open-date="baseDate" aria-label="基準日をカレンダーから選択">カレンダー</button></div></div><div><label>基準日時点の残高（円）</label><input type="text" id="balance" inputmode="decimal" autocomplete="off" data-money="balance"></div><div><label>給料日（1〜31）</label><input type="number" min="1" max="31" id="salaryDay"></div></div><p class="note">基準日の残高は、その日までの給与・引き落としを反映した金額を設定してください。過去の履歴は参考推計です。</p><p class="note">開始残高には計算開始日までの入出金が反映済みとします。同日の入出金は二重計上防止のため除外します。31日など存在しない日は月末に調整します。給与は「給与入力」から月ごとに登録します。</p><div class="row" style="margin:10px 0"><div><label for="baseStatus">基準残高の状態</label><select id="baseStatus"><option value="estimate">見込み（まだ月末になっていない・未照合）</option><option value="actual">実績（銀行残高と照合済み）</option></select></div><button type="button" id="useNovAnchor" class="secondary">基準日を本日に設定</button></div><p class="inlinehelp compact-description">基準日を変更する際は、既に反映済みの給与・カード・臨時収支を再加算しないようご注意ください。「基準日を本日に設定」でも登録済みの給与・カード情報は消えません。新しい基準残高は必ず本日の実残高を入力してください。</p><button id="saveSettings">設定を保存</button></div><div class="card"><h2>データのバックアップ</h2><p class="note">データはこのブラウザに保存されますが、ファイルを移動したりブラウザのデータを消したりすると引き継げない場合があります。旧版から移す場合は旧版の「JSONでバックアップ」から書き出して、こちらで読み込んでください。新規データは0円から始まります。iPhone版のJSONバックアップを読み込むか、正しい残高を設定してください。旧版のJSONを復元すると、その旧版に記録されていた基準日・残高が優先されます。違っていたら設定画面で変更してください。外部同期はありません。</p><div class="row"><button id="export">JSONでバックアップ</button><label style="margin:0"><span class="muted">バックアップを復元：</span><input type="file" id="import" accept=".json,application/json" style="max-width:250px"></label><button class="danger" id="reset">全データを初期化</button></div>
 <div class="restore-box" id="dataHealthBox"><strong>データの点検</strong>
 <p class="section-note">入力された給与・請求額などが正しい形式で保存されているか確認できます。内容は変更しません。</p>
 <button type="button" id="checkDataIntegrity" class="secondary">保存データを点検</button>
@@ -732,7 +727,7 @@ body.picker-visible{overflow:hidden;touch-action:none}
 <label for="jsonPaste">バックアップのJSON全文</label><textarea id="jsonPaste" spellcheck="false" placeholder='{ "baseDate": "2026-11-25", ... }'></textarea>
 <button type="button" id="restorePaste" class="secondary">貼り付けたJSONを確認して復元</button>
 </details></div></div></section>
-<footer class="note">PWA Ver.0.6.13｜端末内保存・銀行連携なし。データは自動同期されません。定期的にJSONバックアップを保存してください。</footer>
+<footer class="note">PWA Ver.0.6.12｜端末内保存・銀行連携なし。データは自動同期されません。定期的にJSONバックアップを保存してください。</footer>
 </main>
 <script>
 "use strict";
@@ -778,7 +773,7 @@ const isMonth=s=>typeof s==='string'&&/^\d{4}-(0[1-9]|1[0-2])$/.test(s);
 const isDate=s=>typeof s==='string'&&/^\d{4}-(0[1-9]|1[0-2])-([0-2]\d|3[01])$/.test(s)&&!Number.isNaN(Date.parse(s+'T00:00:00'))&&dateString(new Date(s+'T00:00:00'))===s;
 const validAmount=v=>v!==''&&v!==null&&v!==undefined&&Number.isFinite(Number(v))&&Number(v)>=0&&Number.isInteger(Number(v))&&Number(v)<=1e12;
 const validDay=v=>Number.isInteger(Number(v))&&Number(v)>=1&&Number(v)<=31;
-const defaults=()=>({baseDate:dateString(new Date()),balance:0,baseStatus:'estimate',salaryDay:25,horizon:12,averageWindow:'3',salaryEntries:{},savings:{},forecastChecks:{},sharedBalance:null,transferLead:0,cards:[{id:'olive',name:'Olive',day:26,averageEnabled:false},{id:'amex',name:'Amex',day:10,averageEnabled:false},{id:'eneos',name:'ENEOS',day:2,averageEnabled:false},{id:'paypay',name:'PayPay',day:27,averageEnabled:false},{id:'smbc',name:'三井住友',day:26,averageEnabled:false}],bills:{},events:[]});
+const defaults=()=>({baseDate:dateString(new Date()),balance:0,baseStatus:'estimate',salaryDay:25,horizon:12,averageWindow:'3',salaryEntries:{},savings:{},forecastChecks:{},sharedBalance:null,transferLead:0,cards:[{id:'olive',name:'Olive',day:26},{id:'amex',name:'Amex',day:10},{id:'eneos',name:'ENEOS',day:2},{id:'paypay',name:'PayPay',day:27},{id:'smbc',name:'三井住友',day:26}],bills:{},events:[]});
 function monthPlus(month,i){let [y,m]=month.split('-').map(Number);const idx=y*12+(m-1)+i;return `${Math.floor(idx/12)}-${pad(idx%12+1)}`}
 function monthDistance(a,b){const [y,m]=a.split('-').map(Number),[yy,mm]=b.split('-').map(Number);return (yy-y)*12+mm-m}
 function dayInMonth(month,day){let [y,m]=month.split('-').map(Number);return `${month}-${pad(Math.min(Number(day),new Date(y,m,0).getDate()))}`}
@@ -812,7 +807,7 @@ function nextJapaneseBankBusinessDay(date) {
   return iso(d);
 }
 
-function migrate(x){let s=defaults();if(x&&typeof x==='object'){s.baseStatus=(x.baseStatus==='estimate'||x.baseStatus==='actual')?x.baseStatus:'actual';for(let prop of ['baseDate','balance','baseStatus','salaryDay','horizon','cards','bills','events','averageWindow','salaryEntries','savings','forecastChecks','sharedBalance'])if(Object.prototype.hasOwnProperty.call(x,prop))s[prop]=x[prop];s.transferLead=0;if(Array.isArray(s.cards)){const olive=s.cards.find(c=>c&&c.id==='olive');if(olive)olive.day=26;for(const c of s.cards)if(typeof c.averageEnabled!=='boolean')c.averageEnabled=false}for(const [key,b] of Object.entries(s.bills||{})){if(key.endsWith('|olive')&&b&&typeof b==='object'&&!b.mode)b.mode=(b.ahamo!==null&&b.ahamo!==undefined)?'total':'personal'}if(!x.salaryEntries&&validAmount(x.salary)&&Number(x.salary)>0){let month=isDate(x.baseDate)?x.baseDate.slice(0,7):currentMonth;s.salaryEntries={[month]:{amount:Number(x.salary),status:'estimated',migrated:true}}}}return s}
+function migrate(x){let s=defaults();if(x&&typeof x==='object'){s.baseStatus=(x.baseStatus==='estimate'||x.baseStatus==='actual')?x.baseStatus:'actual';for(let prop of ['baseDate','balance','baseStatus','salaryDay','horizon','cards','bills','events','averageWindow','salaryEntries','savings','forecastChecks','sharedBalance'])if(Object.prototype.hasOwnProperty.call(x,prop))s[prop]=x[prop];s.transferLead=0;if(Array.isArray(s.cards)){const olive=s.cards.find(c=>c&&c.id==='olive');if(olive)olive.day=26}for(const [key,b] of Object.entries(s.bills||{})){if(key.endsWith('|olive')&&b&&typeof b==='object'&&!b.mode)b.mode=(b.ahamo!==null&&b.ahamo!==undefined)?'total':'personal'}if(!x.salaryEntries&&validAmount(x.salary)&&Number(x.salary)>0){let month=isDate(x.baseDate)?x.baseDate.slice(0,7):currentMonth;s.salaryEntries={[month]:{amount:Number(x.salary),status:'estimated',migrated:true}}}}return s}
 function validState(x){return !!(x&&isDate(x.baseDate)&&Number.isFinite(Number(x.balance))&&Math.abs(Number(x.balance))<=1e12&&['estimate','actual'].includes(x.baseStatus)&&validDay(x.salaryDay)&&[3,6,12].includes(Number(x.horizon))&&['3','6','all'].includes(String(x.averageWindow))&&x.savings&&typeof x.savings==='object'&&!Array.isArray(x.savings)&&Object.entries(x.savings).every(([m,e])=>isMonth(m)&&e&&Number.isFinite(Number(e.amount))&&Number.isInteger(Number(e.amount))&&Math.abs(Number(e.amount))<=1e12&&['actual','estimate'].includes(e.status))&&x.forecastChecks&&typeof x.forecastChecks==='object'&&!Array.isArray(x.forecastChecks)&&Object.entries(x.forecastChecks).every(([m,e])=>isMonth(m)&&e&&Number.isSafeInteger(e.amount)&&Math.abs(e.amount)<=1e12&&isDate(e.recordedAt))&&x.salaryEntries&&typeof x.salaryEntries==='object'&&!Array.isArray(x.salaryEntries)&&Object.entries(x.salaryEntries).every(([m,e])=>isMonth(m)&&e&&validAmount(e.amount)&&['confirmed','estimated'].includes(e.status))&&(x.sharedBalance===null||(Number.isInteger(Number(x.sharedBalance))&&Math.abs(Number(x.sharedBalance))<=1e12))&&[0,1,3,7].includes(Number(x.transferLead))&&Array.isArray(x.cards)&&x.cards.every(c=>c&&typeof c.id==='string'&&typeof c.name==='string'&&validDay(c.day))&&x.bills&&typeof x.bills==='object'&&!Array.isArray(x.bills)&&Object.values(x.bills).every(b=>b&&validAmount(b.amount)&&['estimated','confirmed'].includes(b.status)&&(b.ahamo===undefined||b.ahamo===null||validAmount(b.ahamo))&&(b.wifeOnly===undefined||validAmount(b.wifeOnly))&&(!b.mode||['personal','total'].includes(b.mode)))&&Array.isArray(x.events)&&x.events.every(e=>e&&typeof e.id==='string'&&isDate(e.date)&&typeof e.title==='string'&&validAmount(e.amount)&&['income','expense'].includes(e.type)))}
 // Preserve a single last-known-good snapshot locally for recovery from a damaged main record.
 // This is not an off-device backup; JSON exports remain necessary.
@@ -850,7 +845,6 @@ function persist(){
  }
 }
 function historicalEntries(){return Object.entries(state.salaryEntries).filter(([month,e])=>e.status==='confirmed'&&dayInMonth(month,state.salaryDay)<=state.baseDate).sort((a,b)=>a[0].localeCompare(b[0]))}
-function cardBillAverage(cardId,beforeMonth){const records=Object.entries(state.bills).filter(([key,b])=>{const [m,id]=key.split('|');const card=state.cards.find(c=>c.id===cardId);return id===cardId&&m<beforeMonth&&b.status==='confirmed'&&card&&nextJapaneseBankBusinessDay(dayInMonth(m,card.day))<=state.baseDate}).sort((a,b)=>a[0].localeCompare(b[0])).slice(-3);if(!records.length)return null;const values=records.map(([key,b])=>{const id=key.split('|')[1];return id==='olive'?sharedSplit(b).mine:Number(b.amount)});return {amount:Math.round(values.reduce((a,b)=>a+b,0)/values.length),used:values.length,months:records.map(([key])=>key.split('|')[0])};}
 function salaryAverage(){let records=historicalEntries();let limit=state.averageWindow==='all'?records.length:Number(state.averageWindow);let selected=records.slice(-limit);return {amount:selected.length?Math.round(selected.reduce((sum,[,s])=>sum+Number(s.amount),0)/selected.length):null,used:selected.length,total:records.length,months:selected.map(([m])=>m)}}
 function getSalary(month,avg){let manual=state.salaryEntries[month];if(manual)return {amount:Number(manual.amount),status:manual.status==='confirmed'?'salary-confirmed':'salary-estimated'};
 if(avg.amount!==null)return {amount:avg.amount,status:'salary-average'};
@@ -889,7 +883,6 @@ function computeBalanceForecast(){
  const latestMonths=[autoForecastEnd,state.baseDate.slice(0,7),
    ...Object.keys(state.salaryEntries).filter(isMonth),
    ...state.events.filter(e=>isDate(e.date)).map(e=>e.date.slice(0,7))];
- for(const card of state.cards.filter(c=>c.averageEnabled)){if(cardBillAverage(card.id,autoForecastEnd)){const due=nextJapaneseBankBusinessDay(dayInMonth(autoForecastEnd,card.day));latestMonths.push(due.slice(0,7));}}
  for(const key of Object.keys(state.bills)){
    const [month,id]=key.split('|');
    if(!isMonth(month))continue;
@@ -915,16 +908,15 @@ function computeBalanceForecast(){
   if(salaryDate<=state.baseDate){if(entry)add({date:salaryDate,title:'給与（手取り）',amount:entry.amount,type:'income',status:entry.status==='confirmed'?'salary-confirmed':'salary-estimated'});}
   else if(salaryDate<=lastDate&&(month<=autoForecastEnd||entry)){const sal=entry?{amount:Number(entry.amount),status:entry.status==='confirmed'?'salary-confirmed':'salary-estimated'}:getSalary(month,avg);if(sal.status==='salary-missing'){if(month<=autoForecastEnd)missingSalaries.push(month)}else add({date:salaryDate,title:'給与（手取り）',amount:sal.amount,type:'income',status:sal.status});}
   for(const card of state.cards){
-   let bill=state.bills[month+'|'+card.id],average=null,fromAverage=false;
-   if(!bill&&card.averageEnabled&&month<=autoForecastEnd&&dayInMonth(month,card.day)>state.baseDate){average=cardBillAverage(card.id,month);if(average){bill={amount:average.amount,status:'estimated',mode:card.id==='olive'?'personal':undefined};fromAverage=true;}}
-   if(!bill)continue;
+   const bill=state.bills[month+'|'+card.id];if(!bill)continue;
    const due=nextJapaneseBankBusinessDay(dayInMonth(month,card.day));if(card.id==='olive'||card.issuer==='olive'){
     const parts=sharedSplit(bill),transferDate=due;
     if(!parts.complete)unallocated.push(month);
-    const status=fromAverage?'card-average':!parts.complete?'unallocated':bill.status;
-    add({date:transferDate,title:fromAverage?'Olive・本人負担分（平均予測）':parts.mode==='personal'?'Olive・折半済み本人負担額':'Olive・本人負担分の振替',amount:parts.mine,type:'expense',status,sourceMonth:month});
+    const status=!parts.complete?'unallocated':bill.status;
+    add({date:transferDate,title:parts.mode==='personal'?'Olive・折半済み本人負担額':'Olive・本人負担分の振替',amount:parts.mine,type:'expense',status,sourceMonth:month});
+    // メイン口座では本人負担分のみを計上する。共通口座への入金や妻の入金、請求総額の引落は計上しない。
     if(parts.unknownTotal){unknownOliveDates.push(due);}
-   }else add({date:due,title:fromAverage?card.name+'（平均予測）':card.name,amount:bill.amount,type:'expense',status:fromAverage?'card-average':bill.status,sourceMonth:month});
+   }else add({date:due,title:card.name,amount:bill.amount,type:'expense',status:bill.status,sourceMonth:month});
   }
  }
  for(const e of state.events)if(e.date>=firstMonth+'-01'&&e.date<=lastDate)add({...e,status:'oneoff'});
@@ -984,7 +976,7 @@ function computeBalanceForecast(){
    else dailyBalances.push({date:end,balance:running});
    if(running<min){min=running;minDate=end}
   }
-  const missing=month<=autoForecastEnd?state.cards.filter(c=>!c.archived&&nextJapaneseBankBusinessDay(dayInMonth(month,c.day))>state.baseDate&&!state.bills[month+'|'+c.id]&&!(c.averageEnabled&&cardBillAverage(c.id,month))).map(c=>c.name):[];
+  const missing=month<=autoForecastEnd?state.cards.filter(c=>!c.archived&&nextJapaneseBankBusinessDay(dayInMonth(month,c.day))>state.baseDate&&!state.bills[month+'|'+c.id]).map(c=>c.name):[];
   const missingSalary=missingSalaries.includes(month);
   const source=actual?'actual':end===state.baseDate?(state.baseStatus==='actual'?'actual':'estimate'):month<currentMonth?'reconstructed':'forecast';
   monthRows.push({month,balance:running,missing,missingSalary,saved:saving||null,historical:month<currentMonth,source,incomplete:!!(missing.length||missingSalary),discrepancy:actual?adjustment:null});
@@ -1005,7 +997,7 @@ function computeBalanceForecast(){
  }
  return {unknownOliveDates,events:[...historicalMain,...detailedMain].sort((a,b)=>a.date.localeCompare(b.date)),sharedEvents:[...sharedHistory,...forwardShared].sort((a,b)=>a.date.localeCompare(b.date)),sharedMonths,months:[...historicalMonths,...monthRows],minimum:min,minimumDate:minDate,dailyBalances,avg,missingSalaries,unallocated,historicalMonths};
 }
-function statusLabel(status){return ({'salary-confirmed':'<span class="pill ok">給与・確定</span>','salary-estimated':'<span class="pill">給与・手入力</span>','salary-average':'<span class="pill">給与・平均予測</span>','card-average':'<span class="pill">カード・平均予測</span>','unallocated':'<span class="pill">内訳未配分</span>','reconciliation':'<span class="pill">実績との差額</span>',confirmed:'<span class="pill ok">確定</span>',estimated:'<span class="pill">未確定</span>','saving-actual':'<span class="pill ok">貯金・実績</span>','saving-estimate':'<span class="pill">貯金・見込み</span>'})[status]||'—'}
+function statusLabel(status){return ({'salary-confirmed':'<span class="pill ok">給与・確定</span>','salary-estimated':'<span class="pill">給与・手入力</span>','salary-average':'<span class="pill">給与・平均予測</span>','unallocated':'<span class="pill">内訳未配分</span>','reconciliation':'<span class="pill">実績との差額</span>',confirmed:'<span class="pill ok">確定</span>',estimated:'<span class="pill">未確定</span>','saving-actual':'<span class="pill ok">貯金・実績</span>','saving-estimate':'<span class="pill">貯金・見込み</span>'})[status]||'—'}
 let selectedChartMonth=null;
 let chartPoints=[];
 // Cache chart coordinates and SVG nodes. Scrubbing should update only the
@@ -1145,18 +1137,17 @@ function createAuditEntries(m,r){
   // Put previous-month charges settled this month in the same audit so they are not overlooked.
   const prevDue=nextJapaneseBankBusinessDay(dayInMonth(previous,card.day));
   if(prevDue.slice(0,7)===m&&prevDue>state.baseDate){
-   const prevBill=state.bills[previous+'|'+card.id],prevAverage=!prevBill&&card.averageEnabled?cardBillAverage(card.id,previous):null;
-   const desc='前月（'+previous+'）分・今月'+prevDue.slice(8)+'日'+(prevBill?'・'+yen(card.id==='olive'?sharedSplit(prevBill).mine:prevBill.amount):prevAverage?'・平均予測 '+yen(prevAverage.amount):'・未入力');
-   entries.push({name:card.name+'（前月分）',desc,kind:!prevBill?(prevAverage?'pending':'missing'):prevBill.status==='confirmed'?'ok':'pending',action:'cards',card:card.id,targetMonth:previous});
+   const prevBill=state.bills[previous+'|'+card.id];
+   const desc='前月（'+previous+'）分・今月'+prevDue.slice(8)+'日'+(prevBill?'・'+yen(card.id==='olive'?sharedSplit(prevBill).mine:prevBill.amount):'・未入力');
+   entries.push({name:card.name+'（前月分）',desc,kind:!prevBill?'missing':prevBill.status==='confirmed'?'ok':'pending',action:'cards',card:card.id,targetMonth:previous});
   }
   const due=nextJapaneseBankBusinessDay(dayInMonth(m,card.day));
   const nextMonth=due.slice(0,7)!==m;
   const dueText=nextMonth?'翌月'+due.slice(5).replace('-','/')+'引落':'今月'+due.slice(8)+'日引落';
   const name=card.name;
   if(due<=state.baseDate){entries.push({name,desc:'引落日 '+due.slice(5)+' は基準日以前',kind:'ok'});continue}
-  const bill=state.bills[m+'|'+card.id],average=!bill&&card.averageEnabled?cardBillAverage(card.id,m):null;
-  if(!bill&&average)entries.push({name,desc:'直近'+average.used+'件の確定請求額平均 '+yen(average.amount)+'・'+dueText,kind:'pending',action:'cards',card:card.id,targetMonth:m});
-  else if(!bill)entries.push({name,desc:'未入力・'+dueText,kind:'missing',action:'cards',card:card.id,targetMonth:m});
+  const bill=state.bills[m+'|'+card.id];
+  if(!bill)entries.push({name,desc:'未入力・'+dueText,kind:'missing',action:'cards',card:card.id,targetMonth:m});
   else entries.push({name,desc:(bill.status==='confirmed'?'確定':'未確定')+' '+yen(card.id==='olive'?sharedSplit(bill).mine:bill.amount)+'・'+dueText,kind:bill.status==='confirmed'?'ok':'pending',action:'cards',card:card.id,targetMonth:m});
  }
  return entries;
@@ -1179,36 +1170,133 @@ $('avgSalary').textContent=r.avg.amount===null?'未算出':yen(r.avg.amount);$('
 $('avgNote').textContent=r.avg.amount===null?'確定給与の履歴を1件以上登録すると、未来の未入力月に平均を使えるようになります。':'平均対象：'+r.avg.months.join('、')+'。ボーナス・未確定給与は対象外です。';
 let missingCardCount=r.months.filter(m=>!m.historical).reduce((n,m)=>n+m.missing.length,0),missingSalaryCount=r.missingSalaries.length,alarms=[];
 if(missingSalaryCount)alarms.push(`平均を計算できない給与月が${missingSalaryCount}件あります。その月は給与を加算していません。`);
-if(!Object.keys(state.salaryEntries).length&&!Object.keys(state.bills).length&&!state.events.length)alarms.push('給与・カードの登録データがありません。旧版に入力していた場合は、旧版のJSONバックアップを「その他」→「データ管理」から復元してください。残高基準日と給与・カードの入力状況を確認してください。');
-if(missingCardCount)alarms.push(`未入力で平均予測も使えないカード請求が${missingCardCount}件あります。未入力は計算上0円としているため、予測残高が高めに表示される可能性があります。`);
+if(!Object.keys(state.salaryEntries).length&&!Object.keys(state.bills).length&&!state.events.length)alarms.push('給与・カードの登録データがありません。旧版に入力していた場合は、旧版のJSONバックアップを設定画面から復元してください。残高基準日と給与・カードの入力状況を確認してください。');
+if(missingCardCount)alarms.push(`未入力のカード請求が${missingCardCount}件あります。未入力は計算上0円としているため、予測残高が高めに表示される可能性があります。`);
 if(r.historicalMonths.some(m=>m.incomplete))alarms.push('過去の推計には未登録の給与・カードが含まれます。実績ではありません。');if(r.unallocated.length)alarms.push('Oliveを請求総額で入力し、ahamo分が未登録の月があります（'+[...new Set(r.unallocated)].slice(-5).join('、')+'）。暫定的に全額を本人負担として計算しています。');if(r.minimum<0)alarms.push('残高がマイナスになる予定があります。');
 if(r.months.some(m=>m.month>=currentMonth&&!isSupportedHolidayYear(m.month.slice(0,4))))alarms.push('2026・2027年以外は祝日表未対応です。土日と年末年始は調整しますが、該当年の祝日による引落日変更は未反映です。');
 $('alerts').textContent=alarms.length?alarms.join(' '):'給与の平均と登録済みの請求額を使って計算しています。実際の給与・未登録支出とは異なる場合があります。';
 $('alerts').style.background=alarms.length?'#fff5df':'#e5f5eb';
 renderLineChart(r);renderShared(r);
 let old=$('monthSelect').value;$('monthSelect').innerHTML=r.months.map(m=>`<option value="${m.month}">${m.month}</option>`).join('');$('monthSelect').value=r.months.some(m=>m.month===old)?old:currentMonth;renderTimeline(r)}
+function moveLedgerMonth(delta){
+ const select=$('monthSelect');
+ const options=[...select.options];
+ const index=options.findIndex(o=>o.value===select.value);
+ const next=options[index+delta];
+ if(!next)return;
+ select.value=next.value;
+ renderTimeline();
+}
+function selectLedgerMonth(month){
+ const select=$('monthSelect');
+ if(![...select.options].some(o=>o.value===month))return;
+ select.value=month;
+ renderTimeline();
+}
 function renderTimeline(r=calc()){
+ const month=$('monthSelect').value;
  const todayLocal=dateString(new Date());
- $('timelineTitle').textContent='予測期間・登録済みの全日付別残高（日末）';
- const rows=r.events.filter(e=>e.account==='main');
- let html='',lastMonth='';
- for(const e of rows){
-  const month=e.date.slice(0,7);
-  if(month!==lastMonth){html+=`<tr class="timeline-month-heading" id="ledger-month-${month}"><td colspan="5">${esc(month)}</td></tr>`;lastMonth=month;}
+ $('timelineTitle').textContent=month+' の日付別残高（日末）';
+ const rows=r.events.filter(e=>e.date.startsWith(month));
+ $('timeline').innerHTML=rows.map(e=>{
   const period=e.date<todayLocal?'past':e.date===todayLocal?'today':'future';
+  // 過去の明細は逆算・未照合の可能性があるため、実績と断定しない。
   const periodLabel=e.status==='reconciliation'?'実績照合':period==='today'?'今日':period==='future'?'予測':e.historical?'過去・参考推計':'過去・未照合';
   const balanceClass=e.balance!==null&&Number(e.balance)<0?' timeline-balance-negative':'';
-  html+=`<tr class="timeline-${period}"><td><span class="timeline-date">${esc(e.date.slice(5))}</span><span class="timeline-period ${period}">${periodLabel}</span></td><td>${esc(e.title)}</td><td>${statusLabel(e.status)}</td><td class="num">${e.type==='adjustment'?(e.amount>=0?'+':'−'):(e.type==='income'?'+':'−')}${yen(Math.abs(e.amount))}</td><td class="num${balanceClass}">${e.balance===null?'—':yen(e.balance)}</td></tr>`;
+  return `<tr class="timeline-${period}"><td><span class="timeline-date">${esc(e.date.slice(5))}</span><span class="timeline-period ${period}">${periodLabel}</span></td><td>${esc(e.title)}</td><td>${statusLabel(e.status)}</td><td class="num">${e.type==='adjustment'?(e.amount>=0?'+':'−'):(e.type==='income'?'+':'−')}${yen(Math.abs(e.amount))}</td><td class="num${balanceClass}">${e.balance===null?'—':yen(e.balance)}</td></tr>`;
+ }).join('')||'<tr><td colspan="5">この月の入出金予定はありません。</td></tr>';
+ const item=r.months.find(m=>m.month===month);
+ if(item&&item.historical){$('timeline').innerHTML+=`<tr><td colspan="5" class="muted">月末残高：${item.balance===null?'資料不足':yen(item.balance)}（${item.source==='actual'?'記録済み実績':item.source==='estimate'?'記録済み見込み':'参考推計（逆算）'}）。${item.missingSalary?'給与未入力。':''}${item.missing.length?'カード未入力：'+esc(item.missing.join('、'))+'。':''}未登録の収支があると正確な実績にはなりません。</td></tr>`;}
+ const box=$('ledgerSummary');
+ // Historical transactions can be reconstructed from later balances; presenting them
+ // as verified monthly cash flow would be misleading.
+ if(month<state.baseDate.slice(0,7)){
+   box.innerHTML='<p class="ledger-summary-note">この月は基準日より前です。過去の明細は参考推計を含むため、入出金合計は表示しません。</p>';
+   return;
  }
- $('timeline').innerHTML=html||'<tr><td colspan="5">表示できる入出金予定はありません。</td></tr>';
- const future=rows.filter(e=>e.date>state.baseDate);
- const inflow=future.filter(e=>e.type==='income').reduce((n,e)=>n+Number(e.amount),0);
- const outflow=future.filter(e=>e.type==='expense').reduce((n,e)=>n+Number(e.amount),0);
- const adjustments=future.filter(e=>e.type==='adjustment').reduce((n,e)=>n+Number(e.amount),0);
+ const included=rows.filter(e=>e.date>state.baseDate);
+ const inflow=included.filter(e=>e.type==='income').reduce((n,e)=>n+Number(e.amount),0);
+ const outflow=included.filter(e=>e.type==='expense').reduce((n,e)=>n+Number(e.amount),0);
+ const adjustments=included.filter(e=>e.type==='adjustment').reduce((n,e)=>n+Number(e.amount),0);
  const net=inflow-outflow+adjustments;
  const signedNet=(net>0?'+':net<0?'−':'')+yen(Math.abs(net));
- $('ledgerSummary').innerHTML=`<div class="ledger-summary-grid"><div class="ledger-summary-cell"><small>入金合計</small><strong>+${yen(inflow)}</strong></div><div class="ledger-summary-cell"><small>出金合計</small><strong class="outflow">−${yen(outflow)}</strong></div><div class="ledger-summary-cell"><small>増減合計</small><strong>${signedNet}</strong></div></div><p class="ledger-summary-note">基準日以降の登録済み予定を全期間で集計しています。未登録の生活費などは含みません。</p>`;
+ const partial=month===state.baseDate.slice(0,7);
+ const missing=item?.missing||[];
+ const reasons=[];
+ if(partial)reasons.push('基準日の翌日以降のみ集計しています（それ以前は基準残高に含まれます）');
+ if(adjustments)reasons.push(`月末実績との照合差額 ${adjustments>0?'+':'−'}${yen(Math.abs(adjustments))} を差額に含みます`);
+ if(missing.length)reasons.push(`カード未入力：${missing.join('、')}`);
+ if(item?.missingSalary)reasons.push('給与金額が未入力です');
+ box.innerHTML=`<div class="ledger-summary-grid">
+  <div class="ledger-summary-cell"><small>入金</small><strong>+${yen(inflow)}</strong></div>
+  <div class="ledger-summary-cell"><small>出金</small><strong class="outflow">−${yen(outflow)}</strong></div>
+  <div class="ledger-summary-cell"><small>増減${partial?'（基準日後）':''}</small><strong>${signedNet}</strong></div>
+ </div><p class="ledger-summary-note">登録済みの給与・カード・臨時入出金による集計です。未登録の生活費などは含みません。</p>${reasons.length?`<p class="ledger-summary-note${missing.length||item?.missingSalary?' warn':''}">${esc(reasons.join('。'))}。</p>`:''}`;
 }
+
+function renderShared(r){
+ const cur=r.sharedMonths.find(m=>m.month===currentMonth),next=r.sharedMonths.find(m=>m.month===automaticForecastEndMonth());
+ $('sharedCurrent').textContent=cur?.balance===null||!cur?'未設定':yen(cur.balance);
+ $('sharedNext').textContent=next?.balance===null||!next?'未設定':yen(next.balance);
+ $('sharedHint').textContent=state.sharedBalance===null?'共通口座の開始残高が未設定です。設定画面で入力すると推移が表示されます。':r.unknownOliveDates.length?'このアプリではOliveの本人負担分のみをメイン口座に計上します。共通口座への入金・妻の入金・請求総額の引き落としは計上しません。':'このアプリではOliveの本人負担分のみをメイン口座に計上します。共通口座の入出金は残高予測に含めません。';
+ $('sharedBalance').value=state.sharedBalance===null?'':state.sharedBalance;
+
+ $('sharedRows').innerHTML=Object.entries(state.bills).filter(([k])=>k.endsWith('|olive')).sort((a,b)=>b[0].localeCompare(a[0])).map(([key,b])=>{const p=sharedSplit(b);return `<tr><td>${esc(key.split('|')[0])}</td><td class="num">${yen(b.amount)}</td><td class="num">${yen(p.mine)}</td><td class="num">${p.wife===null?'—':yen(p.wife)}</td><td>${p.unknownTotal?'<span class="pill ok">折半後・本人負担額</span>':p.complete?'ahamo '+yen(p.ahamo)+'／折半 '+yen(p.shared):'<span class="pill">総額・未配分</span>'}</td></tr>`}).join('')||'<tr><td colspan="5">Oliveの登録額がまだありません。</td></tr>';
+ const old=$('sharedMonth').value;const months=r.sharedMonths.map(m=>m.month);$('sharedMonth').innerHTML=months.map(m=>`<option value="${m}">${m}</option>`).join('');$('sharedMonth').value=months.includes(old)?old:currentMonth;
+ renderSharedTimeline(r);
+}
+function renderSharedTimeline(r=calc()){
+ const month=$('sharedMonth').value;
+ $('sharedTimeline').innerHTML=r.sharedEvents.filter(e=>e.date.startsWith(month)).map(e=>`<tr><td>${esc(e.date.slice(5))}</td><td>${esc(e.title)} ${statusLabel(e.status)}</td><td class="num">${e.type==='income'?'+':'−'}${yen(e.amount)}</td><td class="num">${e.balance===undefined||e.balance===null?'—':yen(e.balance)}</td></tr>`).join('')||'<tr><td colspan="4">この月の共通口座の入出金は未登録です。</td></tr>';
+}
+function loadBillEditor(){const b=state.bills[$('cardMonth').value+'|'+$('cardName').value];$('cardAmount').value=b?(b.mode==='total'&&$('cardName').value==='olive'?sharedSplit(b).mine:b.amount):'';$('cardStatus').value=b?.status||'estimated';$('oliveAmountMode').value=b?oliveMode(b):'personal';$('oliveAhamo').value=b&&b.ahamo!==undefined&&b.ahamo!==null?b.ahamo:'';$('oliveWife').value=b?.wifeOnly??0;updateOliveFields()}
+function updateOliveFields(){
+ const show=$('cardName').value==='olive';$('oliveBreakdown').classList.add('hidden');
+ const mode=$('oliveAmountMode').value;
+ $('oliveBreakdownInputs').classList.toggle('hidden',mode!=='total');
+ $('cardAmountLabel').textContent=show?'折半済みの本人負担額（円）':'請求予定額（円）';
+ $('oliveModeHelp').textContent=mode==='personal'?'入力した額をメイン口座からそのまま差し引きます。すでに折半済みならこちらを選んでください。二重に折半しません。共通口座全体の残高は計算できません。':'Olive全体の請求額を入力し、ahamo分や妻の個人負担額を指定すると本人負担額を計算します。';
+ const total=inputMoney('cardAmount'),a=$('oliveAhamo').value,w=inputMoney('oliveWife'),ahamo=inputMoney('oliveAhamo');
+ $('oliveSharedAmount').textContent=a===''?'ahamo未入力':(total===null||ahamo===null||w===null||total-ahamo-w<0?'金額を確認':yen(total-ahamo-w));
+}
+
+function renderForecastSnapshot(){
+ const el=$('forecastSnapshotInfo'),button=$('recordForecast'),month=$('savingMonth').value;
+ if(!isMonth(month)){el.textContent='対象月を選択してください。';button.disabled=true;return;}
+ const recorded=state.forecastChecks[month],actual=state.savings[month]?.status==='actual'?state.savings[month]:null;
+ const row=calc().months.find(m=>m.month===month);
+ const eligible=monthEnd(month)>=dateString(new Date())&&monthEnd(month)>state.baseDate&&!actual&&row&&Number.isFinite(row.balance)&&!row.historical;
+ button.disabled=!eligible;
+ button.textContent=recorded?'この月の予測を更新':'この月の予測を記録';
+ if(recorded){
+  const delta=actual?Number(actual.amount)-recorded.amount:null;
+  el.textContent=month+'末の記録済み予測：'+yen(recorded.amount)+'（'+recorded.recordedAt+' に記録）'+(actual?' ／ 実績：'+yen(actual.amount)+' ／ 差額：'+(delta>=0?'+':'−')+yen(Math.abs(delta)):' ／ 実績待ち');
+ }else if(eligible){
+  el.textContent='現在の計算による'+month+'末の予測：'+yen(row.balance)+'。この金額を記録しておくと、実績との比較ができます。';
+ }else{
+  el.textContent=actual?'実績が登録済みです。事前の予測記録がない月は比較できません。':'この月は比較用の未来予測を記録できません（基準日以前・過去の月・計算範囲外など）。';
+ }
+}
+function renderSavings(){
+ renderForecastSnapshot();
+ const rows=Object.entries(state.savings).sort((a,b)=>b[0].localeCompare(a[0]));
+ $('savingRows').innerHTML=rows.map(([month,v])=>{
+   const fc=state.forecastChecks[month];
+   const diff=v.status==='actual'&&fc?Number(v.amount)-fc.amount:null;
+   const difference=diff===null?'—':`<span class="forecast-diff ${diff<0?'negative':'positive'}">${diff>=0?'+':'−'}${yen(Math.abs(diff))}</span><small class="muted">記録 ${esc(fc.recordedAt)}</small>`;
+   return `<tr><td>${esc(month)}</td><td>${v.status==='actual'?'<span class="pill ok">実績</span>':'<span class="pill">見込み</span>'}</td><td class="num">${yen(v.amount)}</td><td>${difference}</td><td><button class="secondary" data-editsaving="${month}">編集</button> <button class="danger" data-delsaving="${month}">削除</button></td></tr>`;
+ }).join('')||'<tr><td colspan="5">貯金残高はまだ登録されていません。</td></tr>';
+}
+function renderSalaries(){let a=salaryAverage();$('averageWindow').value=state.averageWindow;$('salaryAvgDetail').textContent=a.amount===null?'まだ平均に使える確定給与がありません。過去の支給月と手取りを「確定」で登録してください。':`現在の平均給与：${yen(a.amount)}（${a.used}件：${a.months.join('、')}）`;
+let start=state.baseDate.slice(0,7),forecastEnd=automaticForecastEndMonth(),forecast=Array.from({length:Math.max(0,Math.min(240,monthDistance(start,forecastEnd)+1))},(_,i)=>monthPlus(start,i)),months=[...new Set([...Object.keys(state.salaryEntries),...forecast])].sort();
+$('salaryRows').innerHTML=months.map(month=>{const entry=state.salaryEntries[month],est=getSalary(month,a);const isPast=dayInMonth(month,state.salaryDay)<=state.baseDate;const shown=entry?yen(entry.amount):isPast?'—':est.status==='salary-missing'?'—':yen(est.amount);let label=entry?(entry.status==='confirmed'?'<span class="pill ok">確定・手入力</span>':'<span class="pill">未確定・手入力</span>')+(entry.migrated?' <span class="muted">旧版から移行／要確認</span>':''):isPast?'<span class="muted">未入力</span>':est.status==='salary-average'?'<span class="pill">平均予測</span>':'<span class="pill">未入力</span>';return `<tr><td>${esc(month)}</td><td>${label}</td><td class="num">${shown}</td><td><button class="secondary" data-editsalary="${month}">${entry?'編集':'入力'}</button> ${entry?`<button class="danger" data-delsalary="${month}">削除</button>`:''}</td></tr>`}).join('')}
+function renderCards(){renderManagedCards();const month=$('cardMonth').value||currentMonth;const existingCard=$('cardName').value;$('cardName').innerHTML=state.cards.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('');if(state.cards.some(c=>c.id===existingCard))$('cardName').value=existingCard;$('cardMonth').value=month;
+ const rows=Object.entries(state.bills).map(([key,b])=>{const [m,id]=key.split('|'),card=state.cards.find(c=>c.id===id);return card?{key,m,card,b}:null}).filter(Boolean).sort((a,b)=>a.m.localeCompare(b.m)||a.card.name.localeCompare(b.card.name));
+ $('cardRows').innerHTML=rows.map(x=>{const spl=x.card.id==='olive'?sharedSplit(x.b):null;return `<tr><td>${esc(x.m)}</td><td>${esc(x.card.name)}</td><td><span class="due-date">${esc(nextJapaneseBankBusinessDay(dayInMonth(x.m,x.card.day)).slice(5).replace('-','/'))}</span>${nextJapaneseBankBusinessDay(dayInMonth(x.m,x.card.day))!==dayInMonth(x.m,x.card.day)?'<span class="due-shift">翌銀行営業日に調整</span>':''}</td><td>${statusLabel(x.b.status)}</td><td class="num">${yen(x.b.amount)}</td><td>${spl?(spl.unknownTotal?'<span class="pill ok">折半済み '+yen(spl.mine)+'</span>':spl.complete?'本人 '+yen(spl.mine):'<span class="pill">内訳未入力</span>'):'—'}</td><td><button class="secondary" data-editbill="${esc(x.key)}">編集</button> <button class="danger" data-delbill="${esc(x.key)}">削除</button></td></tr>`}).join('')||'<tr><td colspan="7">まだ請求額が登録されていません。</td></tr>';
+ loadBillEditor();
+}
+function renderEvents(){$('eventRows').innerHTML=[...state.events].sort((a,b)=>a.date.localeCompare(b.date)).map(e=>`<tr><td>${esc(e.date)}</td><td>${esc(e.title)}</td><td>${e.type==='income'?'入金':'出金'}</td><td class="num">${yen(e.amount)}</td><td><button class="danger" data-delevent="${esc(e.id)}">削除</button></td></tr>`).join('')||'<tr><td colspan="5">臨時入出金はありません。</td></tr>'}
+function renderSettings(){for(let id of ['baseDate','balance','salaryDay'])$(id).value=state[id];$('baseStatus').value=state.baseStatus}
 function renderAll(){renderDashboard();renderSavings();renderSalaries();renderCards();renderEvents();renderSettings();syncMonthButtons()}
 let toastTimer=null;
 function showSavedToast(message){
@@ -1220,22 +1308,25 @@ function showSavedToast(message){
  toastTimer=setTimeout(()=>toast.classList.remove('visible'),2100);
 }
 function navigate(view,swipeDirection=0){
- const mainViews=['dashboard','salaries','cards','more'];
- if(view==='shared')view='more';if(view==='savings')view='salaries';
+ const mainViews=['dashboard','salaries','cards','savings','more'];
+ if(view==='shared')view='more';
  const isSub=['events','settings','data'].includes(view);
  const parent=isSub?'more':view;
  document.querySelectorAll('.topnav [data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===parent));
- for(const id of ['dashboard','salaries','cards','events','shared','settings','data','more'])$(id).classList.toggle('hidden',id!==view);
+ for(const id of ['dashboard','salaries','savings','cards','events','shared','settings','more'])$(id).classList.toggle('hidden',id!==(view==='data'?'settings':view));
  $('subviewBar').classList.toggle('hidden',!isSub);
  if(isSub)$('subviewLabel').textContent={events:'臨時入出金',shared:'共通口座',settings:'設定',data:'データ管理'}[view];
+ // On data management view, show the existing backup card only, without moving its DOM/state.
  document.body.classList.toggle('data-mode',view==='data');
+ if(view==='data') {document.querySelectorAll('#settings > .card').forEach((c,i)=>c.classList.toggle('hidden',i!==2));}
+ else {document.querySelectorAll('#settings > .card').forEach(c=>c.classList.remove('hidden'));}
  activePage=view;
  window.scrollTo(0,0);
  if(view==='dashboard')scheduleChartReveal();else stopChartReveal();
  // A brief horizontal entrance animation, matching Expo Go's swipe feel.
  // Bottom-tab taps keep their immediate response (direction 0).
  if(swipeDirection && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-   const el=$(view);
+   const el=$(view==='data'?'settings':view);
    if(el && typeof el.animate==='function'){
      el.getAnimations().forEach(animation=>animation.cancel());
      el.animate([
@@ -1274,7 +1365,7 @@ $('auditItems').addEventListener('click',e=>{
 });
 document.querySelectorAll('[data-view]').forEach(btn=>btn.onclick=()=>{if(document.activeElement instanceof HTMLElement)document.activeElement.blur();navigate(btn.dataset.view)});document.querySelectorAll('[data-goto]').forEach(btn=>btn.onclick=()=>navigate(btn.dataset.goto));
 // ページ本体の横スワイプ。グラフ、表、入力欄、ナビゲーション内の操作は除外する。
-const PAGES=['dashboard','salaries','cards','more'];
+const PAGES=['dashboard','salaries','cards','savings','more'];
 let swipeStart=null;
 const swipeIgnore='input,textarea,select,button,a,summary,[contenteditable],.chart-scroller,.tablewrap,.topnav,[data-no-page-swipe]';
 function releaseSwipePreview(){
@@ -1521,7 +1612,9 @@ $('chartScroll').addEventListener('touchcancel',()=>{clearChartHold();chartTouch
 // Scrolling never redraws the graph or changes its vertical scale.
 // Only edits to the underlying financial records cause a recalculation.
 function scheduleVisibleChartScale(){}
-$('months').onclick=e=>{let save=e.target.closest('[data-savings-month]'),b=e.target.closest('[data-month]');if(save){let m=save.dataset.savingsMonth,entry=state.savings[m];$('savingMonth').value=m;$('savingAmount').value=entry?entry.amount:'';$('savingStatus').value=entry?entry.status:(m<currentMonth?'actual':'estimate');navigate('salaries');$('savingAmount').focus()}else if(b){renderTimeline();document.getElementById('ledger-month-'+b.dataset.month)?.scrollIntoView({behavior:'smooth',block:'start'})}};
+$('ledgerPrevMonth').onclick=()=>moveLedgerMonth(-1);$('ledgerNextMonth').onclick=()=>moveLedgerMonth(1);$('ledgerCurrentMonth').onclick=()=>selectLedgerMonth(currentMonth);$('ledgerLastMonth').onclick=()=>{const r=calc();const lastEvent=r.events.filter(e=>e.date>state.baseDate).at(-1);const target=lastEvent?.date.slice(0,7)||r.months.at(-1)?.month;if(target)selectLedgerMonth(target)};$('monthSelect').onchange=()=>renderTimeline();
+// Swipe left/right on the ledger's heading/summary area to change month.
+(function(){const card=document.querySelector('.daily-ledger');let start=null;card.addEventListener('touchstart',e=>{if(e.touches.length!==1)return;const t=e.target;if(t.closest('.tablewrap,button,select,input')){start=null;return}start={x:e.touches[0].clientX,y:e.touches[0].clientY};},{passive:true});card.addEventListener('touchend',e=>{if(!start||!e.changedTouches.length)return;const dx=e.changedTouches[0].clientX-start.x,dy=e.changedTouches[0].clientY-start.y;start=null;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.25)moveLedgerMonth(dx<0?1:-1);},{passive:true});card.addEventListener('touchcancel',()=>{start=null;},{passive:true});})();$('months').onclick=e=>{let save=e.target.closest('[data-savings-month]'),b=e.target.closest('[data-month]');if(save){let m=save.dataset.savingsMonth,entry=state.savings[m];$('savingMonth').value=m;$('savingAmount').value=entry?entry.amount:'';$('savingStatus').value=entry?entry.status:(m<currentMonth?'actual':'estimate');navigate('savings');$('savingAmount').focus()}else if(b){$('monthSelect').value=b.dataset.month;renderTimeline();$('timelineTitle').scrollIntoView({behavior:'smooth',block:'center'})}};
 $('saveSaving').onclick=()=>{const month=$('savingMonth').value,amount=$('savingAmount').value;if(!isMonth(month)||inputMoney('savingAmount')===null){alert('対象月と月末の貯金額を正しく入力してください');return}if($('savingStatus').value==='actual'&&month>=currentMonth){alert('当月以降は「見込み」で登録してください。月が終わってから実績を登録できます。');return}state.savings[month]={amount:inputMoney('savingAmount'),status:$('savingStatus').value};if(!persist())return;renderAll();$('savingMonth').value=month;showSavedToast('貯金残高を保存しました')};
 $('recordForecast').onclick=()=>{
  const month=$('savingMonth').value;
@@ -1538,11 +1631,10 @@ $('recordForecast').onclick=()=>{
  renderAll();showSavedToast('比較用の予測を記録しました');
 };
 $('savingMonth').addEventListener('change',renderForecastSnapshot);
-$('savingRows').onclick=e=>{const edit=e.target.closest('[data-editsaving]'),del=e.target.closest('[data-delsaving]');if(edit){const month=edit.dataset.editsaving,v=state.savings[month];$('savingMonth').value=month;$('savingAmount').value=v.amount;$('savingStatus').value=v.status;syncMonthButtons();document.querySelector('#savingMonth').closest('.card').scrollIntoView({behavior:'smooth',block:'start'})}if(del&&confirm('この月の貯金残高を削除しますか？')){delete state.savings[del.dataset.delsaving];persist();renderAll()}};
+$('savingRows').onclick=e=>{const edit=e.target.closest('[data-editsaving]'),del=e.target.closest('[data-delsaving]');if(edit){const month=edit.dataset.editsaving,v=state.savings[month];$('savingMonth').value=month;$('savingAmount').value=v.amount;$('savingStatus').value=v.status;syncMonthButtons();document.querySelector('#savings .card').scrollIntoView({behavior:'smooth',block:'start'})}if(del&&confirm('この月の貯金残高を削除しますか？')){delete state.savings[del.dataset.delsaving];persist();renderAll()}};
 $('saveSalary').onclick=()=>{let m=$('salaryMonth').value,value=$('salaryAmount').value;if(!isMonth(m)||!validAmount(inputMoney('salaryAmount'))){alert('支給月と0円以上の給与を入力してください');return}state.salaryEntries[m]={amount:inputMoney('salaryAmount'),status:$('salaryStatus').value};if(!persist())return;renderAll();$('salaryMonth').value=m;$('salaryAmount').value='';showSavedToast('給与を保存しました')};
 $('averageWindow').onchange=e=>{state.averageWindow=e.target.value;persist();renderDashboard();renderSalaries()};
-$('salaryRows').onclick=e=>{let edit=e.target.closest('[data-editsalary]'),del=e.target.closest('[data-delsalary]');if(edit){let month=edit.dataset.editsalary,entry=state.salaryEntries[month];$('salaryMonth').value=month;$('salaryAmount').value=entry?entry.amount:'';$('salaryStatus').value=entry?entry.status:'confirmed';syncMonthButtons();document.querySelector('#savingMonth').closest('.card').scrollIntoView({behavior:'smooth',block:'start'});$('salaryAmount').focus()}if(del&&confirm('この月の給与を削除しますか？')){delete state.salaryEntries[del.dataset.delsalary];persist();renderAll()}};
-$('managedCards').addEventListener('change',e=>{const input=e.target.closest('[data-card-average]');if(!input)return;const card=state.cards.find(c=>c.id===input.dataset.cardAverage);if(!card)return;card.averageEnabled=input.checked;if(!persist()){input.checked=!input.checked;return;}renderAll();showSavedToast(card.name+'の平均予測設定を更新しました');});
+$('salaryRows').onclick=e=>{let edit=e.target.closest('[data-editsalary]'),del=e.target.closest('[data-delsalary]');if(edit){let month=edit.dataset.editsalary,entry=state.salaryEntries[month];$('salaryMonth').value=month;$('salaryAmount').value=entry?entry.amount:'';$('salaryStatus').value=entry?entry.status:'confirmed';syncMonthButtons();document.querySelector('#salaries .card').scrollIntoView({behavior:'smooth',block:'start'});$('salaryAmount').focus()}if(del&&confirm('この月の給与を削除しますか？')){delete state.salaryEntries[del.dataset.delsalary];persist();renderAll()}};
 $('cardName').addEventListener('change',loadBillEditor);$('cardMonth').addEventListener('change',loadBillEditor);$('oliveAmountMode').addEventListener('change',updateOliveFields);
 $('cardAmount').addEventListener('input',updateOliveFields);$('oliveAhamo').addEventListener('input',updateOliveFields);$('oliveWife').addEventListener('input',updateOliveFields);
 $('saveCard').onclick=()=>{
@@ -1663,7 +1755,7 @@ function suspiciousDefaultCardDays(){
 }
 function renderManagedCards(){
  $('cardDueReview').classList.toggle('hidden',!suspiciousDefaultCardDays());
- $('managedCards').innerHTML=state.cards.map(c=>{const avg=cardBillAverage(c.id,automaticForecastEndMonth());return `<div class="managed-card"><span class="more-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6 15h4"/></svg></span><span class="managed-name"><b>${esc(c.name)}</b><small>${c.day}日引落${c.archived?' · アーカイブ':''}</small><label class="card-average-toggle"><input type="checkbox" data-card-average="${esc(c.id)}" ${c.averageEnabled?'checked':''} ${c.archived?'disabled':''}> 確定請求額の直近3件平均で予測</label>${c.averageEnabled?`<small class="card-average-detail">${avg?`現在の平均：${yen(avg.amount)}（${avg.used}件）`:'平均に使える確定履歴がありません'}</small>`:''}</span><button class="secondary" data-editcard="${esc(c.id)}">編集</button><button class="danger" data-removecard="${esc(c.id)}">${c.archived?'削除':'整理'}</button>${c.archived?'':`<button type="button" class="card-quick-entry secondary" data-quickbill="${esc(c.id)}">請求額を入力</button>`}</div>`}).join('');
+ $('managedCards').innerHTML=state.cards.map(c=>`<div class="managed-card"><span class="more-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6 15h4"/></svg></span><span class="managed-name"><b>${esc(c.name)}</b><small>${c.day}日引落${c.archived?' · アーカイブ':''}</small></span><button class="secondary" data-editcard="${esc(c.id)}">編集</button><button class="danger" data-removecard="${esc(c.id)}">${c.archived?'削除':'整理'}</button>${c.archived?'':`<button type="button" class="card-quick-entry secondary" data-quickbill="${esc(c.id)}">請求額を入力</button>`}</div>`).join('');
 }
 function editManagedCard(id){editingCardId=id;const c=state.cards.find(c=>c.id===id);$('cardManageName').value=c?c.name:'';$('cardIssuer').value=c?(c.issuer||CARD_DEFAULT_DAYS[c.id]&&c.id||'other'):'other';updateCardDayChoices($('cardIssuer').value,c?c.day:26);$('cardEditorTitle').textContent=c?'カードを編集':'カードを追加';$('cardEditor').classList.remove('hidden');$('cardEditor').scrollIntoView({behavior:'smooth',block:'center'});}
 $('applyCardDuePreset').onclick=()=>{
@@ -1684,7 +1776,7 @@ $('saveManagedCard').onclick=()=>{
  const name=$('cardManageName').value.trim(),day=Number($('cardManageDay').value),issuer=$('cardIssuer').value;
  if(!name||!Number.isInteger(day)||day<1||day>31){alert('カード名と1〜31の引落日を入力してください');return;}
  if(editingCardId){const c=state.cards.find(c=>c.id===editingCardId);if(!c)return;c.name=name;c.day=day;c.issuer=issuer;}
- else{const id='card_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,6);state.cards.push({id,name,day,issuer,averageEnabled:false});}
+ else{const id='card_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,6);state.cards.push({id,name,day,issuer});}
  if(!persist()){alert('保存できませんでした');return;}
  $('cardEditor').classList.add('hidden');renderAll();showSavedToast('カードを保存しました');
 };
@@ -1712,7 +1804,7 @@ $('managedCards').onclick=e=>{
 
 /* Reveal help only when requested; input fields remain at the top of each screen. */
 function compactEntryHelp(){
-  for(const sectionId of ['salaries','cards']){
+  for(const sectionId of ['salaries','savings','cards']){
     const firstCard=document.querySelector(sectionId==='cards'?'#cardEntryForm':'#'+sectionId+' > .card');
     if(!firstCard||firstCard.querySelector('.entry-notes'))continue;
     const descriptions=[...firstCard.querySelectorAll(':scope > .section-note, :scope > .note')];
