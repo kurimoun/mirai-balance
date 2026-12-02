@@ -1,31 +1,33 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ミライ残高 | PWA 0.6.14</title><meta name="theme-color" content="#124B42"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="ミライ残高"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png?v=0614"><style>
-:root{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;color:#1b2935;background:#f3f6f8}*{box-sizing:border-box}body{margin:0}header{background:#133d3a;color:white;padding:20px max(20px,calc((100vw - 1080px)/2))}header h1{margin:0;font-size:24px}header small{color:#b9dbd2}main{max-width:1080px;margin:24px auto;padding:0 16px 50px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{background:white;border-radius:16px;padding:20px;box-shadow:0 2px 12px #18384a10;margin-bottom:16px}.card h2{font-size:17px;margin:0 0 14px}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.row>*{min-width:0}label{font-size:13px;color:#52616c;display:block;margin:8px 0 4px}input,select{font:inherit;padding:10px;border:1px solid #ccd7dd;border-radius:9px;background:white;max-width:100%;width:100%}input[type=checkbox]{width:auto}button{font:inherit;border:0;background:#16695d;color:white;border-radius:9px;padding:10px 14px;cursor:pointer}button.secondary{background:#e5eeed;color:#22524b}button.danger{background:#fff0ef;color:#a33329}button:disabled{opacity:.5}.muted{color:#687781;font-size:12px}.hero{background:#133d3a;color:white}.hero .muted{color:#b6d7d0}.number{font-size:32px;font-weight:750;letter-spacing:-1px}.negative{color:#bd3434}.hero .negative{color:#ffc5c5}.smallnum{font-weight:700;font-size:20px}.stat{background:#f4f8f7;padding:12px;border-radius:12px}.form3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.form4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}th,td{text-align:left;padding:11px 8px;border-bottom:1px solid #e9eeee}th{color:#687781;background:#f7faf9}td.num{text-align:right;font-variant-numeric:tabular-nums}th.num{text-align:right}.pill{border-radius:100px;background:#fff3dc;color:#8b5900;font-size:11px;padding:3px 7px}.pill.ok{background:#e0f4e8;color:#246644}.warn{background:#fff5df;border-radius:10px;padding:12px;color:#805b16;font-size:13px}.bar{height:12px;background:#e6eeee;border-radius:10px;overflow:hidden}.bar>div{height:100%;background:#36a68b}.monthline{padding:10px 0;border-bottom:1px solid #eef1f2}.monthline button{padding:4px 9px;font-size:12px}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:10px}details{margin-top:12px}summary{cursor:pointer;color:#14675b;font-weight:600}.note{font-size:12px;color:#667681;line-height:1.7}.toggle{display:flex;gap:8px;align-items:center;font-size:13px}.topnav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.topnav button{background:white;color:#275b53;border:1px solid #cbded9}.topnav button.active{background:#16695d;color:white}.hidden{display:none!important}@media(max-width:720px){.grid,.form3,.form4{grid-template-columns:1fr}.number{font-size:27px}.card{padding:15px}main{margin-top:16px}}
+<title>ミライ残高 | PWA 0.7.0</title><meta name="theme-color" content="#124B42"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="ミライ残高"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png?v=0614"><style>/* THEME TOKENS: 色は役割(bg/fg/bd/sh)＋元の色コードで変数化。ダーク用の値は [data-theme=dark] で上書きする。 */
+:root{--bd-16816a:#16816a;--bd-2d8c91:#2d8c91;--bd-2f897a:#2f897a;--bd-44998b:#44998b;--bd-61aa9b:#61aa9b;--bd-7ea697:#7ea697;--bd-8bbbae:#8bbbae;--bd-a4c8c1:#a4c8c1;--bd-b63e34:#b63e34;--bd-c8d8d2:#c8d8d2;--bd-c9e1dc:#c9e1dc;--bd-cbded9:#cbded9;--bd-cbe5dc:#cbe5dc;--bd-ccd7dd:#ccd7dd;--bd-cfdcd7:#cfdcd7;--bd-cfe0da:#cfe0da;--bd-d0e9dd:#d0e9dd;--bd-d3e6dd:#d3e6dd;--bd-d6e3de:#d6e3de;--bd-d7e5e0:#d7e5e0;--bd-d7e9e2:#d7e9e2;--bd-d8e8e2:#d8e8e2;--bd-d8e8e3:#d8e8e3;--bd-d9e8e2:#d9e8e2;--bd-dbe9e4:#dbe9e4;--bd-dbeae5:#dbeae5;--bd-dce7e2:#dce7e2;--bd-dce8e4:#dce8e4;--bd-dceae5:#dceae5;--bd-deebe5:#deebe5;--bd-dfe7e4:#dfe7e4;--bd-dfebe6:#dfebe6;--bd-e0ebe7:#e0ebe7;--bd-e1efea:#e1efea;--bd-e3ebe8:#e3ebe8;--bd-e3ece8:#e3ece8;--bd-e4ede8:#e4ede8;--bd-e5efeb:#e5efeb;--bd-e6eeeb:#e6eeeb;--bd-e7d7b3:#e7d7b3;--bd-e9eeee:#e9eeee;--bd-ebf0ed:#ebf0ed;--bd-ebf0ee:#ebf0ee;--bd-edf1ef:#edf1ef;--bd-edf1f2:#edf1f2;--bd-eef1f2:#eef1f2;--bd-eef4f3:#eef4f3;--bg-124b42:#124b42;--bg-133d3a:#133d3a;--bg-153e37:#153e37;--bg-16695d:#16695d;--bg-16816a:#16816a;--bg-176d5c:#176d5c;--bg-36a68b:#36a68b;--bg-cce7dd:#cce7dd;--bg-ccebd8:#ccebd8;--bg-d4e9df:#d4e9df;--bg-d4eee5:#d4eee5;--bg-e0f4e8:#e0f4e8;--bg-e2f2ec:#e2f2ec;--bg-e2f3e9:#e2f3e9;--bg-e3f1ec:#e3f1ec;--bg-e3f2ec:#e3f2ec;--bg-e4f2ec:#e4f2ec;--bg-e5eeed:#e5eeed;--bg-e6eaeb:#e6eaeb;--bg-e6eeee:#e6eeee;--bg-e6f3ef:#e6f3ef;--bg-e8f0ee:#e8f0ee;--bg-e8f4ef:#e8f4ef;--bg-eaf1ef:#eaf1ef;--bg-eaf6ef:#eaf6ef;--bg-eaf7f1:#eaf7f1;--bg-edf5f2:#edf5f2;--bg-edf7f4:#edf7f4;--bg-eff5f2:#eff5f2;--bg-eff7f5:#eff7f5;--bg-f0f5f3:#f0f5f3;--bg-f0f7f4:#f0f7f4;--bg-f2f6f5:#f2f6f5;--bg-f2f8f5:#f2f8f5;--bg-f3f6f8:#f3f6f8;--bg-f3f8f5:#f3f8f5;--bg-f4f8f7:#f4f8f7;--bg-f4f9f7:#f4f9f7;--bg-f4faf8:#f4faf8;--bg-f5faf7:#f5faf7;--bg-f5faf8:#f5faf8;--bg-f6f9f8:#f6f9f8;--bg-f6faf8:#f6faf8;--bg-f7f9f9:#f7f9f9;--bg-f7faf9:#f7faf9;--bg-f8faf9:#f8faf9;--bg-f8fbf9:#f8fbf9;--bg-fae9e7:#fae9e7;--bg-fcfdfd:#fcfdfd;--bg-fff:#fff;--bg-fff0d9:#fff0d9;--bg-fff0ef:#fff0ef;--bg-fff3dc:#fff3dc;--bg-fff5df:#fff5df;--bg-fff8f7:#fff8f7;--bg-fff9e9:#fff9e9;--fg-0b6a59:#0b6a59;--fg-0e5149:#0e5149;--fg-0e6053:#0e6053;--fg-124b42:#124b42;--fg-14584d:#14584d;--fg-145e51:#145e51;--fg-14675b:#14675b;--fg-155e50:#155e50;--fg-16695d:#16695d;--fg-167760:#167760;--fg-174e44:#174e44;--fg-17584d:#17584d;--fg-176a59:#176a59;--fg-182e2a:#182e2a;--fg-183a33:#183a33;--fg-184e43:#184e43;--fg-18705b:#18705b;--fg-1b2935:#1b2935;--fg-205b50:#205b50;--fg-205d3d:#205d3d;--fg-21574f:#21574f;--fg-216b4f:#216b4f;--fg-22524b:#22524b;--fg-225d52:#225d52;--fg-243e36:#243e36;--fg-246644:#246644;--fg-275b53:#275b53;--fg-2c5a4f:#2c5a4f;--fg-31564b:#31564b;--fg-3976ae:#3976ae;--fg-3d665d:#3d665d;--fg-426158:#426158;--fg-426b5d:#426b5d;--fg-456c62:#456c62;--fg-476a60:#476a60;--fg-48645d:#48645d;--fg-4c6860:#4c6860;--fg-4c7168:#4c7168;--fg-4e6b69:#4e6b69;--fg-506860:#506860;--fg-52616c:#52616c;--fg-547b72:#547b72;--fg-557067:#557067;--fg-566f78:#566f78;--fg-59666b:#59666b;--fg-598178:#598178;--fg-614e27:#614e27;--fg-62766f:#62766f;--fg-628079:#628079;--fg-647670:#647670;--fg-647c72:#647c72;--fg-657971:#657971;--fg-667681:#667681;--fg-667a73:#667a73;--fg-687781:#687781;--fg-697c76:#697c76;--fg-6b7e76:#6b7e76;--fg-705f3b:#705f3b;--fg-70817a:#70817a;--fg-718179:#718179;--fg-71847d:#71847d;--fg-78858a:#78858a;--fg-788780:#788780;--fg-805b16:#805b16;--fg-82958e:#82958e;--fg-8b5900:#8b5900;--fg-9a6513:#9a6513;--fg-9caea7:#9caea7;--fg-a33329:#a33329;--fg-a33f34:#a33f34;--fg-a34740:#a34740;--fg-ac443b:#ac443b;--fg-b63e34:#b63e34;--fg-b6d7d0:#b6d7d0;--fg-b95550:#b95550;--fg-b9dbd2:#b9dbd2;--fg-bcf2d9:#bcf2d9;--fg-bd3434:#bd3434;--fg-c02f36:#c02f36;--fg-c6e0d9:#c6e0d9;--fg-d6f0e8:#d6f0e8;--fg-ffc5c5:#ffc5c5;--fg-fff:#fff;--sh-092d2530:#092d2530;--sh-113b2d12:#113b2d12;--sh-122b2408:#122b2408;--sh-123e342e:#123e342e;--sh-142c2610:#142c2610;--sh-163d3210:#163d3210;--sh-18384a10:#18384a10;--sh-76a99c:#76a99c;--sh-edf1ee:#edf1ee}
 
-.history-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:12px 0}.history-nav button{font-size:13px}.actual{background:#e0f4e8;color:#246644}.monthline .actual-value{color:#16695d}.history-note{background:#edf7f4;padding:12px;border-radius:10px;color:#21574f;font-size:13px;line-height:1.6}.historical-value{color:#52616c}.period-label{font-weight:650}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #61aa9b;outline-offset:2px}
-.inlinehelp{color:#4e6b69;font-size:12px;line-height:1.65;margin:4px 0 10px}
+:root{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--fg-1b2935);background:var(--bg-f3f6f8)}*{box-sizing:border-box}body{margin:0}header{background:var(--bg-133d3a);color:var(--fg-fff);padding:20px max(20px,calc((100vw - 1080px)/2))}header h1{margin:0;font-size:24px}header small{color:var(--fg-b9dbd2)}main{max-width:1080px;margin:24px auto;padding:0 16px 50px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{background:var(--bg-fff);border-radius:16px;padding:20px;box-shadow:0 2px 12px var(--sh-18384a10);margin-bottom:16px}.card h2{font-size:17px;margin:0 0 14px}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.row>*{min-width:0}label{font-size:13px;color:var(--fg-52616c);display:block;margin:8px 0 4px}input,select{font:inherit;padding:10px;border:1px solid var(--bd-ccd7dd);border-radius:9px;background:var(--bg-fff);max-width:100%;width:100%}input[type=checkbox]{width:auto}button{font:inherit;border:0;background:var(--bg-16695d);color:var(--fg-fff);border-radius:9px;padding:10px 14px;cursor:pointer}button.secondary{background:var(--bg-e5eeed);color:var(--fg-22524b)}button.danger{background:var(--bg-fff0ef);color:var(--fg-a33329)}button:disabled{opacity:.5}.muted{color:var(--fg-687781);font-size:12px}.hero{background:var(--bg-133d3a);color:var(--fg-fff)}.hero .muted{color:var(--fg-b6d7d0)}.number{font-size:32px;font-weight:750;letter-spacing:-1px}.negative{color:var(--fg-bd3434)}.hero .negative{color:var(--fg-ffc5c5)}.smallnum{font-weight:700;font-size:20px}.stat{background:var(--bg-f4f8f7);padding:12px;border-radius:12px}.form3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.form4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}th,td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--bd-e9eeee)}th{color:var(--fg-687781);background:var(--bg-f7faf9)}td.num{text-align:right;font-variant-numeric:tabular-nums}th.num{text-align:right}.pill{border-radius:100px;background:var(--bg-fff3dc);color:var(--fg-8b5900);font-size:11px;padding:3px 7px}.pill.ok{background:var(--bg-e0f4e8);color:var(--fg-246644)}.warn{background:var(--bg-fff5df);border-radius:10px;padding:12px;color:var(--fg-805b16);font-size:13px}.bar{height:12px;background:var(--bg-e6eeee);border-radius:10px;overflow:hidden}.bar>div{height:100%;background:var(--bg-36a68b)}.monthline{padding:10px 0;border-bottom:1px solid var(--bd-eef1f2)}.monthline button{padding:4px 9px;font-size:12px}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:10px}details{margin-top:12px}summary{cursor:pointer;color:var(--fg-14675b);font-weight:600}.note{font-size:12px;color:var(--fg-667681);line-height:1.7}.toggle{display:flex;gap:8px;align-items:center;font-size:13px}.topnav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.topnav button{background:var(--bg-fff);color:var(--fg-275b53);border:1px solid var(--bd-cbded9)}.topnav button.active{background:var(--bg-16695d);color:var(--fg-fff)}.hidden{display:none!important}@media(max-width:720px){.grid,.form3,.form4{grid-template-columns:1fr}.number{font-size:27px}.card{padding:15px}main{margin-top:16px}}
+
+.history-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:12px 0}.history-nav button{font-size:13px}.actual{background:var(--bg-e0f4e8);color:var(--fg-246644)}.monthline .actual-value{color:var(--fg-16695d)}.history-note{background:var(--bg-edf7f4);padding:12px;border-radius:10px;color:var(--fg-21574f);font-size:13px;line-height:1.6}.historical-value{color:var(--fg-52616c)}.period-label{font-weight:650}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--bd-61aa9b);outline-offset:2px}
+.inlinehelp{color:var(--fg-4e6b69);font-size:12px;line-height:1.65;margin:4px 0 10px}
 .kpi-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.kpi{background:#f4f8f7;border-radius:12px;padding:14px}.kpi .value{font-size:21px;font-weight:750;margin-top:4px}
-.callout{background:#edf7f4;color:#21574f;padding:11px 13px;border-radius:10px;font-size:13px;line-height:1.65}
+.kpi{background:var(--bg-f4f8f7);border-radius:12px;padding:14px}.kpi .value{font-size:21px;font-weight:750;margin-top:4px}
+.callout{background:var(--bg-edf7f4);color:var(--fg-21574f);padding:11px 13px;border-radius:10px;font-size:13px;line-height:1.65}
 .btnrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.compact{max-width:130px}.bad{color:#bd3434}.tablewrap td button{font-size:12px;padding:6px 8px}
-.tablewrap tr:nth-child(even){background:#fcfdfd}.section-note{margin:0 0 12px;font-size:13px;color:#566f78;line-height:1.65}
+.compact{max-width:130px}.bad{color:var(--fg-bd3434)}.tablewrap td button{font-size:12px;padding:6px 8px}
+.tablewrap tr:nth-child(even){background:var(--bg-fcfdfd)}.section-note{margin:0 0 12px;font-size:13px;color:var(--fg-566f78);line-height:1.65}
 .topnav{overflow-x:auto;flex-wrap:nowrap}.topnav button{white-space:nowrap}
 @media(max-width:720px){.kpi-grid{grid-template-columns:1fr 1fr}.kpi .value{font-size:18px}}
 @media(max-width:420px){.kpi-grid{grid-template-columns:1fr}}
 
-.calc-guidance{padding:12px 15px;border:1px solid #cbe5dc;border-radius:12px;background:#eaf7f1;margin-bottom:14px;font-size:13px;line-height:1.7;color:#184e43}.calc-guidance code{background:#d4eee5;border-radius:4px;padding:2px 4px}.calc-preview{font-size:12px;color:#14675b;min-height:1.4em;margin-top:4px}.calc-preview.invalid{color:#b63e34}input.money-invalid{border-color:#b63e34;background:#fff8f7}
-.chart-scroller{overflow-x:auto;overflow-y:hidden;cursor:grab;touch-action:pan-x pan-y;overscroll-behavior-x:contain;scrollbar-color:#a4c8c1 #eef4f3;border:1px solid #edf1f2;border-radius:12px;background:#fff;user-select:none;-webkit-user-select:none}
-.chart-scroller.dragging{cursor:grabbing}.chart-scroller svg{display:block;max-width:none}.chart-selected{display:flex;justify-content:space-between;align-items:center;background:#eff7f5;padding:12px 15px;border-radius:12px;margin-bottom:12px}.chart-legend{display:flex;align-items:center;gap:15px;flex-wrap:wrap;font-size:12px;color:#52616c;margin-top:12px}.chart-legend>span{display:flex;align-items:center;gap:5px}.legend-line{width:24px;border-top:3px solid #16816a;display:inline-block}.forecast-line{border-color:#2d8c91;border-top-style:dashed}.chart-actions{display:flex;gap:8px;justify-content:space-between;margin-top:12px}.monthly-summary{margin-top:18px}
+.calc-guidance{padding:12px 15px;border:1px solid var(--bd-cbe5dc);border-radius:12px;background:var(--bg-eaf7f1);margin-bottom:14px;font-size:13px;line-height:1.7;color:var(--fg-184e43)}.calc-guidance code{background:var(--bg-d4eee5);border-radius:4px;padding:2px 4px}.calc-preview{font-size:12px;color:var(--fg-14675b);min-height:1.4em;margin-top:4px}.calc-preview.invalid{color:var(--fg-b63e34)}input.money-invalid{border-color:var(--bd-b63e34);background:var(--bg-fff8f7)}
+.chart-scroller{overflow-x:auto;overflow-y:hidden;cursor:grab;touch-action:pan-x pan-y;overscroll-behavior-x:contain;scrollbar-color:var(--bd-a4c8c1) var(--bd-eef4f3);border:1px solid var(--bd-edf1f2);border-radius:12px;background:var(--bg-fff);user-select:none;-webkit-user-select:none}
+.chart-scroller.dragging{cursor:grabbing}.chart-scroller svg{display:block;max-width:none}.chart-selected{display:flex;justify-content:space-between;align-items:center;background:var(--bg-eff7f5);padding:12px 15px;border-radius:12px;margin-bottom:12px}.chart-legend{display:flex;align-items:center;gap:15px;flex-wrap:wrap;font-size:12px;color:var(--fg-52616c);margin-top:12px}.chart-legend>span{display:flex;align-items:center;gap:5px}.legend-line{width:24px;border-top:3px solid var(--bd-16816a);display:inline-block}.forecast-line{border-color:var(--bd-2d8c91);border-top-style:dashed}.chart-actions{display:flex;gap:8px;justify-content:space-between;margin-top:12px}.monthly-summary{margin-top:18px}
 
 /* PWA mobile ergonomics */
-html{-webkit-text-size-adjust:100%}body{background:#f3f6f8}header{padding:15px 18px}header h1{font-size:19px}
+html{-webkit-text-size-adjust:100%}body{background:var(--bg-f3f6f8)}header{padding:15px 18px}header h1{font-size:19px}
 main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
-.topnav{position:fixed;bottom:0;left:0;right:0;z-index:25;margin:0;background:#fff;padding:9px 10px calc(9px + env(safe-area-inset-bottom));border-top:1px solid #dce8e4;box-shadow:0 -3px 18px #142c2610;gap:6px;overflow-x:auto;scrollbar-width:none}
+.topnav{position:fixed;bottom:0;left:0;right:0;z-index:25;margin:0;background:var(--bg-fff);padding:9px 10px calc(9px + env(safe-area-inset-bottom));border-top:1px solid var(--bd-dce8e4);box-shadow:0 -3px 18px var(--sh-142c2610);gap:6px;overflow-x:auto;scrollbar-width:none}
 .topnav::-webkit-scrollbar{display:none}.topnav button{font-size:12px;padding:9px 11px;flex:0 0 auto;border-radius:11px}
-.pwa-notice{font-size:12px;line-height:1.65;padding:11px 13px;border-radius:11px;color:#3d665d;background:#e6f3ef;margin-bottom:12px}
+.pwa-notice{font-size:12px;line-height:1.65;padding:11px 13px;border-radius:11px;color:var(--fg-3d665d);background:var(--bg-e6f3ef);margin-bottom:12px}
 .number,.smallnum,.kpi .value,input[data-money]{font-variant-numeric:tabular-nums}
 @media(max-width:720px){main{margin-top:12px}header{border-bottom-left-radius:14px;border-bottom-right-radius:14px}.card{margin-bottom:12px}.chart-scroller{min-height:200px}.sectionhead{flex-wrap:wrap}}
 
@@ -42,10 +44,10 @@ main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 
 /* PWA 0.2: 横スワイプとiPhone用データ復元 */
 body{touch-action:pan-y} .chart-scroller,.tablewrap,.topnav{touch-action:auto}
-.restore-box{margin-top:16px;padding:16px;border:1px solid #c9e1dc;border-radius:12px;background:#f4faf8}
+.restore-box{margin-top:16px;padding:16px;border:1px solid var(--bd-c9e1dc);border-radius:12px;background:var(--bg-f4faf8)}
 .restore-box .btnrow{margin:12px 0}.restore-box textarea{display:block;width:100%;min-height:125px;font-family:ui-monospace,monospace;font-size:12px;line-height:1.5;margin:9px 0}
-.restore-box button{min-height:44px}.restore-file{font-size:16px;max-width:100%;width:100%;margin:10px 0;padding:8px;background:#fff;border:1px solid #c8d8d2;border-radius:8px}
-.restore-status{font-size:13px;line-height:1.6;color:#225d52}
+.restore-box button{min-height:44px}.restore-file{font-size:16px;max-width:100%;width:100%;margin:10px 0;padding:8px;background:var(--bg-fff);border:1px solid var(--bd-c8d8d2);border-radius:8px}
+.restore-status{font-size:13px;line-height:1.6;color:var(--fg-225d52)}
 
 /* PWA 0.2.2: bottom navigation tap area and home indicator clearance.
    Keep a physical minimum even when safe-area-inset-bottom is reported as 0. */
@@ -64,41 +66,41 @@ html.ios-pwa-standalone main { padding-bottom:calc(180px + max(48px, env(safe-ar
 
 
 /* 0.3: native-like 5-tab layout, preserves existing localStorage schema. */
-:root{color:#182e2a;background:#f2f6f5;--bottom-clear:calc(92px + max(32px,env(safe-area-inset-bottom,0px)))}
-body{background:#f2f6f5;color:#182e2a;-webkit-tap-highlight-color:transparent}
-header{background:#f2f6f5;padding:calc(10px + env(safe-area-inset-top,0px)) 20px 6px;min-height:76px;color:#124b42}
+:root{color:var(--fg-182e2a);background:var(--bg-f2f6f5);--bottom-clear:calc(92px + max(32px,env(safe-area-inset-bottom,0px)))}
+body{background:var(--bg-f2f6f5);color:var(--fg-182e2a);-webkit-tap-highlight-color:transparent}
+header{background:var(--bg-f2f6f5);padding:calc(10px + env(safe-area-inset-top,0px)) 20px 6px;min-height:76px;color:var(--fg-124b42)}
 header .brand{max-width:1080px;margin:0 auto;display:flex;gap:10px;align-items:center}
 header .brand img{width:40px;height:40px;border-radius:11px;object-fit:cover}
 header .brand strong{font-size:20px;font-weight:800;display:block;letter-spacing:.02em}
-header .brand small{color:#647670;display:block;font-size:10px;margin-top:2px}
+header .brand small{color:var(--fg-647670);display:block;font-size:10px;margin-top:2px}
 main{margin:6px auto;padding:0 16px var(--bottom-clear)}
-.view-heading{margin:12px 2px 16px}.view-heading h2{font-size:24px;font-weight:800;margin:0;letter-spacing:.02em}.view-heading p{color:#647670;margin:6px 0;font-size:13px}
-.card{border-radius:18px;box-shadow:none;border:1px solid #e3ebe8;padding:18px;margin-bottom:14px;background:#fff}
-.card h2{font-size:16px;font-weight:750;color:#182e2a}
-.card.hero{background:#124b42;color:white;border:none;padding:22px}
-.card.hero .number{font-size:34px;color:white}
-.card.hero .muted{color:#c6e0d9}
-.card .number{font-weight:800}.stat,.kpi{background:#f2f6f5;border-radius:12px}
-.topnav{position:fixed;bottom:0;left:0;right:0;z-index:100;display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);justify-content:stretch;align-items:stretch;gap:0;overflow:visible;padding:8px 4px calc(9px + max(32px,env(safe-area-inset-bottom,0px)));background:#fff;border-top:1px solid #dfe7e4;box-shadow:0 -1px 12px #122b2408}
-.topnav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;width:100%;height:52px;padding:5px 1px!important;border:0!important;border-radius:12px!important;background:transparent!important;color:#71847d!important;font-size:11px!important;font-weight:600;white-space:nowrap}
-.topnav button.active{color:#167760!important;background:#e8f4ef!important}
+.view-heading{margin:12px 2px 16px}.view-heading h2{font-size:24px;font-weight:800;margin:0;letter-spacing:.02em}.view-heading p{color:var(--fg-647670);margin:6px 0;font-size:13px}
+.card{border-radius:18px;box-shadow:none;border:1px solid var(--bd-e3ebe8);padding:18px;margin-bottom:14px;background:var(--bg-fff)}
+.card h2{font-size:16px;font-weight:750;color:var(--fg-182e2a)}
+.card.hero{background:var(--bg-124b42);color:var(--fg-fff);border:none;padding:22px}
+.card.hero .number{font-size:34px;color:var(--fg-fff)}
+.card.hero .muted{color:var(--fg-c6e0d9)}
+.card .number{font-weight:800}.stat,.kpi{background:var(--bg-f2f6f5);border-radius:12px}
+.topnav{position:fixed;bottom:0;left:0;right:0;z-index:100;display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);justify-content:stretch;align-items:stretch;gap:0;overflow:visible;padding:8px 4px calc(9px + max(32px,env(safe-area-inset-bottom,0px)));background:var(--bg-fff);border-top:1px solid var(--bd-dfe7e4);box-shadow:0 -1px 12px var(--sh-122b2408)}
+.topnav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;width:100%;height:52px;padding:5px 1px!important;border:0!important;border-radius:12px!important;background:transparent!important;color:var(--fg-71847d)!important;font-size:11px!important;font-weight:600;white-space:nowrap}
+.topnav button.active{color:var(--fg-167760)!important;background:var(--bg-e8f4ef)!important}
 .topnav .navicon{font-family:system-ui,sans-serif;font-size:23px;font-weight:350;line-height:24px;height:24px}
-button{min-height:43px;font-weight:650}button.secondary{background:#e8f4ef;color:#176a59}
-input,select,textarea{border:1px solid #dce7e2;border-radius:11px;background:#f8faf9;color:#182e2a;min-height:46px;font-size:16px}
+button{min-height:43px;font-weight:650}button.secondary{background:var(--bg-e8f4ef);color:var(--fg-176a59)}
+input,select,textarea{border:1px solid var(--bd-dce7e2);border-radius:11px;background:var(--bg-f8faf9);color:var(--fg-182e2a);min-height:46px;font-size:16px}
 .form3,.form4{gap:12px}.form3 label,.form4 label{font-size:13px}
 #pwaInfo{display:none}.calc-guidance{display:none!important}
 #subviewBar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 0 16px}
-#subviewBar.hidden{display:none!important}#subviewBar button{background:transparent;color:#167760;padding:10px 4px}
-#subviewLabel{font-size:17px}.more-menu{background:#fff;border:1px solid #e3ebe8;border-radius:18px;overflow:hidden}
-.more-menu button{background:#fff;color:#182e2a;border-bottom:1px solid #e3ebe8;border-radius:0;width:100%;min-height:76px;display:flex;align-items:center;text-align:left;gap:14px;padding:12px 16px}
-.more-menu button:last-child{border-bottom:0}.more-ico{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:13px;color:#167760;background:#e8f4ef;font-size:23px;flex:none}
-.more-menu button span:nth-child(2){display:flex;flex-direction:column;gap:3px;flex:1}.more-menu b{font-size:16px}.more-menu small{font-size:12px;color:#647670}.chevron{font-size:27px;color:#9caea7}.more-footer{font-size:12px;text-align:center;color:#82958e;margin-top:24px}
-.card-list{display:grid;gap:8px}.managed-card{display:flex;align-items:center;gap:9px;background:#f2f6f5;border-radius:12px;padding:10px}
-.managed-card .managed-name{flex:1;min-width:0}.managed-card b{display:block;font-size:14px;overflow-wrap:anywhere}.managed-card small{font-size:11px;color:#647670}
+#subviewBar.hidden{display:none!important}#subviewBar button{background:transparent;color:var(--fg-167760);padding:10px 4px}
+#subviewLabel{font-size:17px}.more-menu{background:var(--bg-fff);border:1px solid var(--bd-e3ebe8);border-radius:18px;overflow:hidden}
+.more-menu button{background:var(--bg-fff);color:var(--fg-182e2a);border-bottom:1px solid var(--bd-e3ebe8);border-radius:0;width:100%;min-height:76px;display:flex;align-items:center;text-align:left;gap:14px;padding:12px 16px}
+.more-menu button:last-child{border-bottom:0}.more-ico{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:13px;color:var(--fg-167760);background:var(--bg-e8f4ef);font-size:23px;flex:none}
+.more-menu button span:nth-child(2){display:flex;flex-direction:column;gap:3px;flex:1}.more-menu b{font-size:16px}.more-menu small{font-size:12px;color:var(--fg-647670)}.chevron{font-size:27px;color:var(--fg-9caea7)}.more-footer{font-size:12px;text-align:center;color:var(--fg-82958e);margin-top:24px}
+.card-list{display:grid;gap:8px}.managed-card{display:flex;align-items:center;gap:9px;background:var(--bg-f2f6f5);border-radius:12px;padding:10px}
+.managed-card .managed-name{flex:1;min-width:0}.managed-card b{display:block;font-size:14px;overflow-wrap:anywhere}.managed-card small{font-size:11px;color:var(--fg-647670)}
 .managed-card button{font-size:12px;min-height:38px;padding:7px 10px}.managed-card .danger{padding:7px 8px}
-#cardEditor{padding:15px;background:#f6faf8;border-radius:12px}#cardEditor h3{margin:0 0 12px;font-size:16px}
+#cardEditor{padding:15px;background:var(--bg-f6faf8);border-radius:12px}#cardEditor h3{margin:0 0 12px;font-size:16px}
 .chart-scroller{touch-action:pan-x;overscroll-behavior-x:contain}
-.compact-description{font-size:12px;color:#788780}.tablewrap{max-width:100%}
+.compact-description{font-size:12px;color:var(--fg-788780)}.tablewrap{max-width:100%}
 @media(max-width:720px){.grid,.form3,.form4{grid-template-columns:1fr}.card{padding:16px}.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card .number{font-size:30px}main{padding-left:14px;padding-right:14px}}
 @media(display-mode:standalone){header{padding-top:calc(12px + env(safe-area-inset-top,0px))}main{padding-bottom:calc(118px + max(32px,env(safe-area-inset-bottom,0px)))}}
 
@@ -149,26 +151,26 @@ header .brand small{letter-spacing:.01em}
 #dashboard>.grid .number{font-size:clamp(22px,5vw,33px);line-height:1.24;margin:5px 0}
 #dashboard>.grid .muted{line-height:1.4}
 #dashboard .history-note{font-size:12px;line-height:1.6;margin-bottom:12px!important;padding:11px 13px}
-#dashboard .graph-card{border-color:#dbe9e4}
+#dashboard .graph-card{border-color:var(--bd-dbe9e4)}
 #dashboard .graph-card h2{margin-bottom:0}
-#dashboard .graph-card .chart-selected{background:#f0f7f4;border:1px solid #e1efea}
+#dashboard .graph-card .chart-selected{background:var(--bg-f0f7f4);border:1px solid var(--bd-e1efea)}
 #dashboard .graph-card .chart-selected .smallnum{font-size:21px;letter-spacing:-.02em}
-#dashboard .graph-card .chart-scroller{border:0;background:#fff;scrollbar-width:none}
+#dashboard .graph-card .chart-scroller{border:0;background:var(--bg-fff);scrollbar-width:none}
 #dashboard .graph-card .chart-scroller::-webkit-scrollbar{display:none}
 #dashboard .graph-card .chart-legend{font-size:11px;line-height:1.45}
 #dashboard .graph-card .chart-actions{margin-top:10px}
 #dashboard .graph-card .chart-actions button{min-height:42px}
 #dashboard .graph-card .graph-help{font-size:11px;line-height:1.55}
-#dashboard #months{border-top:1px solid #edf1ef;padding-top:5px}
-.form3 label,.form4 label{font-size:13px;font-weight:600;color:#506860}
-input,select,textarea{background:#fff;border:1px solid #d6e3de;transition:border-color .16s ease,box-shadow .16s ease}
-input:focus,select:focus,textarea:focus{outline:none;border-color:#44998b;box-shadow:0 0 0 3px rgba(44,139,121,.13)}
+#dashboard #months{border-top:1px solid var(--bd-edf1ef);padding-top:5px}
+.form3 label,.form4 label{font-size:13px;font-weight:600;color:var(--fg-506860)}
+input,select,textarea{background:var(--bg-fff);border:1px solid var(--bd-d6e3de);transition:border-color .16s ease,box-shadow .16s ease}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--bd-44998b);box-shadow:0 0 0 3px rgba(44,139,121,.13)}
 button{transition:filter .15s ease,transform .13s ease}
 button:active{filter:brightness(.94);transform:scale(.99)}
 .topnav button{transition:color .14s ease,background-color .14s ease}
 .topnav button.active .navicon{transform:translateY(-1px)}
 .topnav .navicon{transition:transform .18s ease}
-.more-menu button:active{background:#f2f8f5}
+.more-menu button:active{background:var(--bg-f2f8f5)}
 .more-menu .more-ico{font-size:20px}
 @media(max-width:720px){
   #dashboard>.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
@@ -185,14 +187,14 @@ button:active{filter:brightness(.94);transform:scale(.99)}
 /* Ver.0.3.4: mobile-friendly month and graph navigation, without changing saved data. */
 .month-chooser{display:grid;grid-template-columns:42px minmax(0,1fr) 42px;gap:7px;align-items:center;min-width:0;width:100%}
 .month-chooser input[type=month]{min-width:0;width:100%;max-width:100%;height:46px;padding:8px 7px;text-align:center;font-size:15px}
-.month-chooser .month-step{height:46px;min-height:46px;padding:0;background:#e8f4ef;color:#14584d;border:1px solid #d7e9e2;border-radius:11px;font-size:25px;line-height:1}
-.month-chooser .month-step:active{background:#d4e9df}
+.month-chooser .month-step{height:46px;min-height:46px;padding:0;background:var(--bg-e8f4ef);color:var(--fg-14584d);border:1px solid var(--bd-d7e9e2);border-radius:11px;font-size:25px;line-height:1}
+.month-chooser .month-step:active{background:var(--bg-d4e9df)}
 #dashboard .chart-selected{align-items:center;gap:12px;flex-wrap:nowrap}
 #dashboard .chart-reading{min-width:0;flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:5px}
 #dashboard .chart-reading .smallnum{line-height:1.2;font-variant-numeric:tabular-nums}
 #dashboard .chart-reading .pill{max-width:100%;white-space:normal}
 .chart-month-controls{display:flex;gap:7px;flex:none}
-.chart-month-controls button{height:42px;width:42px;min-height:42px;border:1px solid #d8e8e3;background:#fff;border-radius:12px;padding:0;font-size:24px;color:#145e51}
+.chart-month-controls button{height:42px;width:42px;min-height:42px;border:1px solid var(--bd-d8e8e3);background:var(--bg-fff);border-radius:12px;padding:0;font-size:24px;color:var(--fg-145e51)}
 .chart-month-controls button:disabled{opacity:.28}
 #chartCanvas .chart-point{transition:r .18s ease,stroke-width .18s ease}
 @media(max-width:390px){.month-chooser{grid-template-columns:39px minmax(0,1fr) 39px;gap:5px}.month-chooser input[type=month]{font-size:14px;padding:5px}.chart-month-controls button{width:38px;height:40px;min-height:40px}}
@@ -200,17 +202,17 @@ button:active{filter:brightness(.94);transform:scale(.99)}
 /* Ver.0.3.6: fixed Y-axis labels as the timeline scrolls horizontally. */
 #dashboard .chart-viewport{position:relative;min-width:0;overflow:hidden;border-radius:12px}
 #dashboard .chart-viewport .chart-scroller{border-radius:12px}
-#dashboard .chart-axis{position:absolute;top:0;left:0;z-index:3;width:54px;height:245px;pointer-events:none;background:linear-gradient(90deg,#fff 0%,#fff 82%,rgba(255,255,255,.92) 100%);border-right:1px solid #ebf0ed}
+#dashboard .chart-axis{position:absolute;top:0;left:0;z-index:3;width:54px;height:245px;pointer-events:none;background:linear-gradient(90deg,var(--bg-fff) 0%,var(--bg-fff) 82%,rgba(255,255,255,.92) 100%);border-right:1px solid var(--bd-ebf0ed)}
 #dashboard .chart-axis svg{display:block}
-#dashboard .chart-viewport:focus-within{outline:2px solid #8bbbae;outline-offset:2px}
+#dashboard .chart-viewport:focus-within{outline:2px solid var(--bd-8bbbae);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){#dashboard section{transition:none!important}}
-.due-date{white-space:nowrap;font-variant-numeric:tabular-nums}.due-shift{display:block;color:#547b72;font-size:11px;white-space:nowrap;margin-top:3px}
+.due-date{white-space:nowrap;font-variant-numeric:tabular-nums}.due-shift{display:block;color:var(--fg-547b72);font-size:11px;white-space:nowrap;margin-top:3px}
 /* PWA 0.4.0: touch-friendly date fields and direct chart month navigation */
 .date-chooser{display:flex;align-items:stretch;gap:8px;min-width:0}
 .date-chooser input[type=date]{min-width:0;flex:1 1 auto;width:0;font-size:16px;min-height:48px}
 .date-chooser .open-date{flex:0 0 auto;min-height:48px;padding:9px 12px;font-size:13px;white-space:nowrap}
-.chart-jump{margin:10px 0 12px;padding:11px 12px;background:#f4f9f7;border-radius:12px;border:1px solid #dceae5}
-.chart-jump label{margin:0 0 7px;font-size:12px;color:#4c7168}
+.chart-jump{margin:10px 0 12px;padding:11px 12px;background:var(--bg-f4f9f7);border-radius:12px;border:1px solid var(--bd-dceae5)}
+.chart-jump label{margin:0 0 7px;font-size:12px;color:var(--fg-4c7168)}
 .chart-jump-controls{display:flex;gap:8px;align-items:center;min-width:0}
 .chart-jump-controls input[type=month]{flex:1 1 auto;min-width:0;width:0;font-size:16px;min-height:44px}
 .chart-jump-controls button{flex:0 0 auto;min-height:44px;white-space:nowrap}
@@ -221,7 +223,7 @@ button:active{filter:brightness(.94);transform:scale(.99)}
 #salaries .btnrow:has(#saveSalary),#savings .btnrow:has(#saveSaving),#cards .btnrow:has(#saveCard){
   position:sticky;bottom:calc(88px + max(32px,env(safe-area-inset-bottom,0px)));
   z-index:12;display:flex;align-items:center;gap:8px;flex-wrap:wrap;
-  padding:10px;border:1px solid #d8e8e2;border-radius:14px;
+  padding:10px;border:1px solid var(--bd-d8e8e2);border-radius:14px;
   background:rgba(255,255,255,.97);box-shadow:0 5px 20px rgba(12,54,43,.09);
   -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
 }
@@ -229,11 +231,11 @@ button:active{filter:brightness(.94);transform:scale(.99)}
 #salaries .btnrow .muted,#savings .btnrow .muted,#cards .btnrow .muted{font-size:11px;text-align:center;flex:1}
 #uiToast{position:fixed;z-index:300;left:50%;bottom:calc(104px + max(32px,env(safe-area-inset-bottom,0px)));
  transform:translate(-50%,12px);width:max-content;max-width:calc(100vw - 36px);
- padding:12px 17px;background:#153e37;color:#fff;border-radius:14px;
+ padding:12px 17px;background:var(--bg-153e37);color:var(--fg-fff);border-radius:14px;
  box-shadow:0 8px 24px rgba(4,45,36,.20);font-size:14px;font-weight:650;
  opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s ease,transform .2s ease,visibility .2s}
 #uiToast.visible{opacity:1;visibility:visible;transform:translate(-50%,0)}
-#uiToast::before{content:'✓';display:inline-block;margin-right:9px;font-weight:800;color:#bcf2d9}
+#uiToast::before{content:'✓';display:inline-block;margin-right:9px;font-weight:800;color:var(--fg-bcf2d9)}
 @media(max-width:720px){
   #salaries .card:first-of-type,#savings .card:first-of-type{padding-bottom:8px}
   #salaries .form3,#savings .form3,#cards .form4{row-gap:12px}
@@ -242,10 +244,10 @@ button:active{filter:brightness(.94);transform:scale(.99)}
 @media(prefers-reduced-motion:reduce){#uiToast{transition:none}}
 
 /* v0.3.9 – make the selected chart month clear and touch targets forgiving. */
-#dashboard .chart-selected{border:1px solid #d9e8e2;background:#f0f7f4;border-radius:14px}
-#dashboard .chart-reading .muted{font-weight:650;color:#426b5d}
-#dashboard .chart-month-controls button{background:#fff;box-shadow:0 1px 3px #163d3210}
-#dashboard .chart-viewport{box-shadow:inset 0 0 0 1px #edf1ee}
+#dashboard .chart-selected{border:1px solid var(--bd-d9e8e2);background:var(--bg-f0f7f4);border-radius:14px}
+#dashboard .chart-reading .muted{font-weight:650;color:var(--fg-426b5d)}
+#dashboard .chart-month-controls button{background:var(--bg-fff);box-shadow:0 1px 3px var(--sh-163d3210)}
+#dashboard .chart-viewport{box-shadow:inset 0 0 0 1px var(--sh-edf1ee)}
 #chartCanvas svg [data-chart-month]{-webkit-tap-highlight-color:transparent}
 #dashboard .chart-selected .pill{font-size:11px}
 #dashboard .chart-actions button{min-height:44px}
@@ -339,10 +341,10 @@ header,main,section,.card,.form3,.form4,.btnrow,.managed-card,.managed-card .man
 #salaries .month-chooser .month-display,#savings .month-chooser .month-display,#cards .month-chooser .month-display{
   grid-column:1/-1!important;grid-row:1!important;min-width:0!important;width:100%!important;
   display:flex;align-items:center;justify-content:space-between;gap:10px;
-  height:52px;min-height:52px;background:#fff;border:1px solid #cfe0da;border-radius:12px;
-  color:#183a33;font-size:16px;font-weight:600;padding:0 15px;text-align:left;
+  height:52px;min-height:52px;background:var(--bg-fff);border:1px solid var(--bd-cfe0da);border-radius:12px;
+  color:var(--fg-183a33);font-size:16px;font-weight:600;padding:0 15px;text-align:left;
 }
-.month-display span{font-size:15px;color:#598178}
+.month-display span{font-size:15px;color:var(--fg-598178)}
 #salaries .month-chooser .month-step,#savings .month-chooser .month-step,#cards .month-chooser .month-step{
   grid-row:2!important;min-width:0!important;width:100%!important;height:42px!important;
   min-height:42px!important;flex:none!important;margin:0!important;align-self:stretch!important;
@@ -350,10 +352,10 @@ header,main,section,.card,.form3,.form4,.btnrow,.managed-card,.managed-card .man
 #salaries .month-chooser .month-step:first-child,#savings .month-chooser .month-step:first-child,#cards .month-chooser .month-step:first-child{grid-column:1!important}
 #salaries .month-chooser .month-step:last-child,#savings .month-chooser .month-step:last-child,#cards .month-chooser .month-step:last-child{grid-column:2!important}
 .month-picker-overlay{position:fixed;inset:0;z-index:1000;background:rgba(6,30,26,.45);display:flex;align-items:center;justify-content:center;padding:18px}
-.month-picker-panel{background:#fff;border-radius:20px;padding:22px;width:min(100%,350px);box-shadow:0 16px 48px #092d2530}
-.month-picker-panel h2{font-size:19px;margin:0 0 18px;color:#124b42}
+.month-picker-panel{background:var(--bg-fff);border-radius:20px;padding:22px;width:min(100%,350px);box-shadow:0 16px 48px var(--sh-092d2530)}
+.month-picker-panel h2{font-size:19px;margin:0 0 18px;color:var(--fg-124b42)}
 .month-picker-columns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.month-picker-columns label{font-size:13px;font-weight:700;color:#426158}
+.month-picker-columns label{font-size:13px;font-weight:700;color:var(--fg-426158)}
 .month-picker-columns select{font-size:17px;min-height:50px;margin-top:7px}
 .month-picker-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
 .month-picker-actions button{min-height:48px}
@@ -372,8 +374,8 @@ header,main,section,.card,.form3,.form4,.btnrow,.managed-card,.managed-card .man
 #managedCards{clear:both;display:grid;gap:10px;padding-top:4px}
 .daily-ledger .ledger-controls{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:8px;align-items:center;margin:0 0 10px}
 .daily-ledger .ledger-controls #monthSelect{width:100%;min-width:0;max-width:100%;min-height:46px;text-align:center;font-weight:700}
-.daily-ledger .ledger-controls .ledger-step{height:46px;min-height:46px;padding:0;background:#e8f4ef;color:#14584d;border:1px solid #d7e9e2;border-radius:11px;font-size:26px;line-height:1}
-.daily-ledger .ledger-controls .ledger-step:active{background:#d4e9df}
+.daily-ledger .ledger-controls .ledger-step{height:46px;min-height:46px;padding:0;background:var(--bg-e8f4ef);color:var(--fg-14584d);border:1px solid var(--bd-d7e9e2);border-radius:11px;font-size:26px;line-height:1}
+.daily-ledger .ledger-controls .ledger-step:active{background:var(--bg-d4e9df)}
 .daily-ledger .ledger-quick-actions{display:flex;gap:8px;margin:0 0 14px}
 .daily-ledger .ledger-quick-actions button{flex:1;min-height:40px;font-size:13px}
 @media(max-width:380px){.daily-ledger .ledger-controls{grid-template-columns:40px minmax(0,1fr) 40px;gap:6px}}
@@ -394,28 +396,28 @@ header,main,section,.card,.form3,.form4,.btnrow,.managed-card,.managed-card .man
 }
 
 /* 0.4.5: lighter forms, less reading before everyday entries. */
-#salaries .entry-notes,#savings .entry-notes,#cards .entry-notes{border:1px solid #dfebe6;background:#f6faf8;border-radius:12px;margin:0 0 16px;padding:10px 13px}
-.entry-notes summary{font-size:13px;color:#456c62;cursor:pointer;list-style:none;display:flex;align-items:center;gap:6px;min-height:28px}
+#salaries .entry-notes,#savings .entry-notes,#cards .entry-notes{border:1px solid var(--bd-dfebe6);background:var(--bg-f6faf8);border-radius:12px;margin:0 0 16px;padding:10px 13px}
+.entry-notes summary{font-size:13px;color:var(--fg-456c62);cursor:pointer;list-style:none;display:flex;align-items:center;gap:6px;min-height:28px}
 .entry-notes summary::-webkit-details-marker{display:none}
 .entry-notes summary:after{content:'⌄';margin-left:auto;font-size:18px;line-height:1}
 .entry-notes[open] summary:after{content:'⌃'}
 .entry-notes p{margin:8px 0 3px!important;font-size:12px!important;line-height:1.7!important}
-#managedCards .managed-card .card-quick-entry{grid-column:1 / -1;grid-row:3;min-height:42px!important;background:#e3f2ec!important;color:#0e6053!important;font-size:13px!important;border:1px solid #d3e6dd!important}
+#managedCards .managed-card .card-quick-entry{grid-column:1 / -1;grid-row:3;min-height:42px!important;background:var(--bg-e3f2ec)!important;color:var(--fg-0e6053)!important;font-size:13px!important;border:1px solid var(--bd-d3e6dd)!important}
 #cards .card-entry-form{scroll-margin-top:16px}
 #cards .managed-card{row-gap:7px}
 @media(max-width:720px){#dashboard .graph-card .chart-jump{margin-bottom:10px}}
 @media(prefers-reduced-motion:reduce){.entry-notes summary{scroll-behavior:auto}}
 /* 0.4.7: distinct zero-line and readable fixed-axis tick labels. */
-#dashboard .chart-axis{width:54px;background:linear-gradient(90deg,#fff 0%,#fff 90%,rgba(255,255,255,.85) 100%)}
+#dashboard .chart-axis{width:54px;background:linear-gradient(90deg,var(--bg-fff) 0%,var(--bg-fff) 90%,rgba(255,255,255,.85) 100%)}
 /* Ver.0.5.0: stable axis note and reliable vertical scale near present day. */
-#dashboard .axis-range-note{font-size:11px;line-height:1.5;color:#628079;margin:4px 2px 9px}
+#dashboard .axis-range-note{font-size:11px;line-height:1.5;color:var(--fg-628079);margin:4px 2px 9px}
 #dashboard .chart-viewport{overflow:hidden}
 /* v0.5.0: financial accuracy reminder — visible only when legacy 27-day placeholders are detected. */
-.due-review{border:1px solid #e7d7b3;background:#fff9e9;border-radius:14px;padding:13px 15px;margin:12px 0 16px;color:#614e27;font-size:13px;line-height:1.65}
+.due-review{border:1px solid var(--bd-e7d7b3);background:var(--bg-fff9e9);border-radius:14px;padding:13px 15px;margin:12px 0 16px;color:var(--fg-614e27);font-size:13px;line-height:1.65}
 .due-review strong{display:block;font-size:14px;margin-bottom:5px}
 .due-review p{margin:0 0 9px}
 .due-review button{min-height:44px;white-space:normal;text-align:center}
-.due-review small{display:block;margin-top:8px;color:#705f3b;font-size:11px}
+.due-review small{display:block;margin-top:8px;color:var(--fg-705f3b);font-size:11px}
 #dueWarningDashboard button{display:block;margin-top:10px}
 @media(max-width:720px){#cards .due-review{margin-top:10px}#cards .due-review button{width:100%}}
 
@@ -450,60 +452,60 @@ header .brand{min-width:0}
  #dashboard .sectionhead:has([data-goto="salaries"]) h2{font-size:17px;flex:1 1 auto;line-height:1.3}
  #dashboard .sectionhead:has([data-goto="salaries"]) [data-goto="salaries"]{margin:0;min-height:42px;font-size:12px;padding:8px 10px;flex:0 0 auto}
  #cards #managedCards{gap:9px}
- #cards .managed-card{grid-template-columns:44px minmax(0,1fr) minmax(0,1fr)!important;padding:12px!important;gap:8px!important;border:1px solid #e3ece8}
+ #cards .managed-card{grid-template-columns:44px minmax(0,1fr) minmax(0,1fr)!important;padding:12px!important;gap:8px!important;border:1px solid var(--bd-e3ece8)}
  #cards .managed-card .more-ico{width:44px;height:44px;border-radius:12px}
  #cards .managed-card .managed-name b{font-size:15px}
  #cards .managed-card .managed-name small{font-size:12px}
  #cards .managed-card button[data-editcard],#cards .managed-card button[data-removecard]{font-size:12px!important;min-height:43px!important}
- #cards #managedCards .managed-card .card-quick-entry{min-height:43px!important;background:#e2f2ec!important;font-weight:700}
+ #cards #managedCards .managed-card .card-quick-entry{min-height:43px!important;background:var(--bg-e2f2ec)!important;font-weight:700}
  .topnav button{height:56px;min-height:56px!important;gap:4px;padding:5px 1px!important}
  .topnav button .navicon,.topnav button .navicon svg{width:23px;height:23px}
- .topnav button.active{background:#e3f2ec!important;color:#0b6a59!important}
+ .topnav button.active{background:var(--bg-e3f2ec)!important;color:var(--fg-0b6a59)!important}
 }
-.topnav button:focus-visible{outline:2px solid #2f897a;outline-offset:-3px}
-#cards .managed-card button.danger{background:#fae9e7!important;color:#a33f34!important}
-#cards .managed-card .card-quick-entry:active{background:#cce7dd!important}
+.topnav button:focus-visible{outline:2px solid var(--bd-2f897a);outline-offset:-3px}
+#cards .managed-card button.danger{background:var(--bg-fae9e7)!important;color:var(--fg-a33f34)!important}
+#cards .managed-card .card-quick-entry:active{background:var(--bg-cce7dd)!important}
 @media(prefers-reduced-motion:reduce){.topnav button,.topnav .navicon{transition:none!important}}
 
 /* v0.5.3: honest snapshots of month-end projections, saved only on request. */
-.forecast-snapshot{margin-top:15px;padding:13px;border:1px solid #dbeae5;background:#f6faf8;border-radius:14px;min-width:0}
+.forecast-snapshot{margin-top:15px;padding:13px;border:1px solid var(--bd-dbeae5);background:var(--bg-f6faf8);border-radius:14px;min-width:0}
 .forecast-snapshot-head{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:4px 10px}
 .forecast-snapshot-info{padding:11px 0;font-size:13px;line-height:1.7;overflow-wrap:anywhere}
 .forecast-snapshot button{min-height:44px;width:100%;font-weight:650}
 .forecast-snapshot button:disabled{opacity:.52}
-.forecast-snapshot .inlinehelp{margin:9px 0 0;color:#657971}
+.forecast-snapshot .inlinehelp{margin:9px 0 0;color:var(--fg-657971)}
 .forecast-diff{font-weight:650;white-space:nowrap}
-.forecast-diff.positive{color:#18705b}
-.forecast-diff.negative{color:#ac443b}
+.forecast-diff.positive{color:var(--fg-18705b)}
+.forecast-diff.negative{color:var(--fg-ac443b)}
 
 /* v0.5.4: monthly ledger summary, read-only and derived from calculated transactions. */
-.ledger-summary{border:1px solid #deebe5;background:#f5faf7;border-radius:14px;padding:13px;margin:12px 0 14px;min-width:0}
+.ledger-summary{border:1px solid var(--bd-deebe5);background:var(--bg-f5faf7);border-radius:14px;padding:13px;margin:12px 0 14px;min-width:0}
 .ledger-summary-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.ledger-summary-cell{min-width:0;padding:10px 8px;background:#fff;border:1px solid #e5efeb;border-radius:11px;text-align:center}
-.ledger-summary-cell small{display:block;color:#667a73;font-size:11px;margin-bottom:5px}
-.ledger-summary-cell strong{display:block;color:#174e44;font-variant-numeric:tabular-nums;font-size:clamp(13px,3.6vw,18px);overflow-wrap:anywhere}
-.ledger-summary-cell .outflow{color:#a34740}
-.ledger-summary-note{font-size:11px;line-height:1.6;color:#657971;margin:10px 2px 0}
-.ledger-summary-note.warn{color:#805b16;background:#fff5df;border-radius:9px;padding:9px;margin-top:10px}
+.ledger-summary-cell{min-width:0;padding:10px 8px;background:var(--bg-fff);border:1px solid var(--bd-e5efeb);border-radius:11px;text-align:center}
+.ledger-summary-cell small{display:block;color:var(--fg-667a73);font-size:11px;margin-bottom:5px}
+.ledger-summary-cell strong{display:block;color:var(--fg-174e44);font-variant-numeric:tabular-nums;font-size:clamp(13px,3.6vw,18px);overflow-wrap:anywhere}
+.ledger-summary-cell .outflow{color:var(--fg-a34740)}
+.ledger-summary-note{font-size:11px;line-height:1.6;color:var(--fg-657971);margin:10px 2px 0}
+.ledger-summary-note.warn{color:var(--fg-805b16);background:var(--bg-fff5df);border-radius:9px;padding:9px;margin-top:10px}
 @media(max-width:370px){.ledger-summary-grid{gap:5px}.ledger-summary-cell{padding:9px 5px}}
 
 /* v0.5.5: compact read-only input completeness panel. */
 .input-audit-card{padding:15px 16px}
 .input-audit-card .sectionhead{margin-bottom:10px}
 .input-audit-card .sectionhead h2{font-size:16px;margin:0}
-.input-audit-tabs{display:flex;gap:7px;padding:3px;border-radius:12px;background:#eff5f2;margin-bottom:12px}
-.input-audit-tabs button{flex:1;min-height:41px;background:transparent;color:#476a60;border-radius:9px;font-size:13px;font-weight:650;padding:7px}
-.input-audit-tabs button[aria-pressed="true"]{background:#fff;color:#0e5149;box-shadow:0 1px 5px #113b2d12}
-.audit-status{font-size:13px;line-height:1.55;margin:2px 0 12px;color:#4c6860}
+.input-audit-tabs{display:flex;gap:7px;padding:3px;border-radius:12px;background:var(--bg-eff5f2);margin-bottom:12px}
+.input-audit-tabs button{flex:1;min-height:41px;background:transparent;color:var(--fg-476a60);border-radius:9px;font-size:13px;font-weight:650;padding:7px}
+.input-audit-tabs button[aria-pressed="true"]{background:var(--bg-fff);color:var(--fg-0e5149);box-shadow:0 1px 5px var(--sh-113b2d12)}
+.audit-status{font-size:13px;line-height:1.55;margin:2px 0 12px;color:var(--fg-4c6860)}
 .audit-list{display:grid;gap:8px}
-.audit-row{display:flex;gap:9px;align-items:center;background:#f6f9f8;border:1px solid #ebf0ee;padding:10px 11px;border-radius:12px;min-width:0}
+.audit-row{display:flex;gap:9px;align-items:center;background:var(--bg-f6f9f8);border:1px solid var(--bd-ebf0ee);padding:10px 11px;border-radius:12px;min-width:0}
 .audit-row .audit-copy{flex:1;min-width:0;font-size:13px;line-height:1.4}
 .audit-row .audit-copy strong{display:block;font-size:13px;overflow-wrap:anywhere}
-.audit-row .audit-copy small{display:block;color:#6b7e76;font-size:11px;margin-top:3px}
-.audit-mark{flex:none;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#e2f3e9;color:#216b4f;font-weight:700;font-size:12px}
-.audit-mark.missing{background:#fff0d9;color:#9a6513}
-.audit-action{flex:none;background:#e4f2ec;color:#155e50;border:1px solid #d0e9dd;padding:8px 11px;border-radius:9px;min-height:40px;font-size:12px}
-.audit-help{font-size:11px;line-height:1.5;color:#718179;margin:12px 0 0}
+.audit-row .audit-copy small{display:block;color:var(--fg-6b7e76);font-size:11px;margin-top:3px}
+.audit-mark{flex:none;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--bg-e2f3e9);color:var(--fg-216b4f);font-weight:700;font-size:12px}
+.audit-mark.missing{background:var(--bg-fff0d9);color:var(--fg-9a6513)}
+.audit-action{flex:none;background:var(--bg-e4f2ec);color:var(--fg-155e50);border:1px solid var(--bd-d0e9dd);padding:8px 11px;border-radius:9px;min-height:40px;font-size:12px}
+.audit-help{font-size:11px;line-height:1.5;color:var(--fg-718179);margin:12px 0 0}
 @media(max-width:370px){.audit-row{flex-wrap:wrap}.audit-row .audit-action{margin-left:31px}}
 
 /* v0.5.8: glance-first dashboard — KPIs, graph, then optional controls and detail. */
@@ -516,7 +518,7 @@ header .brand{min-width:0}
 #dashboard .graph-card .sectionhead{margin-bottom:6px;min-height:40px}
 #dashboard .graph-card .chart-selected{margin-bottom:8px}
 #dashboard .graph-card .chart-jump{margin-top:12px}
-#dashboard .graph-card .axis-range-note{font-size:11px;margin:4px 0 8px;color:#697c76}
+#dashboard .graph-card .axis-range-note{font-size:11px;margin:4px 0 8px;color:var(--fg-697c76)}
 #dashboard #baselineInfo{font-size:12px;line-height:1.55;padding:10px 13px;margin-bottom:12px!important}
 @media(max-width:720px){
  #dashboard .graph-card{padding:12px 13px}
@@ -531,12 +533,12 @@ header .brand{min-width:0}
 #dashboard .chart-selected{margin:8px 0 10px;min-width:0}
 #dashboard .chart-reading{min-width:0}
 #dashboard .chart-reading .smallnum{overflow-wrap:anywhere}
-#dashboard .graph-options{margin:10px 0 2px;border:1px solid #e0ebe7;border-radius:12px;overflow:hidden;background:#f8fbf9}
-#dashboard .graph-options summary{display:flex;align-items:center;gap:10px;min-height:45px;margin:0;padding:11px 13px;color:#205b50;font-size:13px;font-weight:650;list-style:none;cursor:pointer}
+#dashboard .graph-options{margin:10px 0 2px;border:1px solid var(--bd-e0ebe7);border-radius:12px;overflow:hidden;background:var(--bg-f8fbf9)}
+#dashboard .graph-options summary{display:flex;align-items:center;gap:10px;min-height:45px;margin:0;padding:11px 13px;color:var(--fg-205b50);font-size:13px;font-weight:650;list-style:none;cursor:pointer}
 #dashboard .graph-options summary::-webkit-details-marker{display:none}
 #dashboard .graph-options summary::after{content:'⌄';margin-left:auto;font-size:20px;line-height:1;transition:transform .18s ease}
 #dashboard .graph-options[open] summary::after{transform:rotate(180deg)}
-#dashboard .graph-options-body{border-top:1px solid #e0ebe7;padding:12px}
+#dashboard .graph-options-body{border-top:1px solid var(--bd-e0ebe7);padding:12px}
 #dashboard .graph-options .chart-jump{margin:0 0 12px}
 #dashboard .graph-options .chart-legend{margin:9px 0;gap:8px 12px}
 #dashboard .graph-options .chart-actions{margin:12px 0 0}
@@ -551,22 +553,22 @@ header .brand{min-width:0}
 
 /* v0.6.5: Expo-style accessible date calendar and consistent action rows. */
 .date-picker-overlay{position:fixed;inset:0;z-index:1200;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(8,29,26,.58)}
-.date-picker-panel{width:min(100%,380px);max-height:calc(100dvh - 48px);overflow-y:auto;border-radius:20px;padding:17px;background:#fff;box-shadow:0 15px 60px #123e342e}
+.date-picker-panel{width:min(100%,380px);max-height:calc(100dvh - 48px);overflow-y:auto;border-radius:20px;padding:17px;background:var(--bg-fff);box-shadow:0 15px 60px var(--sh-123e342e)}
 .date-picker-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
-.date-picker-header strong{font-size:17px;color:#174e44}
-.date-picker-header button{width:46px;min-height:46px;padding:0;font-size:25px;background:#edf5f2;color:#17584d}
+.date-picker-header strong{font-size:17px;color:var(--fg-174e44)}
+.date-picker-header button{width:46px;min-height:46px;padding:0;font-size:25px;background:var(--bg-edf5f2);color:var(--fg-17584d)}
 .date-picker-week,.date-picker-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;min-width:0}
-.date-picker-week span{text-align:center;color:#70817a;font-size:12px;font-weight:650;padding:5px 0}
-.date-picker-week span:first-child{color:#b95550}.date-picker-week span:last-child{color:#3976ae}
-.date-picker-days button,.date-picker-days .empty-day{height:41px;width:100%;min-width:0;padding:0;border-radius:10px;font-size:15px;background:transparent;color:#243e36}
-.date-picker-days button:active{background:#e3f1ec}
-.date-picker-days button.selected{background:#176d5c;color:white;font-weight:750}
-.date-picker-days button.today:not(.selected){box-shadow:inset 0 0 0 1.5px #76a99c}
-.date-picker-days button.sunday:not(.selected){color:#b95550}
-.date-picker-days button.saturday:not(.selected){color:#3976ae}
-.date-picker-footer{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:13px;padding-top:12px;border-top:1px solid #e4ede8}
+.date-picker-week span{text-align:center;color:var(--fg-70817a);font-size:12px;font-weight:650;padding:5px 0}
+.date-picker-week span:first-child{color:var(--fg-b95550)}.date-picker-week span:last-child{color:var(--fg-3976ae)}
+.date-picker-days button,.date-picker-days .empty-day{height:41px;width:100%;min-width:0;padding:0;border-radius:10px;font-size:15px;background:transparent;color:var(--fg-243e36)}
+.date-picker-days button:active{background:var(--bg-e3f1ec)}
+.date-picker-days button.selected{background:var(--bg-176d5c);color:var(--fg-fff);font-weight:750}
+.date-picker-days button.today:not(.selected){box-shadow:inset 0 0 0 1.5px var(--sh-76a99c)}
+.date-picker-days button.sunday:not(.selected){color:var(--fg-b95550)}
+.date-picker-days button.saturday:not(.selected){color:var(--fg-3976ae)}
+.date-picker-footer{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:13px;padding-top:12px;border-top:1px solid var(--bd-e4ede8)}
 .date-picker-footer button{min-height:44px}
-.date-picker-footer .date-picker-value{font-size:12px;color:#647c72;overflow-wrap:anywhere}
+.date-picker-footer .date-picker-value{font-size:12px;color:var(--fg-647c72);overflow-wrap:anywhere}
 .date-chooser .open-date{min-width:80px}
 #salaries .btnrow:has(#saveSalary),#savings .btnrow:has(#saveSaving),#cards .btnrow:has(#saveCard),
 #events #addEvent,#settings #saveSettings{position:static!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
@@ -577,32 +579,78 @@ header .brand{min-width:0}
 
 /* v0.6.5: convenient calendar year/month jump and safer modal ergonomics. */
 .date-picker-jump{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:0 0 12px}
-.date-picker-jump label{margin:0;color:#557067;font-weight:600;font-size:12px;min-width:0}
-.date-picker-jump select{margin-top:5px;min-height:46px;width:100%;font-size:16px;border-radius:11px;background:#f5faf8}
+.date-picker-jump label{margin:0;color:var(--fg-557067);font-weight:600;font-size:12px;min-width:0}
+.date-picker-jump select{margin-top:5px;min-height:46px;width:100%;font-size:16px;border-radius:11px;background:var(--bg-f5faf8)}
 .date-picker-panel,.month-picker-panel{overscroll-behavior:contain}
 body.picker-visible{overflow:hidden;touch-action:none}
 .date-picker-overlay,.month-picker-overlay{overscroll-behavior:contain}
 @media(max-width:380px){.date-picker-header{gap:7px}.date-picker-header button{width:42px;min-height:42px}}
 
 /* v0.6.11 Olive本人負担分のみ計上 */
-#timeline tr.timeline-past td{color:#78858a;background:#f5f7f7}
-#timeline tr.timeline-today td{background:#eaf6ef;color:#254f3e;font-weight:600}
-#timeline tr.timeline-future td{color:#263b35}
 #timeline .timeline-date{display:block;font-weight:650}
 #timeline .timeline-period{display:inline-block;margin-top:3px;padding:2px 6px;border-radius:5px;font-size:10px;line-height:1.45;font-weight:650;white-space:nowrap}
-#timeline .timeline-period.past{background:#e6eaeb;color:#59666b}
-#timeline .timeline-period.today{background:#ccebd8;color:#205d3d}
-#timeline .timeline-period.future{background:#e8f0ee;color:#48645d}
-#timeline td.timeline-balance-negative{color:#c02f36!important;font-weight:750;background:#fff0f0}
-#timeline tr.timeline-today td.timeline-balance-negative{background:#ffe8e8}
+#timeline .timeline-period.past{background:var(--bg-e6eaeb);color:var(--fg-59666b)}
+#timeline .timeline-period.today{background:var(--bg-ccebd8);color:var(--fg-205d3d)}
+#timeline .timeline-period.future{background:var(--bg-e8f0ee);color:var(--fg-48645d)}
 @media(max-width:520px){#timeline .timeline-period{font-size:9px;padding:2px 5px}}
 
-.section-subheading{margin:22px 0 12px;padding:12px 14px;border-left:4px solid #7ea697;background:#f3f8f5;border-radius:8px}.section-subheading h3{margin:0 0 4px;font-size:16px}.section-subheading p{margin:0;color:#62766f;font-size:12px}
-#timeline .timeline-month-heading td{background:#eaf1ef;color:#31564b;font-weight:750;padding:10px 8px;border-top:2px solid #d6e3de}
-.card-average-toggle{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:12px;color:#48645d}
-.card-average-toggle input{width:16px;height:16px;margin:0}.card-average-detail{display:block;margin-top:3px;color:#62766f;font-size:11px}
-#timeline .timeline-today-marker td{background:#16816a;color:#fff;font-weight:700;font-size:12px;padding:7px 8px;text-align:center}
+.section-subheading{margin:22px 0 12px;padding:12px 14px;border-left:4px solid var(--bd-7ea697);background:var(--bg-f3f8f5);border-radius:8px}.section-subheading h3{margin:0 0 4px;font-size:16px}.section-subheading p{margin:0;color:var(--fg-62766f);font-size:12px}
+.card-average-toggle{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:12px;color:var(--fg-48645d)}
+.card-average-toggle input{width:16px;height:16px;margin:0}.card-average-detail{display:block;margin-top:3px;color:var(--fg-62766f);font-size:11px}
+#timeline.ledger-list{display:block}
+#timeline .timeline-month-heading{background:var(--bg-eaf1ef);color:var(--fg-31564b);font-weight:750;padding:9px 12px;border-radius:9px;margin:14px 0 6px;font-size:14px}
+#timeline .ledger-row{padding:10px 4px;border-bottom:1px solid var(--bd-e6eeeb);font-variant-numeric:tabular-nums}
+#timeline .lr-top{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:baseline}
+#timeline .lr-title{overflow-wrap:anywhere;font-size:14px}
+#timeline .lr-amount{font-weight:700;white-space:nowrap}#timeline .lr-amount.in{color:var(--fg-18705b)}#timeline .lr-amount.out{color:var(--fg-a34740)}
+#timeline .lr-sub{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:5px;min-height:20px}
+#timeline .lr-tags{display:flex;flex-wrap:wrap;gap:4px;align-items:center;min-width:0}
+#timeline .lr-balance{font-weight:750;white-space:nowrap;color:var(--fg-174e44)}#timeline .lr-balance small,#timeline .lt-balance small{font-weight:400;color:var(--fg-667a73);font-size:11px}
+#timeline .timeline-date{font-weight:650;white-space:nowrap}#timeline .timeline-date small{color:var(--fg-667a73);font-weight:400;margin-left:2px}
+#timeline .timeline-period{display:inline-block;padding:2px 6px;border-radius:5px;font-size:10px;line-height:1.45;font-weight:650;white-space:nowrap}
+#timeline .timeline-period.past{background:var(--bg-e6eaeb);color:var(--fg-59666b)}#timeline .timeline-period.today{background:var(--bg-ccebd8);color:var(--fg-205d3d)}#timeline .timeline-period.future{background:var(--bg-e8f0ee);color:var(--fg-48645d)}
+#timeline .ledger-row.timeline-past{color:var(--fg-78858a);background:var(--bg-f7f9f9)}#timeline .ledger-row.timeline-past .lr-amount,#timeline .ledger-row.timeline-past .lr-balance{color:var(--fg-78858a)}
+#timeline .ledger-row.timeline-today{background:var(--bg-eaf6ef)}
+#timeline .timeline-balance-negative{color:var(--fg-c02f36)!important}
+#timeline .ledger-past-toggle{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;min-height:46px;padding:10px 14px;margin:0 0 8px;background:var(--bg-f0f5f3);color:var(--fg-2c5a4f);border:1px solid var(--bd-d7e5e0);border-radius:11px;font-size:14px;font-weight:650;text-align:left}
+#timeline .ledger-past-toggle small{font-weight:400;color:var(--fg-667a73);font-size:12px}#timeline .ledger-past-toggle:disabled{opacity:.55}
+#timeline .ledger-past{margin-bottom:6px;padding:0 0 4px;border-bottom:2px dashed var(--bd-cfdcd7)}
+#timeline .ledger-today-marker{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 10px;background:var(--bg-16816a);color:var(--fg-fff);border-radius:11px;padding:10px 14px;margin:10px 0 0;font-size:14px;scroll-margin-top:12px}
+#timeline .ledger-today-marker small{color:var(--fg-d6f0e8)}#timeline .lt-balance{font-weight:750;font-variant-numeric:tabular-nums}
 </style></head>
+<script>
+// 緊急用：メインのスクリプトが途中で止まっても、保存データをJSONで書き出せるようにする。
+(function(){
+  var KEY='mirai-balance-pwa-v01',shown=false;
+  function show(msg){
+    if(shown)return;shown=true;
+    function build(){
+      var d=document.createElement('div');d.id='fatalBanner';d.setAttribute('role','alert');
+      d.style.cssText='position:fixed;left:8px;right:8px;top:8px;z-index:9999;background:#fff3cd;color:#5c3b00;border:2px solid #d49a36;border-radius:12px;padding:12px;font-size:13px;line-height:1.6;box-shadow:0 4px 18px rgba(0,0,0,.3)';
+      var t=document.createElement('div');t.innerHTML='<strong>画面の読み込み中にエラーが起きました。</strong><br>保存済みのデータは消えていません。一部のボタンが動かない可能性があります。まず下のボタンでデータを書き出してください。';
+      var m=document.createElement('div');m.style.cssText='font-size:11px;margin-top:6px;opacity:.8;word-break:break-all';m.textContent='詳細：'+msg;
+      var b=document.createElement('button');b.type='button';b.textContent='保存データを緊急書き出し（JSON）';
+      b.style.cssText='margin-top:8px;min-height:44px;width:100%;font-size:15px;font-weight:700;border:0;border-radius:10px;background:#7a4a00;color:#fff';
+      b.onclick=function(){
+        try{
+          var raw=localStorage.getItem(KEY)||localStorage.getItem(KEY+'-recovery');
+          if(!raw){alert('この端末に保存データが見つかりません。');return}
+          var blob=new Blob([raw],{type:'application/json'}),u=URL.createObjectURL(blob),a=document.createElement('a'),n=new Date();
+          a.href=u;a.download='mirai_balance_emergency_'+n.getFullYear()+('0'+(n.getMonth()+1)).slice(-2)+('0'+n.getDate()).slice(-2)+'.json';
+          document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},60000);
+        }catch(e){alert('書き出せませんでした：'+e.message)}
+      };
+      var c=document.createElement('button');c.type='button';c.textContent='閉じる';
+      c.style.cssText='margin-top:6px;min-height:38px;width:100%;border:1px solid #d49a36;border-radius:10px;background:transparent;color:#5c3b00';
+      c.onclick=function(){d.remove();shown=false};
+      d.appendChild(t);d.appendChild(m);d.appendChild(b);d.appendChild(c);document.body.appendChild(d);
+    }
+    if(document.body)build();else document.addEventListener('DOMContentLoaded',build);
+  }
+  window.addEventListener('error',function(e){if(e&&e.message)show(e.message)});
+  window.addEventListener('unhandledrejection',function(e){show(String(e&&e.reason&&e.reason.message||e.reason||'処理エラー'))});
+})();
+</script>
 <script>
 // Safari's home-screen runtime may report zero safe-area insets.
 // Apply the standalone spacing when launched via apple-mobile-web-app-capable too.
@@ -649,7 +697,7 @@ body.picker-visible{overflow:hidden;touch-action:none}
 
 <button type="button" data-goto="settings"><span class="more-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.5" fill="#e8f4ef"/><circle cx="16" cy="17" r="2.5" fill="#e8f4ef"/></svg></span><span><b>設定</b><small>基準残高・給料日・カード支払日</small></span><span class="chevron">›</span></button>
 <button type="button" data-goto="data"><span class="more-ico">⇩</span><span><b>データ管理</b><small>JSONバックアップ・復元</small></span><span class="chevron">›</span></button>
-</div><p class="more-footer">PWA Ver.0.6.14 ・ オフライン対応</p>
+</div><p class="more-footer">PWA Ver.0.7.0 ・ オフライン対応</p>
 </section>
 <div id="subviewBar" class="hidden"><button id="backToMore" type="button">‹ その他に戻る</button><strong id="subviewLabel"></strong></div>
 <section id="dashboard"><div class="view-heading"><h2>残高予測</h2><p>これからの口座残高をひと目で確認</p></div>
@@ -666,6 +714,7 @@ body.picker-visible{overflow:hidden;touch-action:none}
 </div></details>
 <div id="months" class="monthly-summary"></div></div>
 <div class="history-note" id="baselineInfo" style="margin-bottom:16px" role="status"></div>
+<div id="backupReminder" class="due-review hidden" role="note"><strong>バックアップをおすすめします</strong><p id="backupReminderText"></p><button type="button" class="secondary" data-goto="data">データ管理を開く</button></div>
 <div id="dueWarningDashboard" class="due-review hidden" role="note">カードの引落日が主要5枚すべて27日です。旧版の初期値の可能性があります。<button type="button" class="secondary" data-goto="cards">カード設定を確認</button></div>
 <div class="card input-audit-card" id="inputAuditCard">
  <div class="sectionhead"><h2>入力チェック</h2><span class="muted">予測の精度を確認</span></div>
@@ -680,7 +729,7 @@ body.picker-visible{overflow:hidden;touch-action:none}
 <div class="card"><div class="sectionhead"><h2>給与の予測設定</h2><button class="secondary" data-goto="salaries">給与を入力</button></div><div class="kpi-grid"><div class="kpi"><div class="muted">過去の手取り平均</div><div id="avgSalary" class="value">—</div></div><div class="kpi"><div class="muted">平均に使った実績</div><div id="avgCount" class="value">—</div></div><div class="kpi"><div class="muted">平均対象期間</div><div id="avgSpan" class="value">—</div></div></div><p id="avgNote" class="inlinehelp"></p></div>
 <div id="alerts" class="warn" style="margin-bottom:16px" role="status"></div>
 <div class="hidden" aria-hidden="true"><div class="card"><div class="sectionhead"><h2>Olive・共通口座の残高予測</h2><button class="secondary" data-goto="shared">共通口座の設定</button></div><div class="grid"><div class="stat"><div class="muted">今月末の共通口座残高</div><div class="smallnum" id="sharedCurrent">未設定</div></div><div class="stat"><div class="muted">来月末の共通口座残高</div><div class="smallnum" id="sharedNext">未設定</div></div></div><p class="inlinehelp" id="sharedHint"></p></div></div>
-<div class="card daily-ledger"><div class="sectionhead"><h2 id="timelineTitle">日付別の残高</h2></div><select id="monthSelect" class="hidden" aria-hidden="true" tabindex="-1"></select><div id="ledgerSummary" class="ledger-summary" aria-live="polite"></div><p class="note">残高欄は同日の入出金をすべて反映した日末残高です。同じ日に複数の明細がある場合、最後の行に表示します。実際の振込・引落時刻は判定できません。</p><div class="tablewrap"><table><thead><tr><th>日付</th><th>内容</th><th>状態</th><th class="num">増減</th><th class="num">日末残高</th></tr></thead><tbody id="timeline"></tbody></table></div></div>
+<div class="card daily-ledger"><div class="sectionhead"><h2 id="timelineTitle">日付別の残高</h2></div><select id="monthSelect" class="hidden" aria-hidden="true" tabindex="-1"></select><div id="ledgerSummary" class="ledger-summary" aria-live="polite"></div><p class="note">残高欄は同日の入出金をすべて反映した日末残高です。同じ日に複数の明細がある場合、最後の行に表示します。実際の振込・引落時刻は判定できません。</p><div id="timeline" class="ledger-list"></div></div>
 </section>
 <section id="shared" class="hidden legacy-shared" aria-hidden="true">
 <div class="card"><h2>共通口座の設定</h2><p class="section-note compact-description">Oliveには「本人負担額を入力」と「カード請求総額から計算」の2方式があります。本人負担額を入力した場合、メイン口座からはその金額だけを差し引きます。共通口座全体の残高は請求総額が不明なため算出できません。本人負担分のみをメイン口座に計上し、共通口座への入金や妻の入金は記録しません。</p>
@@ -719,7 +768,9 @@ body.picker-visible{overflow:hidden;touch-action:none}
 <div class="btnrow" style="margin-top:12px"><button id="saveCard">この月の請求額を保存</button><span class="muted">同じ月・カードを再保存すると上書き</span></div></div><div class="card"><h2>登録済みのカード請求</h2><div class="tablewrap"><table><thead><tr><th>引落月</th><th>カード</th><th>引落日</th><th>状態</th><th class="num">請求額</th><th>個人負担</th><th></th></tr></thead><tbody id="cardRows"></tbody></table></div></div></section>
 <section id="events" class="hidden"><div class="card"><h2>臨時の入出金を追加</h2><p class="note">ボーナス、指輪代金、旅行費などはこちら。給与の平均にボーナスは含まれません。</p><div class="form4"><div><label>日付</label><div class="date-chooser"><input type="date" id="eventDate"><button type="button" class="secondary open-date" data-open-date="eventDate" aria-label="日付をカレンダーから選択">カレンダー</button></div></div><div><label>内容</label><input id="eventTitle" placeholder="例: ボーナス、旅行、指輪"></div><div><label>金額（円）</label><input type="text" id="eventAmount" inputmode="decimal" autocomplete="off" data-money="eventAmount"></div><div><label>種類</label><select id="eventKind"><option value="expense">支出</option><option value="income">収入</option></select></div></div><button id="addEvent" style="margin-top:12px">予定を追加</button></div><div class="card"><h2>登録済みの臨時入出金</h2><div class="tablewrap"><table><thead><tr><th>日付</th><th>内容</th><th>種類</th><th class="num">金額</th><th></th></tr></thead><tbody id="eventRows"></tbody></table></div></div></section>
 <section id="settings" class="hidden"><div class="card"><h2>残高・給料日の設定</h2><div class="form3"><div><label>残高の基準日</label><div class="date-chooser"><input type="date" id="baseDate"><button type="button" class="secondary open-date" data-open-date="baseDate" aria-label="基準日をカレンダーから選択">カレンダー</button></div></div><div><label>基準日時点の残高（円）</label><input type="text" id="balance" inputmode="decimal" autocomplete="off" data-money="balance"></div><div><label>給料日（1〜31）</label><input type="number" min="1" max="31" id="salaryDay"></div></div><p class="note">基準日の残高は、その日までの給与・引き落としを反映した金額を設定してください。過去の履歴は参考推計です。</p><p class="note">開始残高には計算開始日までの入出金が反映済みとします。同日の入出金は二重計上防止のため除外します。31日など存在しない日は月末に調整します。給与は「給与入力」から月ごとに登録します。</p><div class="row" style="margin:10px 0"><div><label for="baseStatus">基準残高の状態</label><select id="baseStatus"><option value="estimate">見込み（まだ月末になっていない・未照合）</option><option value="actual">実績（銀行残高と照合済み）</option></select></div><button type="button" id="useNovAnchor" class="secondary">基準日を本日に設定</button></div><p class="inlinehelp compact-description">基準日を変更する際は、既に反映済みの給与・カード・臨時収支を再加算しないようご注意ください。「基準日を本日に設定」でも登録済みの給与・カード情報は消えません。新しい基準残高は必ず本日の実残高を入力してください。</p><button id="saveSettings">設定を保存</button></div></section>
-<section id="data" class="hidden"><div class="view-heading"><h2>データ管理</h2><p>バックアップ・復元・保存データの点検</p></div><div class="card"><h2>データのバックアップ</h2><p class="note">データはこのブラウザに保存されますが、ファイルを移動したりブラウザのデータを消したりすると引き継げない場合があります。旧版から移す場合は旧版の「JSONでバックアップ」から書き出して、こちらで読み込んでください。新規データは0円から始まります。iPhone版のJSONバックアップを読み込むか、正しい残高を設定してください。旧版のJSONを復元すると、その旧版に記録されていた基準日・残高が優先されます。違っていたら設定画面で変更してください。外部同期はありません。</p><div class="row"><button id="export">JSONでバックアップ</button><label style="margin:0"><span class="muted">バックアップを復元：</span><input type="file" id="import" accept=".json,application/json" style="max-width:250px"></label><button class="danger" id="reset">全データを初期化</button></div>
+<section id="data" class="hidden"><div class="view-heading"><h2>データ管理</h2><p>バックアップ・復元・保存データの点検</p></div><div class="card"><h2>データのバックアップ</h2><div id="backupInfo" class="callout" role="status" style="margin-bottom:12px"></div><div class="row"><button id="export">JSONでバックアップ</button><label style="margin:0"><span class="muted">バックアップを復元：</span><input type="file" id="import" accept=".json,application/json" style="max-width:250px"></label><button class="danger" id="reset">全データを初期化</button></div>
+<details class="backup-about" style="margin-top:12px"><summary>バックアップについて・旧版からの移行</summary><p class="note">データはこのブラウザに保存されますが、ファイルを移動したりブラウザのデータを消したりすると引き継げない場合があります。旧版から移す場合は旧版の「JSONでバックアップ」から書き出して、こちらで読み込んでください。新規データは0円から始まります。iPhone版のJSONバックアップを読み込むか、正しい残高を設定してください。旧版のJSONを復元すると、その旧版に記録されていた基準日・残高が優先されます。違っていたら設定画面で変更してください。外部同期はありません。</p></details>
+<div class="restore-box hidden" id="safetyBox"><strong>直前の状態に戻す</strong><p class="section-note compact-description" id="safetyInfo"></p><button type="button" id="undoRestore" class="secondary">復元・初期化の前の状態に戻す</button></div>
 <div class="restore-box" id="dataHealthBox"><strong>データの点検</strong>
 <p class="section-note">入力された給与・請求額などが正しい形式で保存されているか確認できます。内容は変更しません。</p>
 <button type="button" id="checkDataIntegrity" class="secondary">保存データを点検</button>
@@ -733,7 +784,7 @@ body.picker-visible{overflow:hidden;touch-action:none}
 <label for="jsonPaste">バックアップのJSON全文</label><textarea id="jsonPaste" spellcheck="false" placeholder='{ "baseDate": "2026-11-25", ... }'></textarea>
 <button type="button" id="restorePaste" class="secondary">貼り付けたJSONを確認して復元</button>
 </details></div></div></section>
-<footer class="note">PWA Ver.0.6.14｜端末内保存・銀行連携なし。データは自動同期されません。定期的にJSONバックアップを保存してください。</footer>
+<footer class="note">PWA Ver.0.7.0｜端末内保存・銀行連携なし。データは自動同期されません。定期的にJSONバックアップを保存してください。</footer>
 </main>
 <script>
 "use strict";
@@ -1188,35 +1239,47 @@ $('alerts').textContent=alarms.length?alarms.join(' '):'給与の平均と登録
 $('alerts').style.background=alarms.length?'#fff5df':'#e5f5eb';
 renderLineChart(r);renderShared(r);
 let old=$('monthSelect').value;$('monthSelect').innerHTML=r.months.map(m=>`<option value="${m.month}">${m.month}</option>`).join('');$('monthSelect').value=r.months.some(m=>m.month===old)?old:currentMonth;renderTimeline(r)}
+// 日付別残高：今日より後は常に表示。今日以前は折りたたみ（開閉状態は端末に保存）。
+const LEDGER_PAST_KEY='mirai-ledger-past-open';
+let ledgerPastOpen=false;
+try{ledgerPastOpen=localStorage.getItem(LEDGER_PAST_KEY)==='1'}catch(_){}
+function setLedgerPastOpen(open){ledgerPastOpen=open;try{localStorage.setItem(LEDGER_PAST_KEY,open?'1':'0')}catch(_){};renderTimeline()}
+const WEEKDAYS=['日','月','火','水','木','金','土'];
+function ledgerRow(e,todayLocal){
+ const period=e.date<todayLocal?'past':e.date===todayLocal?'today':'future';
+ const periodLabel=e.status==='reconciliation'?'実績照合':period==='today'?'今日':period==='future'?'予測':e.historical?'過去・参考推計':'過去・未照合';
+ const wd=WEEKDAYS[new Date(e.date+'T12:00:00').getDay()];
+ const neg=e.balance!==null&&e.balance!==undefined&&Number(e.balance)<0;
+ const sign=e.type==='adjustment'?(e.amount>=0?'+':'−'):(e.type==='income'?'+':'−');
+ return `<div class="ledger-row timeline-${period}"><div class="lr-top"><span class="timeline-date">${esc(e.date.slice(5).replace('-','/'))}<small>(${wd})</small></span><span class="lr-title">${esc(e.title)}</span><span class="lr-amount ${e.type==='income'?'in':e.type==='expense'?'out':''}">${sign}${yen(Math.abs(e.amount))}</span></div><div class="lr-sub"><span class="lr-tags">${statusLabel(e.status)}<span class="timeline-period ${period}">${periodLabel}</span></span>${e.balance===null||e.balance===undefined?'':`<span class="lr-balance${neg?' timeline-balance-negative':''}"><small>日末残高</small> ${yen(e.balance)}</span>`}</div></div>`;
+}
 function renderTimeline(r=calc()){
- const todayLocal=dateString(new Date());
+ const todayLocal=dateString(new Date()),todayMonth=todayLocal.slice(0,7);
  $('timelineTitle').textContent='予測期間・登録済みの全日付別残高（日末）';
  const rows=r.events.filter(e=>e.account==='main');
- let html='',lastMonth='',todayMarked=false;
- const todayMonth=todayLocal.slice(0,7);
- const heading=month=>{if(month!==lastMonth){html+=`<tr class="timeline-month-heading" id="ledger-month-${month}"><td colspan="5">${esc(month)}</td></tr>`;lastMonth=month;}};
- // 今日に明細がなくても、今日の位置が分かる目印行を入れる。
- const marker=()=>{heading(todayMonth);html+=`<tr class="timeline-today-marker" id="ledger-today"><td colspan="5">▼ 今日 ${esc(todayLocal.slice(5).replace('-','/'))}（以降は予測）</td></tr>`;todayMarked=true;};
- for(const e of rows){
-  const month=e.date.slice(0,7);
-  if(!todayMarked&&e.date>=todayLocal){if(e.date>todayLocal)marker();else todayMarked=true;}
-  heading(month);
-  const period=e.date<todayLocal?'past':e.date===todayLocal?'today':'future';
-  const periodLabel=e.status==='reconciliation'?'実績照合':period==='today'?'今日':period==='future'?'予測':e.historical?'過去・参考推計':'過去・未照合';
-  const balanceClass=e.balance!==null&&Number(e.balance)<0?' timeline-balance-negative':'';
-  html+=`<tr class="timeline-${period}"><td><span class="timeline-date">${esc(e.date.slice(5))}</span><span class="timeline-period ${period}">${periodLabel}</span></td><td>${esc(e.title)}</td><td>${statusLabel(e.status)}</td><td class="num">${e.type==='adjustment'?(e.amount>=0?'+':'−'):(e.type==='income'?'+':'−')}${yen(Math.abs(e.amount))}</td><td class="num${balanceClass}">${e.balance===null?'—':yen(e.balance)}</td></tr>`;
+ const past=rows.filter(e=>e.date<todayLocal),future=rows.filter(e=>e.date>=todayLocal);
+ const group=(list,prefix)=>{let html='',last='';for(const e of list){const m=e.date.slice(0,7);if(m!==last){html+=`<div class="timeline-month-heading" id="${prefix}${m}">${esc(m)}</div>`;last=m}html+=ledgerRow(e,todayLocal)}return html};
+ // 今日時点の残高（今日が基準日より前なら表示しない）
+ const todayBal=r.dailyBalances.filter(d=>d.date<=todayLocal).at(-1);
+ let html='';
+ if(rows.length){
+  const range=past.length?past[0].date.slice(0,7).replace('-','/')+'〜'+past[past.length-1].date.slice(0,7).replace('-','/'):'';
+  html+=`<button type="button" class="ledger-past-toggle" id="ledgerPastToggle" aria-expanded="${ledgerPastOpen}" ${past.length?'':'disabled'}><span>${ledgerPastOpen?'▼':'▶'} 今日より前の明細を${ledgerPastOpen?'隠す':'表示'}</span><small>${past.length?range+'・'+past.length+'件':'該当なし'}</small></button>`;
+  if(ledgerPastOpen&&past.length)html+=`<div class="ledger-past" id="ledgerPast">${group(past,'ledger-past-month-')}</div>`;
+  html+=`<div class="ledger-today-marker" id="ledger-today"><strong>▼ 今日 ${esc(todayLocal.slice(5).replace('-','/'))}(${WEEKDAYS[new Date(todayLocal+'T12:00:00').getDay()]})</strong>${todayBal?`<span class="lt-balance"><small>今日の日末残高</small> ${yen(todayBal.balance)}</span>`:''}</div>`;
+  html+=future.length?group(future,'ledger-month-'):'<p class="note">今日以降の登録済み予定はありません。</p>';
  }
- if(rows.length&&!todayMarked)marker();
- $('timeline').innerHTML=html||'<tr><td colspan="5">表示できる入出金予定はありません。</td></tr>';
- const future=rows.filter(e=>e.date>state.baseDate);
- const inflow=future.filter(e=>e.type==='income').reduce((n,e)=>n+Number(e.amount),0);
- const outflow=future.filter(e=>e.type==='expense').reduce((n,e)=>n+Number(e.amount),0);
- const adjustments=future.filter(e=>e.type==='adjustment').reduce((n,e)=>n+Number(e.amount),0);
+ $('timeline').innerHTML=html||'<p class="note">表示できる入出金予定はありません。</p>';
+ const tg=$('ledgerPastToggle');if(tg)tg.onclick=()=>setLedgerPastOpen(!ledgerPastOpen);
+ const planned=rows.filter(e=>e.date>state.baseDate);
+ const inflow=planned.filter(e=>e.type==='income').reduce((n,e)=>n+Number(e.amount),0);
+ const outflow=planned.filter(e=>e.type==='expense').reduce((n,e)=>n+Number(e.amount),0);
+ const adjustments=planned.filter(e=>e.type==='adjustment').reduce((n,e)=>n+Number(e.amount),0);
  const net=inflow-outflow+adjustments;
  const signedNet=(net>0?'+':net<0?'−':'')+yen(Math.abs(net));
  $('ledgerSummary').innerHTML=`<div class="ledger-summary-grid"><div class="ledger-summary-cell"><small>入金合計</small><strong>+${yen(inflow)}</strong></div><div class="ledger-summary-cell"><small>出金合計</small><strong class="outflow">−${yen(outflow)}</strong></div><div class="ledger-summary-cell"><small>増減合計</small><strong>${signedNet}</strong></div></div><p class="ledger-summary-note">基準日以降の登録済み予定を全期間で集計しています。未登録の生活費などは含みません。</p>`;
 }
-// ---- v0.6.14: Ver.0.6.13 で欠落していた描画関数を復元 ----
+// ---- v0.7.0: Ver.0.6.13 で欠落していた描画関数を復元 ----
 // 欠落により起動時にReferenceErrorが発生し、以降のボタン登録（JSONバックアップ等）が実行されなかった。
 const signedYen=n=>(n>0?'+':n<0?'−':'±')+yen(Math.abs(n));
 function setMoneyInput(id,value){const el=$(id);el.value=value===null||value===undefined?'':String(value);el.dispatchEvent(new Event('input'))}
@@ -1347,7 +1410,7 @@ function renderSharedTimeline(r=calc()){
  const rows=r.sharedEvents.filter(e=>e.date.slice(0,7)===month);
  $('sharedTimeline').innerHTML=rows.map(e=>`<tr><td>${esc(e.date.slice(5))}</td><td>${esc(e.title)}</td><td class="num">${e.type==='income'?'+':'−'}${yen(e.amount)}</td><td class="num">${e.balance===null||e.balance===undefined?'—':yen(e.balance)}</td></tr>`).join('')||'<tr><td colspan="4">この月の共通口座の入出金はありません。</td></tr>';
 }
-function renderAll(){renderDashboard();renderSavings();renderSalaries();renderCards();renderEvents();renderSettings();syncMonthButtons()}
+function renderAll(){renderBackupStatus();renderDashboard();renderSavings();renderSalaries();renderCards();renderEvents();renderSettings();syncMonthButtons()}
 let toastTimer=null;
 function showSavedToast(message){
  if(!lastSaveSucceeded)return;
@@ -1659,7 +1722,7 @@ $('chartScroll').addEventListener('touchcancel',()=>{clearChartHold();chartTouch
 // Scrolling never redraws the graph or changes its vertical scale.
 // Only edits to the underlying financial records cause a recalculation.
 function scheduleVisibleChartScale(){}
-$('months').onclick=e=>{let save=e.target.closest('[data-savings-month]'),b=e.target.closest('[data-month]');if(save){let m=save.dataset.savingsMonth,entry=state.savings[m];$('savingMonth').value=m;$('savingAmount').value=entry?entry.amount:'';$('savingStatus').value=entry?entry.status:(m<currentMonth?'actual':'estimate');navigate('salaries');$('savingAmount').focus()}else if(b){renderTimeline();document.getElementById('ledger-month-'+b.dataset.month)?.scrollIntoView({behavior:'smooth',block:'start'})}};
+$('months').onclick=e=>{let save=e.target.closest('[data-savings-month]'),b=e.target.closest('[data-month]');if(save){let m=save.dataset.savingsMonth,entry=state.savings[m];$('savingMonth').value=m;$('savingAmount').value=entry?entry.amount:'';$('savingStatus').value=entry?entry.status:(m<currentMonth?'actual':'estimate');navigate('salaries');$('savingAmount').focus()}else if(b){renderTimeline();(document.getElementById('ledger-month-'+b.dataset.month)||document.getElementById('ledger-today'))?.scrollIntoView({behavior:'smooth',block:'start'})}};
 $('saveSaving').onclick=()=>{const month=$('savingMonth').value,amount=$('savingAmount').value;if(!isMonth(month)||inputMoney('savingAmount')===null){alert('対象月と月末の貯金額を正しく入力してください');return}if($('savingStatus').value==='actual'&&month>=currentMonth){alert('当月以降は「見込み」で登録してください。月が終わってから実績を登録できます。');return}state.savings[month]={amount:inputMoney('savingAmount'),status:$('savingStatus').value};if(!persist())return;renderAll();$('savingMonth').value=month;showSavedToast('貯金残高を保存しました')};
 $('recordForecast').onclick=()=>{
  const month=$('savingMonth').value;
@@ -1741,11 +1804,53 @@ $('checkDataIntegrity').onclick=()=>{
   result.textContent=(issues.length?'要確認：'+issues.join('／')+'。':'点検OK：')+'給与 '+Object.keys(verified.salaryEntries).length+'件／カード請求 '+Object.keys(verified.bills).length+'件／貯金 '+Object.keys(verified.savings).length+'件／臨時入出金 '+verified.events.length+'件／比較用予測 '+Object.keys(verified.forecastChecks).length+'件。'+(equivalent?'画面と保存データが一致しています。':'画面の変更がまだ保存されていない可能性があります。');
  }catch(err){result.textContent='点検エラー：'+err.message+'。データを初期化せず、手元のJSONバックアップを確認してください。'}
 };
+
+// ---- v0.7.0: バックアップの安全性 ----
+const BACKUP_KEY='mirai-last-backup',SAFETY_KEY='mirai-pre-restore-copy';
+function hashText(s){let x=5381;for(let i=0;i<s.length;i++)x=((x<<5)+x+s.charCodeAt(i))|0;return String(x)+':'+s.length}
+function readJsonKey(k){try{return JSON.parse(localStorage.getItem(k))}catch(_){return null}}
+function stamp(iso){const d=new Date(iso);return Number.isNaN(d.getTime())?'—':`${d.getFullYear()}/${pad(d.getMonth()+1)}/${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`}
+function hasUserData(s){return !!(s&&(Object.keys(s.salaryEntries||{}).length||Object.keys(s.bills||{}).length||(s.events||[]).length||Object.keys(s.savings||{}).length))}
+function saveSafetyCopy(reason){
+ let cur;try{cur=JSON.parse(lastSavedSnapshot)}catch(_){cur=null}
+ if(!hasUserData(cur))return true; // 空のデータで既存の退避を上書きしない
+ try{localStorage.setItem(SAFETY_KEY,JSON.stringify({savedAt:new Date().toISOString(),reason,data:lastSavedSnapshot}));return true}
+ catch(e){return confirm('現在のデータの退避コピーを作れませんでした。このまま続けると元に戻せません。続けますか？')}
+}
+function backupStatus(){
+ const meta=readJsonKey(BACKUP_KEY),has=hasUserData(state);
+ if(!meta||!meta.date)return {never:true,has,days:null,changed:true};
+ const days=Math.max(0,Math.round((Date.parse(dateString(new Date())+'T12:00:00')-Date.parse(meta.date+'T12:00:00'))/86400000));
+ return {never:false,has,days,date:meta.date,changed:meta.hash!==hashText(lastSavedSnapshot)};
+}
+function renderBackupStatus(){
+ const s=backupStatus();
+ $('backupInfo').textContent=s.never?'まだバックアップを書き出していません。'+(s.has?'データを保護するため、先に書き出してください。':''):'最後にバックアップを書き出した日：'+s.date+'（'+(s.days===0?'今日':s.days+'日前')+'）。'+(s.changed?'それ以降にデータが変更されています。':'それ以降の変更はありません。');
+ const remind=s.has&&(s.never||s.days>=30||(s.changed&&s.days>=7));
+ $('backupReminder').classList.toggle('hidden',!remind);
+ if(remind)$('backupReminderText').textContent=s.never?'まだバックアップがありません。端末のデータが消えると復元できません。':s.days+'日前に書き出して以降、データが'+(s.changed?'変更されています。':'ありますが長期間バックアップしていません。');
+ const safe=readJsonKey(SAFETY_KEY);
+ $('safetyBox').classList.toggle('hidden',!(safe&&safe.data));
+ if(safe&&safe.data)$('safetyInfo').textContent=stamp(safe.savedAt)+' に「'+safe.reason+'」の状態を自動で退避しています。間違えて復元・初期化した場合は戻せます（1回分のみ保存）。';
+}
+$('undoRestore').onclick=()=>{
+ const rec=readJsonKey(SAFETY_KEY);
+ if(!rec||!rec.data){alert('退避データがありません。');return}
+ let x;try{x=migrate(JSON.parse(rec.data))}catch(e){alert('退避データを読み込めませんでした。');return}
+ if(!validState(x)){alert('退避データの形式に問題があります。');return}
+ if(!confirm(`${stamp(rec.savedAt)}（${rec.reason}）の状態に戻します。\n基準日：${x.baseDate}\n基準残高：${yen(x.balance)}\n給与：${Object.keys(x.salaryEntries).length}件 ／ カード請求：${Object.keys(x.bills).length}件\n\n現在の内容は退避に入れ替わります（もう一度押すと元に戻せます）。`))return;
+ const current=lastSavedSnapshot,prev=state;
+ state=x;if(!persist()){state=prev;return}
+ try{localStorage.setItem(SAFETY_KEY,JSON.stringify({savedAt:new Date().toISOString(),reason:'戻す前',data:current}))}catch(_){}
+ renderAll();alert('戻しました。内容を確認してください。');
+};
 $('export').onclick=()=>{
  let saved;
  try{saved=JSON.parse(lastSavedSnapshot)}catch(e){alert('保存済みデータを確認できません。バックアップを中断しました。');return}
  if(!validState(saved)){alert('保存済みデータの形式に問題があります。バックアップ前に「保存データを点検」をお試しください。');return}
  const blob=new Blob([JSON.stringify(saved,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='mirai_balance_backup_'+dateString(new Date())+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+ try{localStorage.setItem(BACKUP_KEY,JSON.stringify({date:dateString(new Date()),hash:hashText(lastSavedSnapshot)}))}catch(_){}
+ renderBackupStatus();
 };
 // Safariのホーム画面アプリでも使える、ファイル選択と貼り付けの2経路。
 function restoreJson(raw){
@@ -1755,6 +1860,7 @@ function restoreJson(raw){
   const issues=auditDataReferences(x);
   if(issues.length){alert('復元データに参照の不整合があります。復元は中断しました。\n'+issues.join('\n')+'\n元のJSONを保管したうえで内容を確認してください。');return false;}
   if(!confirm(`復元する内容を確認してください。\n基準日：${x.baseDate}\n基準残高：${yen(x.balance)}\n給与：${Object.keys(x.salaryEntries).length}件 ／ カード請求：${Object.keys(x.bills).length}件\n貯金履歴：${Object.keys(x.savings).length}件 ／ 臨時入出金：${x.events.length}件\n\n現在の入力を上書きします（比較用予測の記録も対象です）。先に現在のデータをバックアップしてください。`))return false;
+  if(!saveSafetyCopy('復元前'))return false;
   const previous=state;
   state=x;
   if(!persist()){state=previous;throw Error('端末内のデータ保存に失敗しました')}
@@ -1778,7 +1884,7 @@ $('restorePaste').onclick=()=>{
  const raw=$('jsonPaste').value.trim();if(!raw){alert('JSON全文を貼り付けてください');return}
  if(restoreJson(raw))$('jsonPaste').value='';
 };
-$('reset').onclick=()=>{if(confirm('すべての入力データを初期化します。よろしいですか？')){state=defaults();if(!persist())return;renderAll()}};
+$('reset').onclick=()=>{if(confirm('すべての入力データを初期化します。よろしいですか？\n（直前の状態は自動で退避され、あとで戻せます）')){if(!saveSafetyCopy('初期化前'))return;state=defaults();if(!persist())return;renderAll()}};
 
 // Card manager (PWA 0.3). Compatible with native JSON schema: id,name,day,issuer,archived.
 let editingCardId=null;
