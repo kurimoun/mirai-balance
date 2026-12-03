@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ミライ残高 | PWA 0.7.0</title><meta name="theme-color" content="#124B42"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="ミライ残高"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png?v=0614"><style>/* THEME TOKENS: 色は役割(bg/fg/bd/sh)＋元の色コードで変数化。ダーク用の値は [data-theme=dark] で上書きする。 */
+<title>ミライ残高 | PWA 0.8.0</title><meta name="theme-color" content="#124B42"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="ミライ残高"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png?v=0614"><style>/* THEME TOKENS: 色は役割(bg/fg/bd/sh)＋元の色コードで変数化。ダーク用の値は [data-theme=dark] で上書きする。 */
 :root{--bd-16816a:#16816a;--bd-2d8c91:#2d8c91;--bd-2f897a:#2f897a;--bd-44998b:#44998b;--bd-61aa9b:#61aa9b;--bd-7ea697:#7ea697;--bd-8bbbae:#8bbbae;--bd-a4c8c1:#a4c8c1;--bd-b63e34:#b63e34;--bd-c8d8d2:#c8d8d2;--bd-c9e1dc:#c9e1dc;--bd-cbded9:#cbded9;--bd-cbe5dc:#cbe5dc;--bd-ccd7dd:#ccd7dd;--bd-cfdcd7:#cfdcd7;--bd-cfe0da:#cfe0da;--bd-d0e9dd:#d0e9dd;--bd-d3e6dd:#d3e6dd;--bd-d6e3de:#d6e3de;--bd-d7e5e0:#d7e5e0;--bd-d7e9e2:#d7e9e2;--bd-d8e8e2:#d8e8e2;--bd-d8e8e3:#d8e8e3;--bd-d9e8e2:#d9e8e2;--bd-dbe9e4:#dbe9e4;--bd-dbeae5:#dbeae5;--bd-dce7e2:#dce7e2;--bd-dce8e4:#dce8e4;--bd-dceae5:#dceae5;--bd-deebe5:#deebe5;--bd-dfe7e4:#dfe7e4;--bd-dfebe6:#dfebe6;--bd-e0ebe7:#e0ebe7;--bd-e1efea:#e1efea;--bd-e3ebe8:#e3ebe8;--bd-e3ece8:#e3ece8;--bd-e4ede8:#e4ede8;--bd-e5efeb:#e5efeb;--bd-e6eeeb:#e6eeeb;--bd-e7d7b3:#e7d7b3;--bd-e9eeee:#e9eeee;--bd-ebf0ed:#ebf0ed;--bd-ebf0ee:#ebf0ee;--bd-edf1ef:#edf1ef;--bd-edf1f2:#edf1f2;--bd-eef1f2:#eef1f2;--bd-eef4f3:#eef4f3;--bg-124b42:#124b42;--bg-133d3a:#133d3a;--bg-153e37:#153e37;--bg-16695d:#16695d;--bg-16816a:#16816a;--bg-176d5c:#176d5c;--bg-36a68b:#36a68b;--bg-cce7dd:#cce7dd;--bg-ccebd8:#ccebd8;--bg-d4e9df:#d4e9df;--bg-d4eee5:#d4eee5;--bg-e0f4e8:#e0f4e8;--bg-e2f2ec:#e2f2ec;--bg-e2f3e9:#e2f3e9;--bg-e3f1ec:#e3f1ec;--bg-e3f2ec:#e3f2ec;--bg-e4f2ec:#e4f2ec;--bg-e5eeed:#e5eeed;--bg-e6eaeb:#e6eaeb;--bg-e6eeee:#e6eeee;--bg-e6f3ef:#e6f3ef;--bg-e8f0ee:#e8f0ee;--bg-e8f4ef:#e8f4ef;--bg-eaf1ef:#eaf1ef;--bg-eaf6ef:#eaf6ef;--bg-eaf7f1:#eaf7f1;--bg-edf5f2:#edf5f2;--bg-edf7f4:#edf7f4;--bg-eff5f2:#eff5f2;--bg-eff7f5:#eff7f5;--bg-f0f5f3:#f0f5f3;--bg-f0f7f4:#f0f7f4;--bg-f2f6f5:#f2f6f5;--bg-f2f8f5:#f2f8f5;--bg-f3f6f8:#f3f6f8;--bg-f3f8f5:#f3f8f5;--bg-f4f8f7:#f4f8f7;--bg-f4f9f7:#f4f9f7;--bg-f4faf8:#f4faf8;--bg-f5faf7:#f5faf7;--bg-f5faf8:#f5faf8;--bg-f6f9f8:#f6f9f8;--bg-f6faf8:#f6faf8;--bg-f7f9f9:#f7f9f9;--bg-f7faf9:#f7faf9;--bg-f8faf9:#f8faf9;--bg-f8fbf9:#f8fbf9;--bg-fae9e7:#fae9e7;--bg-fcfdfd:#fcfdfd;--bg-fff:#fff;--bg-fff0d9:#fff0d9;--bg-fff0ef:#fff0ef;--bg-fff3dc:#fff3dc;--bg-fff5df:#fff5df;--bg-fff8f7:#fff8f7;--bg-fff9e9:#fff9e9;--fg-0b6a59:#0b6a59;--fg-0e5149:#0e5149;--fg-0e6053:#0e6053;--fg-124b42:#124b42;--fg-14584d:#14584d;--fg-145e51:#145e51;--fg-14675b:#14675b;--fg-155e50:#155e50;--fg-16695d:#16695d;--fg-167760:#167760;--fg-174e44:#174e44;--fg-17584d:#17584d;--fg-176a59:#176a59;--fg-182e2a:#182e2a;--fg-183a33:#183a33;--fg-184e43:#184e43;--fg-18705b:#18705b;--fg-1b2935:#1b2935;--fg-205b50:#205b50;--fg-205d3d:#205d3d;--fg-21574f:#21574f;--fg-216b4f:#216b4f;--fg-22524b:#22524b;--fg-225d52:#225d52;--fg-243e36:#243e36;--fg-246644:#246644;--fg-275b53:#275b53;--fg-2c5a4f:#2c5a4f;--fg-31564b:#31564b;--fg-3976ae:#3976ae;--fg-3d665d:#3d665d;--fg-426158:#426158;--fg-426b5d:#426b5d;--fg-456c62:#456c62;--fg-476a60:#476a60;--fg-48645d:#48645d;--fg-4c6860:#4c6860;--fg-4c7168:#4c7168;--fg-4e6b69:#4e6b69;--fg-506860:#506860;--fg-52616c:#52616c;--fg-547b72:#547b72;--fg-557067:#557067;--fg-566f78:#566f78;--fg-59666b:#59666b;--fg-598178:#598178;--fg-614e27:#614e27;--fg-62766f:#62766f;--fg-628079:#628079;--fg-647670:#647670;--fg-647c72:#647c72;--fg-657971:#657971;--fg-667681:#667681;--fg-667a73:#667a73;--fg-687781:#687781;--fg-697c76:#697c76;--fg-6b7e76:#6b7e76;--fg-705f3b:#705f3b;--fg-70817a:#70817a;--fg-718179:#718179;--fg-71847d:#71847d;--fg-78858a:#78858a;--fg-788780:#788780;--fg-805b16:#805b16;--fg-82958e:#82958e;--fg-8b5900:#8b5900;--fg-9a6513:#9a6513;--fg-9caea7:#9caea7;--fg-a33329:#a33329;--fg-a33f34:#a33f34;--fg-a34740:#a34740;--fg-ac443b:#ac443b;--fg-b63e34:#b63e34;--fg-b6d7d0:#b6d7d0;--fg-b95550:#b95550;--fg-b9dbd2:#b9dbd2;--fg-bcf2d9:#bcf2d9;--fg-bd3434:#bd3434;--fg-c02f36:#c02f36;--fg-c6e0d9:#c6e0d9;--fg-d6f0e8:#d6f0e8;--fg-ffc5c5:#ffc5c5;--fg-fff:#fff;--sh-092d2530:#092d2530;--sh-113b2d12:#113b2d12;--sh-122b2408:#122b2408;--sh-123e342e:#123e342e;--sh-142c2610:#142c2610;--sh-163d3210:#163d3210;--sh-18384a10:#18384a10;--sh-76a99c:#76a99c;--sh-edf1ee:#edf1ee}
 
 :root{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--fg-1b2935);background:var(--bg-f3f6f8)}*{box-sizing:border-box}body{margin:0}header{background:var(--bg-133d3a);color:var(--fg-fff);padding:20px max(20px,calc((100vw - 1080px)/2))}header h1{margin:0;font-size:24px}header small{color:var(--fg-b9dbd2)}main{max-width:1080px;margin:24px auto;padding:0 16px 50px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{background:var(--bg-fff);border-radius:16px;padding:20px;box-shadow:0 2px 12px var(--sh-18384a10);margin-bottom:16px}.card h2{font-size:17px;margin:0 0 14px}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.row>*{min-width:0}label{font-size:13px;color:var(--fg-52616c);display:block;margin:8px 0 4px}input,select{font:inherit;padding:10px;border:1px solid var(--bd-ccd7dd);border-radius:9px;background:var(--bg-fff);max-width:100%;width:100%}input[type=checkbox]{width:auto}button{font:inherit;border:0;background:var(--bg-16695d);color:var(--fg-fff);border-radius:9px;padding:10px 14px;cursor:pointer}button.secondary{background:var(--bg-e5eeed);color:var(--fg-22524b)}button.danger{background:var(--bg-fff0ef);color:var(--fg-a33329)}button:disabled{opacity:.5}.muted{color:var(--fg-687781);font-size:12px}.hero{background:var(--bg-133d3a);color:var(--fg-fff)}.hero .muted{color:var(--fg-b6d7d0)}.number{font-size:32px;font-weight:750;letter-spacing:-1px}.negative{color:var(--fg-bd3434)}.hero .negative{color:var(--fg-ffc5c5)}.smallnum{font-weight:700;font-size:20px}.stat{background:var(--bg-f4f8f7);padding:12px;border-radius:12px}.form3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.form4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}th,td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--bd-e9eeee)}th{color:var(--fg-687781);background:var(--bg-f7faf9)}td.num{text-align:right;font-variant-numeric:tabular-nums}th.num{text-align:right}.pill{border-radius:100px;background:var(--bg-fff3dc);color:var(--fg-8b5900);font-size:11px;padding:3px 7px}.pill.ok{background:var(--bg-e0f4e8);color:var(--fg-246644)}.warn{background:var(--bg-fff5df);border-radius:10px;padding:12px;color:var(--fg-805b16);font-size:13px}.bar{height:12px;background:var(--bg-e6eeee);border-radius:10px;overflow:hidden}.bar>div{height:100%;background:var(--bg-36a68b)}.monthline{padding:10px 0;border-bottom:1px solid var(--bd-eef1f2)}.monthline button{padding:4px 9px;font-size:12px}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:10px}details{margin-top:12px}summary{cursor:pointer;color:var(--fg-14675b);font-weight:600}.note{font-size:12px;color:var(--fg-667681);line-height:1.7}.toggle{display:flex;gap:8px;align-items:center;font-size:13px}.topnav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.topnav button{background:var(--bg-fff);color:var(--fg-275b53);border:1px solid var(--bd-cbded9)}.topnav button.active{background:var(--bg-16695d);color:var(--fg-fff)}.hidden{display:none!important}@media(max-width:720px){.grid,.form3,.form4{grid-template-columns:1fr}.number{font-size:27px}.card{padding:15px}main{margin-top:16px}}
@@ -164,7 +164,7 @@ header .brand small{letter-spacing:.01em}
 #dashboard #months{border-top:1px solid var(--bd-edf1ef);padding-top:5px}
 .form3 label,.form4 label{font-size:13px;font-weight:600;color:var(--fg-506860)}
 input,select,textarea{background:var(--bg-fff);border:1px solid var(--bd-d6e3de);transition:border-color .16s ease,box-shadow .16s ease}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--bd-44998b);box-shadow:0 0 0 3px rgba(44,139,121,.13)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--bd-44998b);box-shadow:0 0 0 3px var(--focus-ring)}
 button{transition:filter .15s ease,transform .13s ease}
 button:active{filter:brightness(.94);transform:scale(.99)}
 .topnav button{transition:color .14s ease,background-color .14s ease}
@@ -202,7 +202,7 @@ button:active{filter:brightness(.94);transform:scale(.99)}
 /* Ver.0.3.6: fixed Y-axis labels as the timeline scrolls horizontally. */
 #dashboard .chart-viewport{position:relative;min-width:0;overflow:hidden;border-radius:12px}
 #dashboard .chart-viewport .chart-scroller{border-radius:12px}
-#dashboard .chart-axis{position:absolute;top:0;left:0;z-index:3;width:54px;height:245px;pointer-events:none;background:linear-gradient(90deg,var(--bg-fff) 0%,var(--bg-fff) 82%,rgba(255,255,255,.92) 100%);border-right:1px solid var(--bd-ebf0ed)}
+#dashboard .chart-axis{position:absolute;top:0;left:0;z-index:3;width:54px;height:245px;pointer-events:none;background:linear-gradient(90deg,var(--bg-fff) 0%,var(--bg-fff) 82%,var(--axis-fade-92) 100%);border-right:1px solid var(--bd-ebf0ed)}
 #dashboard .chart-axis svg{display:block}
 #dashboard .chart-viewport:focus-within{outline:2px solid var(--bd-8bbbae);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){#dashboard section{transition:none!important}}
@@ -224,7 +224,7 @@ button:active{filter:brightness(.94);transform:scale(.99)}
   position:sticky;bottom:calc(88px + max(32px,env(safe-area-inset-bottom,0px)));
   z-index:12;display:flex;align-items:center;gap:8px;flex-wrap:wrap;
   padding:10px;border:1px solid var(--bd-d8e8e2);border-radius:14px;
-  background:rgba(255,255,255,.97);box-shadow:0 5px 20px rgba(12,54,43,.09);
+  background:var(--sticky-bg);box-shadow:0 5px 20px rgba(12,54,43,.09);
   -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
 }
 #salaries .btnrow #saveSalary,#savings .btnrow #saveSaving,#cards .btnrow #saveCard{flex:1 1 100%;min-height:49px;border-radius:12px}
@@ -408,7 +408,7 @@ header,main,section,.card,.form3,.form4,.btnrow,.managed-card,.managed-card .man
 @media(max-width:720px){#dashboard .graph-card .chart-jump{margin-bottom:10px}}
 @media(prefers-reduced-motion:reduce){.entry-notes summary{scroll-behavior:auto}}
 /* 0.4.7: distinct zero-line and readable fixed-axis tick labels. */
-#dashboard .chart-axis{width:54px;background:linear-gradient(90deg,var(--bg-fff) 0%,var(--bg-fff) 90%,rgba(255,255,255,.85) 100%)}
+#dashboard .chart-axis{width:54px;background:linear-gradient(90deg,var(--bg-fff) 0%,var(--bg-fff) 90%,var(--axis-fade-85) 100%)}
 /* Ver.0.5.0: stable axis note and reliable vertical scale near present day. */
 #dashboard .axis-range-note{font-size:11px;line-height:1.5;color:var(--fg-628079);margin:4px 2px 9px}
 #dashboard .chart-viewport{overflow:hidden}
@@ -617,7 +617,39 @@ body.picker-visible{overflow:hidden;touch-action:none}
 #timeline .ledger-past{margin-bottom:6px;padding:0 0 4px;border-bottom:2px dashed var(--bd-cfdcd7)}
 #timeline .ledger-today-marker{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 10px;background:var(--bg-16816a);color:var(--fg-fff);border-radius:11px;padding:10px 14px;margin:10px 0 0;font-size:14px;scroll-margin-top:12px}
 #timeline .ledger-today-marker small{color:var(--fg-d6f0e8)}#timeline .lt-balance{font-weight:750;font-variant-numeric:tabular-nums}
-</style></head>
+/* v0.8.0: 桁そろえ・タップ領域・空の画面・動き */
+html{font-variant-numeric:tabular-nums}
+button{min-height:44px!important;min-width:44px!important}
+.date-picker-days button,.date-picker-days .empty-day{height:44px}
+details>summary,.entry-notes summary{min-height:44px}
+#salaries .month-chooser .month-step,#savings .month-chooser .month-step,#cards .month-chooser .month-step{height:46px!important;min-height:46px!important}
+#managedCards .managed-card .card-quick-entry,#cards #managedCards .managed-card .card-quick-entry,#cards .managed-card button[data-editcard],#cards .managed-card button[data-removecard]{min-height:44px!important}
+
+.card-average-toggle{min-height:44px;gap:8px;font-size:13px}
+.card-average-toggle input{width:20px;height:20px}
+.empty-state{display:flex;flex-direction:column;gap:6px;align-items:flex-start;padding:16px 14px;margin:4px 0;border:1px dashed var(--seg-bd);border-radius:12px;background:var(--seg-bg);text-align:left;white-space:normal}
+.empty-state strong{color:var(--seg-fg);font-size:14px}
+.empty-state span{color:var(--muted);font-size:13px;line-height:1.6}
+@media(prefers-reduced-motion:no-preference){
+ button{transition:transform .12s ease,background-color .15s ease,opacity .15s ease}
+ button:not(:disabled):active{transform:scale(.97)}
+ #timeline .ledger-past{animation:ledgerOpen .22s ease-out}
+ .flash{animation:flashRing 1s ease-out 1}
+}
+@keyframes ledgerOpen{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@keyframes flashRing{0%{box-shadow:0 0 0 0 rgba(22,129,106,.65)}100%{box-shadow:0 0 0 16px rgba(22,129,106,0)}}
+/* THEME DARK */
+:root{--ch-actual:#16816a;--ch-recon:#d49a36;--ch-forecast:#2d8c91;--ch-grid:#dae4e3;--ch-zero:#527d73;--ch-zero-text:#155e51;--ch-axis-text:#73858a;--ch-label:#546c73;--ch-guide:#759d90;--ch-dot-fill:#ffffff;--ic-dot:#e8f4ef;--axis-fade-92:rgba(255,255,255,.92);--axis-fade-85:rgba(255,255,255,.85);--sticky-bg:rgba(255,255,255,.97);--focus-ring:rgba(44,139,121,.13);--alerts-ok:#e5f5eb;--seg-bg:#f0f5f3;--seg-bd:#cfdcd7;--seg-fg:#2c5a4f;--seg-on-bg:#16816a;--seg-on-fg:#ffffff}
+html[data-theme="dark"]{color-scheme:dark;--accent:#4cc3a4;--alerts-ok:#12301f;--axis-fade-85:rgba(20,22,24,.85);--axis-fade-92:rgba(20,22,24,.92);--bd-16816a:#16816a;--bd-2d8c91:#2d8c91;--bd-2f897a:#2f897a;--bd-44998b:#44998b;--bd-61aa9b:#61aa9b;--bd-7ea697:#7ea697;--bd-8bbbae:#4e665f;--bd-a4c8c1:#435652;--bd-b63e34:#b63e34;--bd-c8d8d2:#353f3c;--bd-c9e1dc:#2f3f3b;--bd-cbded9:#313d3a;--bd-cbe5dc:#2c3e38;--bd-ccd7dd:#32393d;--bd-cfdcd7:#323b38;--bd-cfe0da:#2f3b37;--bd-d0e9dd:#293b32;--bd-d3e6dd:#2b3832;--bd-d6e3de:#2d3633;--bd-d7e5e0:#2b3632;--bd-d7e9e2:#283631;--bd-d8e8e2:#293531;--bd-d8e8e3:#293531;--bd-d9e8e2:#293530;--bd-dbe9e4:#28332f;--bd-dbeae5:#27332f;--bd-dce7e2:#2a322f;--bd-dce8e4:#29332f;--bd-dceae5:#27332f;--bd-deebe5:#27312c;--bd-dfe7e4:#2a302e;--bd-dfebe6:#27312d;--bd-e0ebe7:#27302d;--bd-e1efea:#23302b;--bd-e3ebe8:#272e2b;--bd-e3ece8:#262e2a;--bd-e4ede8:#252d29;--bd-e5efeb:#232d29;--bd-e6eeeb:#242c29;--bd-e7d7b3:#4c432d;--bd-e9eeee:#252a2a;--bd-ebf0ed:#232825;--bd-ebf0ee:#232826;--bd-edf1ef:#222725;--bd-edf1f2:#212627;--bd-eef1f2:#222526;--bd-eef4f3:#202726;--bg-124b42:#124b42;--bg-133d3a:#133d3a;--bg-153e37:#153e37;--bg-16695d:#135a50;--bg-16816a:#136f5b;--bg-176d5c:#145e4f;--bg-36a68b:#2e8f78;--bg-cce7dd:#2c423a;--bg-ccebd8:#284232;--bg-d4e9df:#2a3c33;--bg-d4eee5:#253d34;--bg-e0f4e8:#1f3528;--bg-e2f2ec:#21332c;--bg-e2f3e9:#203328;--bg-e3f1ec:#22322c;--bg-e3f2ec:#21322b;--bg-e4f2ec:#21312a;--bg-e5eeed:#252f2e;--bg-e6eaeb:#282d2e;--bg-e6eeee:#252e2e;--bg-e6f3ef:#20302b;--bg-e8f0ee:#242d2b;--bg-e8f4ef:#1f2e28;--bg-eaf1ef:#232b29;--bg-eaf6ef:#1d2d24;--bg-eaf7f1:#1c2e26;--bg-edf5f2:#1f2a26;--bg-edf7f4:#1c2b27;--bg-eff5f2:#1f2824;--bg-eff7f5:#1c2926;--bg-f0f5f3:#1f2724;--bg-f0f7f4:#1d2823;--bg-f2f6f5:#0a0b0c;--bg-f2f8f5:#1c2721;--bg-f3f6f8:#0a0b0c;--bg-f3f8f5:#1c2620;--bg-f4f8f7:#1d2423;--bg-f4f9f7:#1b2521;--bg-f4faf8:#192622;--bg-f5faf7:#1a251e;--bg-f5faf8:#1a2520;--bg-f6f9f8:#1c2320;--bg-f6faf8:#1a241f;--bg-f7f9f9:#1d2121;--bg-f7faf9:#1b2220;--bg-f8faf9:#1b211e;--bg-f8fbf9:#19221c;--bg-fae9e7:#321a18;--bg-fcfdfd:#181e1e;--bg-fff:#141618;--bg-fff0d9:#3e2d12;--bg-fff0ef:#31100e;--bg-fff3dc:#3d2e12;--bg-fff5df:#3b2e11;--bg-fff8f7:#2c110d;--bg-fff9e9:#352b0f;--brand:#146655;--canvas:#0a0b0c;--ch-actual:#4cc3a4;--ch-axis-text:#8f9ea3;--ch-dot-fill:#141618;--ch-forecast:#5cc4cb;--ch-grid:#23282a;--ch-guide:#6f9a90;--ch-label:#a9b6ba;--ch-recon:#e0b04f;--ch-zero:#6f9a90;--ch-zero-text:#8fd0bf;--fg-0b6a59:#6de8d2;--fg-0e5149:#7fe2d6;--fg-0e6053:#75e4d2;--fg-124b42:#86dccf;--fg-14584d:#7fdbcc;--fg-145e51:#7bdccb;--fg-14675b:#75ddce;--fg-155e50:#7bdbc9;--fg-16695d:#75dbcc;--fg-167760:#6cdcc2;--fg-174e44:#88d6c8;--fg-17584d:#81d8c9;--fg-176a59:#74dac5;--fg-182e2a:#a3ccc4;--fg-183a33:#98d0c5;--fg-184e43:#88d5c5;--fg-18705b:#71dac1;--fg-1b2935:#9fb6ca;--fg-205b50:#84cec0;--fg-205d3d:#82cea6;--fg-21574f:#87ccc2;--fg-216b4f:#79cfaf;--fg-22524b:#8bcac1;--fg-225d52:#83ccbf;--fg-243e36:#9dc3b7;--fg-246644:#7ecca4;--fg-275b53:#87c7bd;--fg-2c5a4f:#8ac1b4;--fg-31564b:#90bcaf;--fg-3976ae:#6799c6;--fg-3d665d:#88b4aa;--fg-426158:#bbcfc9;--fg-426b5d:#b6d0c7;--fg-456c62:#b6cec8;--fg-476a60:#b7cdc6;--fg-48645d:#baccc7;--fg-4c6860:#b8cac5;--fg-4c7168:#b3cac4;--fg-4e6b69:#b7c9c7;--fg-506860:#b8c7c2;--fg-52616c:#b6c0c6;--fg-547b72:#aec6c0;--fg-557067:#b4c5bf;--fg-566f78:#b0bfc4;--fg-59666b:#b7bfc2;--fg-598178:#abc3be;--fg-614e27:#c8b183;--fg-62766f:#b2bdb9;--fg-628079:#acbeba;--fg-647670:#b2bcb9;--fg-647c72:#aebdb7;--fg-657971:#b0bcb7;--fg-667681:#acb5bc;--fg-667a73:#b0bbb7;--fg-687781:#acb5ba;--fg-697c76:#afbab6;--fg-6b7e76:#aeb9b4;--fg-705f3b:#b7a680;--fg-70817a:#acb6b2;--fg-718179:#acb5b1;--fg-71847d:#aab6b1;--fg-78858a:#a7afb2;--fg-788780:#a9b2ae;--fg-805b16:#ddb366;--fg-82958e:#a1aea9;--fg-8b5900:#f6bb53;--fg-9a6513:#e1aa55;--fg-9caea7:#9dada7;--fg-a33329:#d47870;--fg-a33f34:#ce8078;--fg-a34740:#c7847f;--fg-ac443b:#cb8079;--fg-b63e34:#d27f78;--fg-b6d7d0:#b8d5cf;--fg-b95550:#c78380;--fg-b9dbd2:#bbd9d1;--fg-bcf2d9:#bfefd9;--fg-bd3434:#d47a7a;--fg-c02f36:#d7787c;--fg-c6e0d9:#c7dfd8;--fg-d6f0e8:#d6f0e8;--fg-ffc5c5:#ffc5c5;--fg-fff:#fff;--focus-ring:rgba(76,195,164,.28);--ic-dot:#26302d;--line:#262b2d;--muted:#97a7a2;--seg-bd:#2c3235;--seg-bg:#1b1e20;--seg-fg:#d6ded9;--seg-on-bg:#168069;--seg-on-fg:#ffffff;--sh-092d2530:#00000030;--sh-113b2d12:#00000012;--sh-122b2408:#00000008;--sh-123e342e:#0000002e;--sh-142c2610:#00000010;--sh-163d3210:#00000010;--sh-18384a10:#00000010;--sh-76a99c:#000000;--sh-edf1ee:#000000;--sticky-bg:rgba(20,22,24,.97)}
+.theme-choice{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0}
+.theme-choice button{min-height:46px;padding:8px 6px;border-radius:11px;border:1px solid var(--seg-bd);background:var(--seg-bg);color:var(--seg-fg);font-size:14px;font-weight:650}
+.theme-choice button[aria-checked="true"]{background:var(--seg-on-bg);color:var(--seg-on-fg);border-color:var(--seg-on-bg)}
+html[data-theme="dark"] header .brand img{box-shadow:none}
+html[data-theme="dark"] input[type=file]::file-selector-button{background:#26302d;color:#d6ded9;border:1px solid #2c3235;border-radius:8px;padding:6px 10px;margin-right:8px}
+html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea{color-scheme:dark}
+/* END THEME DARK */
+</style><script>(function(){try{var c=localStorage.getItem('mirai-theme')||'light';var d=c==='dark'||(c==='auto'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);if(d)document.documentElement.setAttribute('data-theme','dark');var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',d?'#0a0b0c':'#124B42')}catch(e){}})();</script>
+</head>
 <script>
 // 緊急用：メインのスクリプトが途中で止まっても、保存データをJSONで書き出せるようにする。
 (function(){
@@ -695,9 +727,9 @@ body.picker-visible{overflow:hidden;touch-action:none}
 <div class="more-menu">
 <button type="button" data-goto="events"><span class="more-ico">＋</span><span><b>臨時入出金</b><small>ボーナス・大型出費など</small></span><span class="chevron">›</span></button>
 
-<button type="button" data-goto="settings"><span class="more-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.5" fill="#e8f4ef"/><circle cx="16" cy="17" r="2.5" fill="#e8f4ef"/></svg></span><span><b>設定</b><small>基準残高・給料日・カード支払日</small></span><span class="chevron">›</span></button>
+<button type="button" data-goto="settings"><span class="more-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.5" style="fill:var(--ic-dot)"/><circle cx="16" cy="17" r="2.5" style="fill:var(--ic-dot)"/></svg></span><span><b>設定</b><small>基準残高・給料日・カード支払日</small></span><span class="chevron">›</span></button>
 <button type="button" data-goto="data"><span class="more-ico">⇩</span><span><b>データ管理</b><small>JSONバックアップ・復元</small></span><span class="chevron">›</span></button>
-</div><p class="more-footer">PWA Ver.0.7.0 ・ オフライン対応</p>
+</div><p class="more-footer">PWA Ver.0.8.0 ・ オフライン対応</p>
 </section>
 <div id="subviewBar" class="hidden"><button id="backToMore" type="button">‹ その他に戻る</button><strong id="subviewLabel"></strong></div>
 <section id="dashboard"><div class="view-heading"><h2>残高予測</h2><p>これからの口座残高をひと目で確認</p></div>
@@ -709,7 +741,7 @@ body.picker-visible{overflow:hidden;touch-action:none}
 <div class="chart-viewport"><div class="chart-axis" id="chartFixedAxis" aria-hidden="true"></div><div class="chart-scroller" id="chartScroll" role="region" tabindex="0" aria-label="月末貯金残高の折れ線グラフ。左右にスクロールできます"><div id="chartCanvas"></div></div></div>
 <details class="graph-options" id="graphOptions"><summary>グラフの詳細操作・見方</summary><div class="graph-options-body"><div class="chart-jump"><label for="chartJumpMonth">表示したい月へ移動</label><div class="chart-jump-controls"><input type="month" id="chartJumpMonth" aria-label="グラフの年月を指定"><button type="button" class="secondary" id="chartJumpGo">移動</button></div></div>
 <p class="axis-range-note">縦軸は固定表示。横スクロールしても上下に動きません。大きく外れる過去の参考推計はグラフ外として扱います。</p>
-<div class="chart-legend"><span><i class="legend-line actual-line"></i>確定した月末実績</span><span><i class="legend-line" style="border-color:#d49a36"></i>過去の参考推計</span><span><i class="legend-line forecast-line"></i>未来の予測（破線）</span><span class="muted">← 過去　未来 →</span></div>
+<div class="chart-legend"><span><i class="legend-line actual-line"></i>確定した月末実績</span><span><i class="legend-line" style="border-color:var(--ch-recon)"></i>過去の参考推計</span><span><i class="legend-line forecast-line"></i>未来の予測（破線）</span><span class="muted">← 過去　未来 →</span></div>
 <div class="chart-actions"><button id="chartOlder" class="secondary">← 過去へ</button><button type="button" class="secondary" data-goto="salaries">貯金入力へ</button></div><p class="section-note compact-description graph-help">タップで月を選択。横スワイプで移動し、長押ししてなぞると月ごとの残高を確認できます。縦軸は固定されます。</p>
 </div></details>
 <div id="months" class="monthly-summary"></div></div>
@@ -767,7 +799,7 @@ body.picker-visible{overflow:hidden;touch-action:none}
 <div class="btnrow" style="margin-top:14px"><button type="button" id="saveManagedCard">保存</button><button type="button" id="cancelManagedCard" class="secondary">キャンセル</button></div></div></div><div class="card card-entry-form" id="cardEntryForm"><h2>カード請求額の登録</h2><p class="note">引落日が土日・祝日・銀行休業日に当たる場合、翌銀行営業日に調整します（2026・2027年の祝日を収録）。カード一覧に実際の計算日を表示します。</p><p class="note">現時点の請求予定額を入力し、確定後に上書きできます。Oliveは折半済みの本人負担額を入力してください。アプリ内で再度折半しません。未入力と0円は区別します。</p><div class="form4"><div><label>対象月（引落月）</label><div class="month-chooser" data-month-chooser="cardMonth"><button type="button" class="month-step" data-month-step="-1" aria-label="前の月">‹</button><input type="month" id="cardMonth" class="month-source" aria-hidden="true" tabindex="-1"><button type="button" class="month-display" id="cardMonthButton" data-pick-month="cardMonth" aria-label="年月を選択">年月を選択 <span aria-hidden="true">▾</span></button><button type="button" class="month-step" data-month-step="1" aria-label="次の月">›</button></div></div><div><label>カード</label><select id="cardName"></select></div><div><label for="cardAmount" id="cardAmountLabel">請求予定額（円）</label><input type="text" id="cardAmount" placeholder="例: 70000" inputmode="decimal" autocomplete="off" data-money="cardAmount"></div><div><label>状態</label><select id="cardStatus"><option value="estimated">未確定</option><option value="confirmed">確定</option></select></div></div><div id="oliveBreakdown" class="callout hidden" aria-hidden="true" style="display:none!important"><strong>Oliveの金額の入力方式</strong><label for="oliveAmountMode">この欄に入力した金額は？</label><select id="oliveAmountMode"><option value="personal">すでに折半した本人負担額（推奨・従来どおり）</option><option value="total">共通カードの請求総額（内訳から負担額を計算）</option></select><p class="inlinehelp" id="oliveModeHelp"></p><div id="oliveBreakdownInputs"><div class="form3"><div><label for="oliveAhamo">ahamo：本人が全額負担（円）</label><input id="oliveAhamo" type="text" placeholder="未入力＝未配分" inputmode="decimal" autocomplete="off" data-money="oliveAhamo"></div><div><label for="oliveWife">妻が全額負担する額（円）</label><input id="oliveWife" type="text" value="0" inputmode="decimal" autocomplete="off" data-money="oliveWife"></div><div><label>折半対象額</label><div class="smallnum" id="oliveSharedAmount">—</div></div></div><p class="inlinehelp compact-description">ドコモ光などは折半対象に含めます。ahamo以外に個人負担があればそれぞれの欄へ入力してください。残額を半分ずつ負担します。</p></div></div>
 <div class="btnrow" style="margin-top:12px"><button id="saveCard">この月の請求額を保存</button><span class="muted">同じ月・カードを再保存すると上書き</span></div></div><div class="card"><h2>登録済みのカード請求</h2><div class="tablewrap"><table><thead><tr><th>引落月</th><th>カード</th><th>引落日</th><th>状態</th><th class="num">請求額</th><th>個人負担</th><th></th></tr></thead><tbody id="cardRows"></tbody></table></div></div></section>
 <section id="events" class="hidden"><div class="card"><h2>臨時の入出金を追加</h2><p class="note">ボーナス、指輪代金、旅行費などはこちら。給与の平均にボーナスは含まれません。</p><div class="form4"><div><label>日付</label><div class="date-chooser"><input type="date" id="eventDate"><button type="button" class="secondary open-date" data-open-date="eventDate" aria-label="日付をカレンダーから選択">カレンダー</button></div></div><div><label>内容</label><input id="eventTitle" placeholder="例: ボーナス、旅行、指輪"></div><div><label>金額（円）</label><input type="text" id="eventAmount" inputmode="decimal" autocomplete="off" data-money="eventAmount"></div><div><label>種類</label><select id="eventKind"><option value="expense">支出</option><option value="income">収入</option></select></div></div><button id="addEvent" style="margin-top:12px">予定を追加</button></div><div class="card"><h2>登録済みの臨時入出金</h2><div class="tablewrap"><table><thead><tr><th>日付</th><th>内容</th><th>種類</th><th class="num">金額</th><th></th></tr></thead><tbody id="eventRows"></tbody></table></div></div></section>
-<section id="settings" class="hidden"><div class="card"><h2>残高・給料日の設定</h2><div class="form3"><div><label>残高の基準日</label><div class="date-chooser"><input type="date" id="baseDate"><button type="button" class="secondary open-date" data-open-date="baseDate" aria-label="基準日をカレンダーから選択">カレンダー</button></div></div><div><label>基準日時点の残高（円）</label><input type="text" id="balance" inputmode="decimal" autocomplete="off" data-money="balance"></div><div><label>給料日（1〜31）</label><input type="number" min="1" max="31" id="salaryDay"></div></div><p class="note">基準日の残高は、その日までの給与・引き落としを反映した金額を設定してください。過去の履歴は参考推計です。</p><p class="note">開始残高には計算開始日までの入出金が反映済みとします。同日の入出金は二重計上防止のため除外します。31日など存在しない日は月末に調整します。給与は「給与入力」から月ごとに登録します。</p><div class="row" style="margin:10px 0"><div><label for="baseStatus">基準残高の状態</label><select id="baseStatus"><option value="estimate">見込み（まだ月末になっていない・未照合）</option><option value="actual">実績（銀行残高と照合済み）</option></select></div><button type="button" id="useNovAnchor" class="secondary">基準日を本日に設定</button></div><p class="inlinehelp compact-description">基準日を変更する際は、既に反映済みの給与・カード・臨時収支を再加算しないようご注意ください。「基準日を本日に設定」でも登録済みの給与・カード情報は消えません。新しい基準残高は必ず本日の実残高を入力してください。</p><button id="saveSettings">設定を保存</button></div></section>
+<section id="settings" class="hidden"><div class="card"><h2>表示テーマ</h2><div class="theme-choice" role="radiogroup" aria-label="表示テーマ"><button type="button" role="radio" data-theme-choice="light">ライト</button><button type="button" role="radio" data-theme-choice="dark">ダーク</button><button type="button" role="radio" data-theme-choice="auto">端末に合わせる</button></div><p class="note">この端末だけに保存され、JSONバックアップには含まれません。</p></div><div class="card"><h2>残高・給料日の設定</h2><div class="form3"><div><label>残高の基準日</label><div class="date-chooser"><input type="date" id="baseDate"><button type="button" class="secondary open-date" data-open-date="baseDate" aria-label="基準日をカレンダーから選択">カレンダー</button></div></div><div><label>基準日時点の残高（円）</label><input type="text" id="balance" inputmode="decimal" autocomplete="off" data-money="balance"></div><div><label>給料日（1〜31）</label><input type="number" min="1" max="31" id="salaryDay"></div></div><p class="note">基準日の残高は、その日までの給与・引き落としを反映した金額を設定してください。過去の履歴は参考推計です。</p><p class="note">開始残高には計算開始日までの入出金が反映済みとします。同日の入出金は二重計上防止のため除外します。31日など存在しない日は月末に調整します。給与は「給与入力」から月ごとに登録します。</p><div class="row" style="margin:10px 0"><div><label for="baseStatus">基準残高の状態</label><select id="baseStatus"><option value="estimate">見込み（まだ月末になっていない・未照合）</option><option value="actual">実績（銀行残高と照合済み）</option></select></div><button type="button" id="useNovAnchor" class="secondary">基準日を本日に設定</button></div><p class="inlinehelp compact-description">基準日を変更する際は、既に反映済みの給与・カード・臨時収支を再加算しないようご注意ください。「基準日を本日に設定」でも登録済みの給与・カード情報は消えません。新しい基準残高は必ず本日の実残高を入力してください。</p><button id="saveSettings">設定を保存</button></div></section>
 <section id="data" class="hidden"><div class="view-heading"><h2>データ管理</h2><p>バックアップ・復元・保存データの点検</p></div><div class="card"><h2>データのバックアップ</h2><div id="backupInfo" class="callout" role="status" style="margin-bottom:12px"></div><div class="row"><button id="export">JSONでバックアップ</button><label style="margin:0"><span class="muted">バックアップを復元：</span><input type="file" id="import" accept=".json,application/json" style="max-width:250px"></label><button class="danger" id="reset">全データを初期化</button></div>
 <details class="backup-about" style="margin-top:12px"><summary>バックアップについて・旧版からの移行</summary><p class="note">データはこのブラウザに保存されますが、ファイルを移動したりブラウザのデータを消したりすると引き継げない場合があります。旧版から移す場合は旧版の「JSONでバックアップ」から書き出して、こちらで読み込んでください。新規データは0円から始まります。iPhone版のJSONバックアップを読み込むか、正しい残高を設定してください。旧版のJSONを復元すると、その旧版に記録されていた基準日・残高が優先されます。違っていたら設定画面で変更してください。外部同期はありません。</p></details>
 <div class="restore-box hidden" id="safetyBox"><strong>直前の状態に戻す</strong><p class="section-note compact-description" id="safetyInfo"></p><button type="button" id="undoRestore" class="secondary">復元・初期化の前の状態に戻す</button></div>
@@ -784,7 +816,7 @@ body.picker-visible{overflow:hidden;touch-action:none}
 <label for="jsonPaste">バックアップのJSON全文</label><textarea id="jsonPaste" spellcheck="false" placeholder='{ "baseDate": "2026-11-25", ... }'></textarea>
 <button type="button" id="restorePaste" class="secondary">貼り付けたJSONを確認して復元</button>
 </details></div></div></section>
-<footer class="note">PWA Ver.0.7.0｜端末内保存・銀行連携なし。データは自動同期されません。定期的にJSONバックアップを保存してください。</footer>
+<footer class="note">PWA Ver.0.8.0｜端末内保存・銀行連携なし。データは自動同期されません。定期的にJSONバックアップを保存してください。</footer>
 </main>
 <script>
 "use strict";
@@ -1158,14 +1190,14 @@ const xx=i=>left+i*step,yy=v=>top+(max-v)/span*(bottom-top);
 const lines=[],axisLabels=[];
 for(let v=min,i=0;i<50&&v<=max+scale.step*.01;v=min+(++i)*scale.step){
   const y=yy(v),isZero=Math.abs(v)<1e-7;
-  lines.push(`<line x1="${left-12}" y1="${y}" x2="${width-18}" y2="${y}" stroke="${isZero?'#527d73':'#dae4e3'}" stroke-width="${isZero?1.8:1}" ${isZero?'':'stroke-dasharray="3 5"'}/>`);
-  axisLabels.push(`<text x="43" y="${y+4}" text-anchor="end" font-size="10" font-weight="${isZero?700:400}" fill="${isZero?'#155e51':'#73858a'}">${formatBalanceAxis(v)}</text>`);
+  lines.push(`<line x1="${left-12}" y1="${y}" x2="${width-18}" y2="${y}" style="stroke:var(${isZero?'--ch-zero':'--ch-grid'})" stroke-width="${isZero?1.8:1}" ${isZero?'':'stroke-dasharray="3 5"'}/>`);
+  axisLabels.push(`<text x="43" y="${y+4}" text-anchor="end" font-size="10" font-weight="${isZero?700:400}" style="fill:var(${isZero?'--ch-zero-text':'--ch-axis-text'})">${formatBalanceAxis(v)}</text>`);
 }
 $('chartFixedAxis').innerHTML=`<svg width="54" height="245" viewBox="0 0 54 245" aria-hidden="true">${axisLabels.join('')}</svg>`;
 let segments=[],segment=[];for(let i=0;i<chartPoints.length;i++){let p=chartPoints[i];if(!Number.isFinite(p.value)||p.value<min||p.value>max){if(segment.length>1)segments.push(segment);segment=[]}else{segment.push({i,p})}}if(segment.length>1)segments.push(segment);
-const paths=[];for(let seg of segments){for(let j=1;j<seg.length;j++){const prev=seg[j-1],cur=seg[j],future=cur.p.type==='forecast'||prev.p.type==='forecast';paths.push(`<line class="chart-curve" x1="${xx(prev.i)}" y1="${yy(prev.p.value)}" x2="${xx(cur.i)}" y2="${yy(cur.p.value)}" stroke="${future?'#2d8c91':(cur.p.type==='reconstructed'||prev.p.type==='reconstructed'?'#d49a36':'#16816a')}" stroke-width="3" stroke-linecap="round" ${future?'stroke-dasharray="6 5"':''}/>`)} }
-const dots=chartPoints.map((p,i)=>{const x=xx(i),ym=p.value===null?bottom:yy(p.value),label=p.month.slice(2).replace('-','/');return `<text x="${x}" y="${height-17}" text-anchor="middle" fill="#546c73" font-size="11">${label}</text>${p.value===null||p.value<min||p.value>max?'':`<circle cx="${x}" cy="${ym}" r="21" fill="transparent" data-chart-month="${p.month}" style="cursor:pointer" aria-label="${p.month}を選択"/><circle class="chart-point" data-point-month="${p.month}" cx="${x}" cy="${ym}" r="4.5" fill="${p.type==='actual'?'#16816a':p.type==='reconstructed'?'#d49a36':'white'}" stroke="${p.type==='actual'?'#16816a':p.type==='reconstructed'?'#d49a36':'#2d8c91'}" stroke-width="2.5" pointer-events="none"/>`}`}).join('');
-$('chartCanvas').innerHTML=`<svg width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="月別貯金残高の折れ線グラフ"><defs><clipPath id="chartRevealClip"><rect id="chartRevealRect" x="0" y="0" width="${width}" height="${height}"/></clipPath></defs>${lines.join('')}<g clip-path="url(#chartRevealClip)">${paths.join('')}${dots}</g><line id="chartSelectionGuide" y1="25" y2="200" stroke="#759d90" stroke-width="1.5" stroke-dasharray="4 5" pointer-events="none" opacity=".75"/></svg>`;
+const paths=[];for(let seg of segments){for(let j=1;j<seg.length;j++){const prev=seg[j-1],cur=seg[j],future=cur.p.type==='forecast'||prev.p.type==='forecast';paths.push(`<line class="chart-curve" x1="${xx(prev.i)}" y1="${yy(prev.p.value)}" x2="${xx(cur.i)}" y2="${yy(cur.p.value)}" style="stroke:var(${future?'--ch-forecast':(cur.p.type==='reconstructed'||prev.p.type==='reconstructed'?'--ch-recon':'--ch-actual')})" stroke-width="3" stroke-linecap="round" ${future?'stroke-dasharray="6 5"':''}/>`)} }
+const dots=chartPoints.map((p,i)=>{const x=xx(i),ym=p.value===null?bottom:yy(p.value),label=p.month.slice(2).replace('-','/');return `<text x="${x}" y="${height-17}" text-anchor="middle" style="fill:var(--ch-label)" font-size="11">${label}</text>${p.value===null||p.value<min||p.value>max?'':`<circle cx="${x}" cy="${ym}" r="21" fill="transparent" data-chart-month="${p.month}" style="cursor:pointer" aria-label="${p.month}を選択"/><circle class="chart-point" data-point-month="${p.month}" cx="${x}" cy="${ym}" r="4.5" style="fill:var(${p.type==='actual'?'--ch-actual':p.type==='reconstructed'?'--ch-recon':'--ch-dot-fill'});stroke:var(${p.type==='actual'?'--ch-actual':p.type==='reconstructed'?'--ch-recon':'--ch-forecast'})" stroke-width="2.5" pointer-events="none"/>`}`}).join('');
+$('chartCanvas').innerHTML=`<svg width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="月別貯金残高の折れ線グラフ"><defs><clipPath id="chartRevealClip"><rect id="chartRevealRect" x="0" y="0" width="${width}" height="${height}"/></clipPath></defs>${lines.join('')}<g clip-path="url(#chartRevealClip)">${paths.join('')}${dots}</g><line id="chartSelectionGuide" y1="25" y2="200" style="stroke:var(--ch-guide)" stroke-width="1.5" stroke-dasharray="4 5" pointer-events="none" opacity=".75"/></svg>`;
 // Rebuild the node cache only when the SVG itself is recreated.
 chartPointNodes=new Map(Array.from($('chartCanvas').querySelectorAll('[data-point-month]'),dot=>[dot.getAttribute('data-point-month'),dot]));
 lastHighlightedChartMonth=null;
@@ -1236,7 +1268,7 @@ if(missingCardCount)alarms.push(`未入力で平均予測も使えないカー�
 if(r.historicalMonths.some(m=>m.incomplete))alarms.push('過去の推計には未登録の給与・カードが含まれます。実績ではありません。');if(r.unallocated.length)alarms.push('Oliveを請求総額で入力し、ahamo分が未登録の月があります（'+[...new Set(r.unallocated)].slice(-5).join('、')+'）。暫定的に全額を本人負担として計算しています。');if(r.minimum<0)alarms.push('残高がマイナスになる予定があります。');
 if(r.months.some(m=>m.month>=currentMonth&&!isSupportedHolidayYear(m.month.slice(0,4))))alarms.push('2026・2027年以外は祝日表未対応です。土日と年末年始は調整しますが、該当年の祝日による引落日変更は未反映です。');
 $('alerts').textContent=alarms.length?alarms.join(' '):'給与の平均と登録済みの請求額を使って計算しています。実際の給与・未登録支出とは異なる場合があります。';
-$('alerts').style.background=alarms.length?'#fff5df':'#e5f5eb';
+$('alerts').style.background=alarms.length?'var(--bg-fff5df)':'var(--alerts-ok)';
 renderLineChart(r);renderShared(r);
 let old=$('monthSelect').value;$('monthSelect').innerHTML=r.months.map(m=>`<option value="${m.month}">${m.month}</option>`).join('');$('monthSelect').value=r.months.some(m=>m.month===old)?old:currentMonth;renderTimeline(r)}
 // 日付別残高：今日より後は常に表示。今日以前は折りたたみ（開閉状態は端末に保存）。
@@ -1269,7 +1301,7 @@ function renderTimeline(r=calc()){
   html+=`<div class="ledger-today-marker" id="ledger-today"><strong>▼ 今日 ${esc(todayLocal.slice(5).replace('-','/'))}(${WEEKDAYS[new Date(todayLocal+'T12:00:00').getDay()]})</strong>${todayBal?`<span class="lt-balance"><small>今日の日末残高</small> ${yen(todayBal.balance)}</span>`:''}</div>`;
   html+=future.length?group(future,'ledger-month-'):'<p class="note">今日以降の登録済み予定はありません。</p>';
  }
- $('timeline').innerHTML=html||'<p class="note">表示できる入出金予定はありません。</p>';
+ $('timeline').innerHTML=html||emptyBlock('表示できる入出金予定がありません','給与・カード請求・臨時入出金を登録すると、日付ごとの残高がここに並びます。');
  const tg=$('ledgerPastToggle');if(tg)tg.onclick=()=>setLedgerPastOpen(!ledgerPastOpen);
  const planned=rows.filter(e=>e.date>state.baseDate);
  const inflow=planned.filter(e=>e.type==='income').reduce((n,e)=>n+Number(e.amount),0);
@@ -1279,11 +1311,13 @@ function renderTimeline(r=calc()){
  const signedNet=(net>0?'+':net<0?'−':'')+yen(Math.abs(net));
  $('ledgerSummary').innerHTML=`<div class="ledger-summary-grid"><div class="ledger-summary-cell"><small>入金合計</small><strong>+${yen(inflow)}</strong></div><div class="ledger-summary-cell"><small>出金合計</small><strong class="outflow">−${yen(outflow)}</strong></div><div class="ledger-summary-cell"><small>増減合計</small><strong>${signedNet}</strong></div></div><p class="ledger-summary-note">基準日以降の登録済み予定を全期間で集計しています。未登録の生活費などは含みません。</p>`;
 }
-// ---- v0.7.0: Ver.0.6.13 で欠落していた描画関数を復元 ----
+// ---- v0.8.0: Ver.0.6.13 で欠落していた描画関数を復元 ----
 // 欠落により起動時にReferenceErrorが発生し、以降のボタン登録（JSONバックアップ等）が実行されなかった。
 const signedYen=n=>(n>0?'+':n<0?'−':'±')+yen(Math.abs(n));
 function setMoneyInput(id,value){const el=$(id);el.value=value===null||value===undefined?'':String(value);el.dispatchEvent(new Event('input'))}
 function cardLabel(id){const c=state.cards.find(c=>c.id===id);return c?c.name:id}
+function emptyRow(cols,title,text){return `<tr><td colspan="${cols}"><div class="empty-state"><strong>${esc(title)}</strong><span>${esc(text)}</span></div></td></tr>`}
+function emptyBlock(title,text){return `<div class="empty-state"><strong>${esc(title)}</strong><span>${esc(text)}</span></div>`}
 function renderSettings(){
  $('baseDate').value=state.baseDate;
  setMoneyInput('balance',state.balance);
@@ -1310,7 +1344,7 @@ function renderSalaries(){
   const kind=!entry?'<span class="pill">平均予測</span>':entry.status==='confirmed'?'<span class="pill ok">確定</span>':'<span class="pill">未確定</span>';
   const amount=entry?Number(entry.amount):avg.amount;
   return `<tr><td>${esc(month)}${included&&entry?'<small class="due-shift">基準残高に反映済み</small>':''}</td><td>${kind}</td><td class="num">${yen(amount)}</td><td><button type="button" class="secondary" data-editsalary="${esc(month)}">${entry?'編集':'入力'}</button>${entry?` <button type="button" class="danger" data-delsalary="${esc(month)}">削除</button>`:''}</td></tr>`;
- }).join('')||'<tr><td colspan="4">登録された給与はありません。</td></tr>';
+ }).join('')||emptyRow(4,'給与がまだ登録されていません','上のフォームで支給月と手取り額を入力し「この月の給与を保存」を押してください。確定した給与が増えると、未入力の月の平均予測が使えます。');
 }
 function renderForecastSnapshot(){
  const month=$('savingMonth').value,info=$('forecastSnapshotInfo'),btn=$('recordForecast');
@@ -1338,7 +1372,7 @@ function renderSavings(){
    else diff=`<small>予測 ${yen(check.amount)}（${esc(check.recordedAt)}記録）</small>`;
   }
   return `<tr><td>${esc(month)}</td><td>${v.status==='actual'?'<span class="pill ok">実績</span>':'<span class="pill">見込み</span>'}</td><td class="num">${yen(v.amount)}</td><td>${diff}</td><td><button type="button" class="secondary" data-editsaving="${esc(month)}">編集</button> <button type="button" class="danger" data-delsaving="${esc(month)}">削除</button></td></tr>`;
- }).join('')||'<tr><td colspan="5">登録された貯金残高はありません。</td></tr>';
+ }).join('')||emptyRow(5,'貯金残高がまだ登録されていません','月末の貯金残高を記録すると、予測との差が分かります。上の欄で対象月と金額を入力してください。');
  renderForecastSnapshot();
 }
 function updateOliveFields(){
@@ -1383,11 +1417,11 @@ function renderCards(){
   const isOlive=id==='olive',mine=isOlive?sharedSplit(b).mine:null;
   const personal=isOlive?`${yen(mine)}<small class="due-shift">${oliveMode(b)==='personal'?'折半済みの本人負担額':'請求総額から計算'}</small>`:'—';
   return `<tr><td>${esc(month)}</td><td>${esc(card?card.name:id+'（未登録のカード）')}${card&&card.archived?' <small>アーカイブ</small>':''}</td><td>${dueHtml}</td><td>${b.status==='confirmed'?'<span class="pill ok">確定</span>':'<span class="pill">未確定</span>'}</td><td class="num">${yen(b.amount)}</td><td>${personal}</td><td><button type="button" class="secondary" data-editbill="${esc(key)}">編集</button> <button type="button" class="danger" data-delbill="${esc(key)}">削除</button></td></tr>`;
- }).join('')||'<tr><td colspan="7">登録されたカード請求はありません。</td></tr>';
+ }).join('')||emptyRow(7,'カード請求がまだ登録されていません','「請求額を入力」から追加するか、カードごとの平均予測をONにすると、未入力の月も予測に入ります。');
 }
 function renderEvents(){
  const list=[...state.events].sort((a,b)=>a.date.localeCompare(b.date));
- $('eventRows').innerHTML=list.map(e=>`<tr><td>${esc(e.date)}</td><td>${esc(e.title)}</td><td>${e.type==='income'?'<span class="pill ok">収入</span>':'<span class="pill">支出</span>'}</td><td class="num">${e.type==='income'?'+':'−'}${yen(e.amount)}</td><td><button type="button" class="danger" data-delevent="${esc(e.id)}">削除</button></td></tr>`).join('')||'<tr><td colspan="5">登録された臨時入出金はありません。</td></tr>';
+ $('eventRows').innerHTML=list.map(e=>`<tr><td>${esc(e.date)}</td><td>${esc(e.title)}</td><td>${e.type==='income'?'<span class="pill ok">収入</span>':'<span class="pill">支出</span>'}</td><td class="num">${e.type==='income'?'+':'−'}${yen(e.amount)}</td><td><button type="button" class="danger" data-delevent="${esc(e.id)}">削除</button></td></tr>`).join('')||emptyRow(5,'臨時の入出金はまだありません','ボーナス・旅行費・大型出費などを登録すると、その日の残高に反映されます。上のフォームから追加できます。');
 }
 // 共通口座（旧版互換の非表示画面）。メイン口座の予測には影響しない。
 function renderShared(r=calc()){
@@ -1410,6 +1444,18 @@ function renderSharedTimeline(r=calc()){
  const rows=r.sharedEvents.filter(e=>e.date.slice(0,7)===month);
  $('sharedTimeline').innerHTML=rows.map(e=>`<tr><td>${esc(e.date.slice(5))}</td><td>${esc(e.title)}</td><td class="num">${e.type==='income'?'+':'−'}${yen(e.amount)}</td><td class="num">${e.balance===null||e.balance===undefined?'—':yen(e.balance)}</td></tr>`).join('')||'<tr><td colspan="4">この月の共通口座の入出金はありません。</td></tr>';
 }
+// ---- v0.8.0: 表示テーマ（ライト/ダーク/端末に合わせる） ----
+const THEME_KEY='mirai-theme';
+function currentThemeChoice(){try{const v=localStorage.getItem(THEME_KEY);return v==='dark'||v==='auto'?v:'light'}catch(_){return 'light'}}
+function applyTheme(choice){
+ const dark=choice==='dark'||(choice==='auto'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);
+ if(dark)document.documentElement.setAttribute('data-theme','dark');else document.documentElement.removeAttribute('data-theme');
+ const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.setAttribute('content',dark?'#0a0b0c':'#124B42');
+ document.querySelectorAll('[data-theme-choice]').forEach(b=>b.setAttribute('aria-checked',String(b.dataset.themeChoice===choice)));
+}
+document.querySelectorAll('[data-theme-choice]').forEach(b=>b.addEventListener('click',()=>{try{localStorage.setItem(THEME_KEY,b.dataset.themeChoice)}catch(_){}applyTheme(b.dataset.themeChoice)}));
+if(window.matchMedia)matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(currentThemeChoice()==='auto')applyTheme('auto')});
+applyTheme(currentThemeChoice());
 function renderAll(){renderBackupStatus();renderDashboard();renderSavings();renderSalaries();renderCards();renderEvents();renderSettings();syncMonthButtons()}
 let toastTimer=null;
 function showSavedToast(message){
@@ -1722,7 +1768,7 @@ $('chartScroll').addEventListener('touchcancel',()=>{clearChartHold();chartTouch
 // Scrolling never redraws the graph or changes its vertical scale.
 // Only edits to the underlying financial records cause a recalculation.
 function scheduleVisibleChartScale(){}
-$('months').onclick=e=>{let save=e.target.closest('[data-savings-month]'),b=e.target.closest('[data-month]');if(save){let m=save.dataset.savingsMonth,entry=state.savings[m];$('savingMonth').value=m;$('savingAmount').value=entry?entry.amount:'';$('savingStatus').value=entry?entry.status:(m<currentMonth?'actual':'estimate');navigate('salaries');$('savingAmount').focus()}else if(b){renderTimeline();(document.getElementById('ledger-month-'+b.dataset.month)||document.getElementById('ledger-today'))?.scrollIntoView({behavior:'smooth',block:'start'})}};
+$('months').onclick=e=>{let save=e.target.closest('[data-savings-month]'),b=e.target.closest('[data-month]');if(save){let m=save.dataset.savingsMonth,entry=state.savings[m];$('savingMonth').value=m;$('savingAmount').value=entry?entry.amount:'';$('savingStatus').value=entry?entry.status:(m<currentMonth?'actual':'estimate');navigate('salaries');$('savingAmount').focus()}else if(b){renderTimeline();{const t=document.getElementById('ledger-month-'+b.dataset.month)||document.getElementById('ledger-today');if(t){t.scrollIntoView({behavior:'smooth',block:'start'});t.classList.remove('flash');void t.offsetWidth;t.classList.add('flash');t.addEventListener('animationend',()=>t.classList.remove('flash'),{once:true})}}}};
 $('saveSaving').onclick=()=>{const month=$('savingMonth').value,amount=$('savingAmount').value;if(!isMonth(month)||inputMoney('savingAmount')===null){alert('対象月と月末の貯金額を正しく入力してください');return}if($('savingStatus').value==='actual'&&month>=currentMonth){alert('当月以降は「見込み」で登録してください。月が終わってから実績を登録できます。');return}state.savings[month]={amount:inputMoney('savingAmount'),status:$('savingStatus').value};if(!persist())return;renderAll();$('savingMonth').value=month;showSavedToast('貯金残高を保存しました')};
 $('recordForecast').onclick=()=>{
  const month=$('savingMonth').value;
@@ -1805,7 +1851,7 @@ $('checkDataIntegrity').onclick=()=>{
  }catch(err){result.textContent='点検エラー：'+err.message+'。データを初期化せず、手元のJSONバックアップを確認してください。'}
 };
 
-// ---- v0.7.0: バックアップの安全性 ----
+// ---- v0.8.0: バックアップの安全性 ----
 const BACKUP_KEY='mirai-last-backup',SAFETY_KEY='mirai-pre-restore-copy';
 function hashText(s){let x=5381;for(let i=0;i<s.length;i++)x=((x<<5)+x+s.charCodeAt(i))|0;return String(x)+':'+s.length}
 function readJsonKey(k){try{return JSON.parse(localStorage.getItem(k))}catch(_){return null}}
