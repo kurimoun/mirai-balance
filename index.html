@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ミライ残高 | PWA 0.8.3</title><meta name="theme-color" content="#124B42"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="ミライ残高"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png?v=0614"><style>/* THEME TOKENS: 色は役割(bg/fg/bd/sh)＋元の色コードで変数化。ダーク用の値は [data-theme=dark] で上書きする。 */
+<title>ミライ残高 | PWA 0.8.4</title><meta name="theme-color" content="#124B42"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="ミライ残高"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png?v=0614"><style>/* THEME TOKENS: 色は役割(bg/fg/bd/sh)＋元の色コードで変数化。ダーク用の値は [data-theme=dark] で上書きする。 */
 :root{--bd-16816a:#16816a;--bd-2d8c91:#2d8c91;--bd-2f897a:#2f897a;--bd-44998b:#44998b;--bd-61aa9b:#61aa9b;--bd-7ea697:#7ea697;--bd-8bbbae:#8bbbae;--bd-a4c8c1:#a4c8c1;--bd-b63e34:#b63e34;--bd-c8d8d2:#c8d8d2;--bd-c9e1dc:#c9e1dc;--bd-cbded9:#cbded9;--bd-cbe5dc:#cbe5dc;--bd-ccd7dd:#ccd7dd;--bd-cfdcd7:#cfdcd7;--bd-cfe0da:#cfe0da;--bd-d0e9dd:#d0e9dd;--bd-d3e6dd:#d3e6dd;--bd-d6e3de:#d6e3de;--bd-d7e5e0:#d7e5e0;--bd-d7e9e2:#d7e9e2;--bd-d8e8e2:#d8e8e2;--bd-d8e8e3:#d8e8e3;--bd-d9e8e2:#d9e8e2;--bd-dbe9e4:#dbe9e4;--bd-dbeae5:#dbeae5;--bd-dce7e2:#dce7e2;--bd-dce8e4:#dce8e4;--bd-dceae5:#dceae5;--bd-deebe5:#deebe5;--bd-dfe7e4:#dfe7e4;--bd-dfebe6:#dfebe6;--bd-e0ebe7:#e0ebe7;--bd-e1efea:#e1efea;--bd-e3ebe8:#e3ebe8;--bd-e3ece8:#e3ece8;--bd-e4ede8:#e4ede8;--bd-e5efeb:#e5efeb;--bd-e6eeeb:#e6eeeb;--bd-e7d7b3:#e7d7b3;--bd-e9eeee:#e9eeee;--bd-ebf0ed:#ebf0ed;--bd-ebf0ee:#ebf0ee;--bd-edf1ef:#edf1ef;--bd-edf1f2:#edf1f2;--bd-eef1f2:#eef1f2;--bd-eef4f3:#eef4f3;--bg-124b42:#124b42;--bg-133d3a:#133d3a;--bg-153e37:#153e37;--bg-16695d:#16695d;--bg-16816a:#16816a;--bg-176d5c:#176d5c;--bg-36a68b:#36a68b;--bg-cce7dd:#cce7dd;--bg-ccebd8:#ccebd8;--bg-d4e9df:#d4e9df;--bg-d4eee5:#d4eee5;--bg-e0f4e8:#e0f4e8;--bg-e2f2ec:#e2f2ec;--bg-e2f3e9:#e2f3e9;--bg-e3f1ec:#e3f1ec;--bg-e3f2ec:#e3f2ec;--bg-e4f2ec:#e4f2ec;--bg-e5eeed:#e5eeed;--bg-e6eaeb:#e6eaeb;--bg-e6eeee:#e6eeee;--bg-e6f3ef:#e6f3ef;--bg-e8f0ee:#e8f0ee;--bg-e8f4ef:#e8f4ef;--bg-eaf1ef:#eaf1ef;--bg-eaf6ef:#eaf6ef;--bg-eaf7f1:#eaf7f1;--bg-edf5f2:#edf5f2;--bg-edf7f4:#edf7f4;--bg-eff5f2:#eff5f2;--bg-eff7f5:#eff7f5;--bg-f0f5f3:#f0f5f3;--bg-f0f7f4:#f0f7f4;--bg-f2f6f5:#f2f6f5;--bg-f2f8f5:#f2f8f5;--bg-f3f6f8:#f3f6f8;--bg-f3f8f5:#f3f8f5;--bg-f4f8f7:#f4f8f7;--bg-f4f9f7:#f4f9f7;--bg-f4faf8:#f4faf8;--bg-f5faf7:#f5faf7;--bg-f5faf8:#f5faf8;--bg-f6f9f8:#f6f9f8;--bg-f6faf8:#f6faf8;--bg-f7f9f9:#f7f9f9;--bg-f7faf9:#f7faf9;--bg-f8faf9:#f8faf9;--bg-f8fbf9:#f8fbf9;--bg-fae9e7:#fae9e7;--bg-fcfdfd:#fcfdfd;--bg-fff:#fff;--bg-fff0d9:#fff0d9;--bg-fff0ef:#fff0ef;--bg-fff3dc:#fff3dc;--bg-fff5df:#fff5df;--bg-fff8f7:#fff8f7;--bg-fff9e9:#fff9e9;--fg-0b6a59:#0b6a59;--fg-0e5149:#0e5149;--fg-0e6053:#0e6053;--fg-124b42:#124b42;--fg-14584d:#14584d;--fg-145e51:#145e51;--fg-14675b:#14675b;--fg-155e50:#155e50;--fg-16695d:#16695d;--fg-167760:#167760;--fg-174e44:#174e44;--fg-17584d:#17584d;--fg-176a59:#176a59;--fg-182e2a:#182e2a;--fg-183a33:#183a33;--fg-184e43:#184e43;--fg-18705b:#18705b;--fg-1b2935:#1b2935;--fg-205b50:#205b50;--fg-205d3d:#205d3d;--fg-21574f:#21574f;--fg-216b4f:#216b4f;--fg-22524b:#22524b;--fg-225d52:#225d52;--fg-243e36:#243e36;--fg-246644:#246644;--fg-275b53:#275b53;--fg-2c5a4f:#2c5a4f;--fg-31564b:#31564b;--fg-3976ae:#3976ae;--fg-3d665d:#3d665d;--fg-426158:#426158;--fg-426b5d:#426b5d;--fg-456c62:#456c62;--fg-476a60:#476a60;--fg-48645d:#48645d;--fg-4c6860:#4c6860;--fg-4c7168:#4c7168;--fg-4e6b69:#4e6b69;--fg-506860:#506860;--fg-52616c:#52616c;--fg-547b72:#547b72;--fg-557067:#557067;--fg-566f78:#566f78;--fg-59666b:#59666b;--fg-598178:#598178;--fg-614e27:#614e27;--fg-62766f:#62766f;--fg-628079:#628079;--fg-647670:#647670;--fg-647c72:#647c72;--fg-657971:#657971;--fg-667681:#667681;--fg-667a73:#667a73;--fg-687781:#687781;--fg-697c76:#697c76;--fg-6b7e76:#6b7e76;--fg-705f3b:#705f3b;--fg-70817a:#70817a;--fg-718179:#718179;--fg-71847d:#71847d;--fg-78858a:#78858a;--fg-788780:#788780;--fg-805b16:#805b16;--fg-82958e:#82958e;--fg-8b5900:#8b5900;--fg-9a6513:#9a6513;--fg-9caea7:#9caea7;--fg-a33329:#a33329;--fg-a33f34:#a33f34;--fg-a34740:#a34740;--fg-ac443b:#ac443b;--fg-b63e34:#b63e34;--fg-b6d7d0:#b6d7d0;--fg-b95550:#b95550;--fg-b9dbd2:#b9dbd2;--fg-bcf2d9:#bcf2d9;--fg-bd3434:#bd3434;--fg-c02f36:#c02f36;--fg-c6e0d9:#c6e0d9;--fg-d6f0e8:#d6f0e8;--fg-ffc5c5:#ffc5c5;--fg-fff:#fff;--sh-092d2530:#092d2530;--sh-113b2d12:#113b2d12;--sh-122b2408:#122b2408;--sh-123e342e:#123e342e;--sh-142c2610:#142c2610;--sh-163d3210:#163d3210;--sh-18384a10:#18384a10;--sh-76a99c:#76a99c;--sh-edf1ee:#edf1ee}
 
 :root{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--fg-1b2935);background:var(--bg-f3f6f8)}*{box-sizing:border-box}body{margin:0}header{background:var(--bg-133d3a);color:var(--fg-fff);padding:20px max(20px,calc((100vw - 1080px)/2))}header h1{margin:0;font-size:24px}header small{color:var(--fg-b9dbd2)}main{max-width:1080px;margin:24px auto;padding:0 16px 50px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{background:var(--bg-fff);border-radius:16px;padding:20px;box-shadow:0 2px 12px var(--sh-18384a10);margin-bottom:16px}.card h2{font-size:17px;margin:0 0 14px}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.row>*{min-width:0}label{font-size:13px;color:var(--fg-52616c);display:block;margin:8px 0 4px}input,select{font:inherit;padding:10px;border:1px solid var(--bd-ccd7dd);border-radius:9px;background:var(--bg-fff);max-width:100%;width:100%}input[type=checkbox]{width:auto}button{font:inherit;border:0;background:var(--bg-16695d);color:var(--fg-fff);border-radius:9px;padding:10px 14px;cursor:pointer}button.secondary{background:var(--bg-e5eeed);color:var(--fg-22524b)}button.danger{background:var(--bg-fff0ef);color:var(--fg-a33329)}button:disabled{opacity:.5}.muted{color:var(--fg-687781);font-size:12px}.hero{background:var(--bg-133d3a);color:var(--fg-fff)}.hero .muted{color:var(--fg-b6d7d0)}.number{font-size:32px;font-weight:750;letter-spacing:-1px}.negative{color:var(--fg-bd3434)}.hero .negative{color:var(--fg-ffc5c5)}.smallnum{font-weight:700;font-size:20px}.stat{background:var(--bg-f4f8f7);padding:12px;border-radius:12px}.form3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.form4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}th,td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--bd-e9eeee)}th{color:var(--fg-687781);background:var(--bg-f7faf9)}td.num{text-align:right;font-variant-numeric:tabular-nums}th.num{text-align:right}.pill{border-radius:100px;background:var(--bg-fff3dc);color:var(--fg-8b5900);font-size:11px;padding:3px 7px}.pill.ok{background:var(--bg-e0f4e8);color:var(--fg-246644)}.warn{background:var(--bg-fff5df);border-radius:10px;padding:12px;color:var(--fg-805b16);font-size:13px}.bar{height:12px;background:var(--bg-e6eeee);border-radius:10px;overflow:hidden}.bar>div{height:100%;background:var(--bg-36a68b)}.monthline{padding:10px 0;border-bottom:1px solid var(--bd-eef1f2)}.monthline button{padding:4px 9px;font-size:12px}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:10px}details{margin-top:12px}summary{cursor:pointer;color:var(--fg-14675b);font-weight:600}.note{font-size:12px;color:var(--fg-667681);line-height:1.7}.toggle{display:flex;gap:8px;align-items:center;font-size:13px}.topnav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.topnav button{background:var(--bg-fff);color:var(--fg-275b53);border:1px solid var(--bd-cbded9)}.topnav button.active{background:var(--bg-16695d);color:var(--fg-fff)}.hidden{display:none!important}@media(max-width:720px){.grid,.form3,.form4{grid-template-columns:1fr}.number{font-size:27px}.card{padding:15px}main{margin-top:16px}}
@@ -486,6 +486,7 @@ header .brand{min-width:0}
 .ledger-summary-cell strong{display:block;color:var(--fg-174e44);font-variant-numeric:tabular-nums;font-size:clamp(13px,3.6vw,18px);overflow-wrap:anywhere}
 .ledger-summary-cell .outflow{color:var(--fg-a34740)}
 .ledger-summary-note{font-size:11px;line-height:1.6;color:var(--fg-657971);margin:14px 4px 0}
+.quick-fix #quickFixApply{width:100%;min-height:50px;border-radius:12px;font-weight:700;margin-top:6px}.quick-fix .note{margin-top:0}
 .audit-ok{margin-top:10px}.audit-ok>summary{cursor:pointer;font-size:13px;color:var(--fg-4c6860);min-height:44px;display:flex;align-items:center}.audit-ok .audit-list{margin-top:6px}
 .ledger-summary-note.warn{color:var(--fg-805b16);background:var(--bg-fff5df);border-radius:9px;padding:9px;margin-top:10px}
 @media(max-width:370px){.ledger-summary-grid{gap:6px}.ledger-summary-cell{padding:13px 5px}}
@@ -618,7 +619,7 @@ body.picker-visible{overflow:hidden;touch-action:none}
 #timeline .ledger-past{margin-bottom:6px;padding:0 0 4px;border-bottom:2px dashed var(--bd-cfdcd7)}
 #timeline .ledger-today-marker{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 10px;background:var(--bg-16816a);color:var(--fg-fff);border-radius:11px;padding:10px 14px;margin:10px 0 0;font-size:14px;scroll-margin-top:12px}
 #timeline .ledger-today-marker small{color:var(--fg-d6f0e8)}#timeline .lt-balance{font-weight:750;font-variant-numeric:tabular-nums}
-/* v0.8.3: 桁そろえ・タップ領域・空の画面・動き */
+/* v0.8.4: 桁そろえ・タップ領域・空の画面・動き */
 html{font-variant-numeric:tabular-nums}
 button{min-height:44px!important;min-width:44px!important}
 .date-picker-days button,.date-picker-days .empty-day{height:44px}
@@ -639,13 +640,13 @@ details>summary,.entry-notes summary{min-height:44px}
 }
 @keyframes ledgerOpen{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 @keyframes flashRing{0%{box-shadow:0 0 0 0 rgba(22,129,106,.65)}100%{box-shadow:0 0 0 16px rgba(22,129,106,0)}}
-/* v0.8.3: 切替・合計欄 */
+/* v0.8.4: 切替・合計欄 */
 .theme-choice.segmented{grid-template-columns:repeat(2,minmax(0,1fr));margin:0 0 12px}
 .segmented button[aria-selected="true"]{background:var(--seg-on-bg);color:var(--seg-on-fg);border-color:var(--seg-on-bg)}
 #salaries .section-subheading{display:none}
 .card-average-detail{line-height:1.6}
 .ledger-summary-cell strong{white-space:nowrap;overflow-wrap:normal}
-@media(max-width:360px){
+@media(max-width:400px){
  .ledger-summary-grid{grid-template-columns:minmax(0,1fr)}
  .ledger-summary-cell{display:flex;justify-content:space-between;align-items:baseline;gap:10px;text-align:left;padding:14px 16px}
  .ledger-summary-cell small{margin:0}
@@ -742,12 +743,13 @@ html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="da
 
 <button type="button" data-goto="settings"><span class="more-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.5" style="fill:var(--ic-dot)"/><circle cx="16" cy="17" r="2.5" style="fill:var(--ic-dot)"/></svg></span><span><b>設定</b><small>基準残高・給料日・カード支払日</small></span><span class="chevron">›</span></button>
 <button type="button" data-goto="data"><span class="more-ico">⇩</span><span><b>データ管理</b><small>JSONバックアップ・復元</small></span><span class="chevron">›</span></button>
-</div><p class="more-footer">PWA Ver.0.8.3 ・ オフライン対応</p>
+</div><p class="more-footer">PWA Ver.0.8.4 ・ オフライン対応</p>
 </section>
 <div id="subviewBar" class="hidden"><button id="backToMore" type="button">‹ その他に戻る</button><strong id="subviewLabel"></strong></div>
 <section id="dashboard"><div class="view-heading"><h2>残高予測</h2><p>これからの口座残高をひと目で確認</p></div>
 <div class="grid"><div class="card hero"><div class="muted">予測期間末の残高</div><div id="future" class="number">—</div><div id="futureDate" class="muted"></div></div><div class="card"><div class="muted">予測期間中の日末最低残高</div><div id="minimum" class="number">—</div><div id="minimumDate" class="muted"></div></div></div>
 <p class="inlinehelp">基本の予測期間は、毎月1〜14日は翌月末まで、15日以降は翌々月末までです。先の月に手入力した予定は予測に反映します。</p>
+<div class="card quick-fix" id="quickFixCard"><div class="sectionhead"><h2>今日の残高を合わせる</h2></div><p id="quickFixInfo" class="note"></p><label for="quickFixBalance">実際の口座残高（円）</label><input id="quickFixBalance" type="text" inputmode="decimal" autocomplete="off" data-money="quickFixBalance" placeholder="いまの残高を入力"><p id="quickFixDiff" class="inlinehelp" role="status"></p><button type="button" id="quickFixApply" disabled>この残高に合わせる</button></div>
 <div class="card graph-card" id="mainGraphCard"><div class="sectionhead"><h2>月末残高の推移</h2><button type="button" id="chartLatest" class="secondary chart-current-btn">今月へ戻る</button></div>
 
 <div class="chart-selected"><div class="chart-reading"><div class="muted" id="chartSelectedMonth">月を選択</div><div class="smallnum" id="chartSelectedBalance" aria-live="polite" aria-atomic="true">—</div><span class="pill" id="chartSelectedType">—</span></div><div class="chart-month-controls"><button type="button" id="chartPrevMonth" class="secondary" aria-label="グラフの前の月">‹</button><button type="button" id="chartNextMonth" class="secondary" aria-label="グラフの次の月">›</button></div></div>
@@ -829,7 +831,7 @@ html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="da
 <label for="jsonPaste">バックアップのJSON全文</label><textarea id="jsonPaste" spellcheck="false" placeholder='{ "baseDate": "2026-11-25", ... }'></textarea>
 <button type="button" id="restorePaste" class="secondary">貼り付けたJSONを確認して復元</button>
 </details></div></div></section>
-<footer class="note">PWA Ver.0.8.3｜端末内保存・銀行連携なし。データは自動同期されません。定期的にJSONバックアップを保存してください。</footer>
+<footer class="note">PWA Ver.0.8.4｜端末内保存・銀行連携なし。データは自動同期されません。定期的にJSONバックアップを保存してください。</footer>
 </main>
 <script>
 "use strict";
@@ -1271,7 +1273,29 @@ function renderInputAudit(r){
  $('auditItems').innerHTML=todo.map(rowHtml).join('')+(done.length?`<details class="audit-ok"><summary>入力済み・確定 ${done.length}件${todo.length?'':'（すべて問題なし）'}</summary><div class="audit-list">${done.map(rowHtml).join('')}</div></details>`:'');
 }
 
-function renderDashboard(){ const auditResult=calc(); renderInputAudit(auditResult); $('dueWarningDashboard').classList.toggle('hidden',!suspiciousDefaultCardDays());let r=auditResult,last=r.months.find(m=>m.month===automaticForecastEndMonth())||r.months.at(-1);$('baselineInfo').textContent='残高の基準：'+state.baseDate+' 時点 '+yen(state.balance)+'（'+(state.baseStatus==='actual'?'照合済みの実績':'確認した見込み')+'）。この日以前の入出金は基準残高に含まれ、翌日以降の入出金だけを加減算します。';
+function todayBalanceInfo(r){const today=dateString(new Date());const d=r.dailyBalances.filter(x=>x.date<=today).at(-1);return {today,balance:d?Number(d.balance):null}}
+function renderQuickFix(r){
+ const {today,balance}=todayBalanceInfo(r);
+ $('quickFixInfo').textContent=balance===null?'基準日（'+state.baseDate+'）が今日より先のため、予測残高はまだありません。入力すると、基準日・残高を今日（'+today.slice(5).replace('-','/')+'）の実際の残高に置き換えます。':'アプリの今日の予測残高：'+yen(balance)+'。実際の口座残高とズレている時は、ここで入力すると基準日が今日（'+today.slice(5).replace('-','/')+'）、基準残高が入力した金額になります。';
+ updateQuickFixDiff(r);
+}
+function updateQuickFixDiff(r=calc()){
+ const v=inputMoney('quickFixBalance'),{balance}=todayBalanceInfo(r),ok=v!==null&&Number.isFinite(v);
+ $('quickFixApply').disabled=!ok;
+ $('quickFixDiff').textContent=!ok?'':balance===null?'':v===balance?'予測と一致しています。':'予測との差：'+signedYen(v-balance)+'（実際 − 予測）';
+}
+function applyQuickFix(){
+ const v=inputMoney('quickFixBalance');if(v===null||!Number.isFinite(v)){alert('実際の口座残高を入力してください');return}
+ const today=dateString(new Date());
+ if(!confirm('基準日を '+today+'、基準残高を '+yen(v)+' に更新します。\nこの日以前の入出金は基準残高に含まれたものとして扱われます。\n（直前の状態は自動で退避され、データ管理から戻せます）'))return;
+ if(!saveSafetyCopy('今日の残高を合わせる'))return;
+ state.baseDate=today;state.balance=v;state.baseStatus='actual';
+ if(!persist())return;
+ $('quickFixBalance').value='';renderAll();showSavedToast('今日の残高を '+yen(v)+' に合わせました');
+}
+$('quickFixBalance').addEventListener('input',()=>updateQuickFixDiff());
+$('quickFixApply').onclick=applyQuickFix;
+function renderDashboard(){ const auditResult=calc(); renderInputAudit(auditResult); renderQuickFix(auditResult); $('dueWarningDashboard').classList.toggle('hidden',!suspiciousDefaultCardDays());let r=auditResult,last=r.months.find(m=>m.month===automaticForecastEndMonth())||r.months.at(-1);$('baselineInfo').textContent='残高の基準：'+state.baseDate+' 時点 '+yen(state.balance)+'（'+(state.baseStatus==='actual'?'照合済みの実績':'確認した見込み')+'）。この日以前の入出金は基準残高に含まれ、翌日以降の入出金だけを加減算します。';
 $('future').textContent=yen(last.balance);$('future').classList.toggle('negative',last.balance<0);$('futureDate').textContent=last.month+'末の予測';
 $('minimum').textContent=yen(r.minimum);$('minimum').classList.toggle('negative',r.minimum<0);$('minimumDate').textContent=r.minimumDate+' 日末（同日入出金を反映）';
 let missingCardCount=r.months.filter(m=>!m.historical).reduce((n,m)=>n+m.missing.length,0),missingSalaryCount=r.missingSalaries.length,alarms=[];
@@ -1324,7 +1348,7 @@ function renderTimeline(r=calc()){
  const signedNet=(net>0?'+':net<0?'−':'')+yen(Math.abs(net));
  $('ledgerSummary').innerHTML=`<div class="ledger-summary-grid"><div class="ledger-summary-cell"><small>入金合計</small><strong>+${yen(inflow)}</strong></div><div class="ledger-summary-cell"><small>出金合計</small><strong class="outflow">−${yen(outflow)}</strong></div><div class="ledger-summary-cell"><small>増減合計</small><strong>${signedNet}</strong></div></div><p class="ledger-summary-note">基準日以降の登録済み予定を全期間で集計しています。未登録の生活費などは含みません。</p>`;
 }
-// ---- v0.8.3: Ver.0.6.13 で欠落していた描画関数を復元 ----
+// ---- v0.8.4: Ver.0.6.13 で欠落していた描画関数を復元 ----
 // 欠落により起動時にReferenceErrorが発生し、以降のボタン登録（JSONバックアップ等）が実行されなかった。
 const signedYen=n=>(n>0?'+':n<0?'−':'±')+yen(Math.abs(n));
 function setMoneyInput(id,value){const el=$(id);el.value=value===null||value===undefined?'':String(value);el.dispatchEvent(new Event('input'))}
@@ -1460,7 +1484,7 @@ function renderSharedTimeline(r=calc()){
  const rows=r.sharedEvents.filter(e=>e.date.slice(0,7)===month);
  $('sharedTimeline').innerHTML=rows.map(e=>`<tr><td>${esc(e.date.slice(5))}</td><td>${esc(e.title)}</td><td class="num">${e.type==='income'?'+':'−'}${yen(e.amount)}</td><td class="num">${e.balance===null||e.balance===undefined?'—':yen(e.balance)}</td></tr>`).join('')||'<tr><td colspan="4">この月の共通口座の入出金はありません。</td></tr>';
 }
-// ---- v0.8.3: 表示テーマ（ライト/ダーク/端末に合わせる） ----
+// ---- v0.8.4: 表示テーマ（ライト/ダーク/端末に合わせる） ----
 const THEME_KEY='mirai-theme';
 function currentThemeChoice(){try{const v=localStorage.getItem(THEME_KEY);return v==='dark'||v==='auto'?v:'light'}catch(_){return 'light'}}
 function applyTheme(choice){
@@ -1472,7 +1496,7 @@ function applyTheme(choice){
 document.querySelectorAll('[data-theme-choice]').forEach(b=>b.addEventListener('click',()=>{try{localStorage.setItem(THEME_KEY,b.dataset.themeChoice)}catch(_){}applyTheme(b.dataset.themeChoice)}));
 if(window.matchMedia)matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(currentThemeChoice()==='auto')applyTheme('auto')});
 applyTheme(currentThemeChoice());
-// ---- v0.8.3: 月別・貯金タブの「給与 / 貯金」切替 ----
+// ---- v0.8.4: 月別・貯金タブの「給与 / 貯金」切替 ----
 const SGROUP_KEY='mirai-salary-group';
 let salaryGroup='salary';
 try{if(localStorage.getItem(SGROUP_KEY)==='saving')salaryGroup='saving'}catch(_){}
@@ -1505,6 +1529,7 @@ function navigate(view,swipeDirection=0){
  if(isSub)$('subviewLabel').textContent={events:'臨時入出金',shared:'共通口座',settings:'設定',data:'データ管理'}[view];
  document.body.classList.toggle('data-mode',view==='data');
  activePage=view;
+ if(view==='cards')applyDefaultCardMonth();
  window.scrollTo(0,0);
  if(view==='dashboard')scheduleChartReveal();else stopChartReveal();
  // A brief horizontal entrance animation, matching Expo Go's swipe feel.
@@ -1819,7 +1844,20 @@ $('saveSalary').onclick=()=>{let m=$('salaryMonth').value,value=$('salaryAmount'
 $('averageWindow').onchange=e=>{state.averageWindow=e.target.value;persist();renderDashboard();renderSalaries()};
 $('salaryRows').onclick=e=>{let edit=e.target.closest('[data-editsalary]'),del=e.target.closest('[data-delsalary]');if(edit){let month=edit.dataset.editsalary,entry=state.salaryEntries[month];$('salaryMonth').value=month;$('salaryAmount').value=entry?entry.amount:'';$('salaryStatus').value=entry?entry.status:'confirmed';syncMonthButtons();document.querySelector('#savingMonth').closest('.card').scrollIntoView({behavior:'smooth',block:'start'});$('salaryAmount').focus()}if(del&&confirm('この月の給与を削除しますか？')){delete state.salaryEntries[del.dataset.delsalary];persist();renderAll()}};
 $('managedCards').addEventListener('change',e=>{const input=e.target.closest('[data-card-average]');if(!input)return;const card=state.cards.find(c=>c.id===input.dataset.cardAverage);if(!card)return;card.averageEnabled=input.checked;if(!persist()){input.checked=!input.checked;return;}renderAll();showSavedToast(card.name+'の平均予測設定を更新しました');});
-$('cardName').addEventListener('change',loadBillEditor);$('cardMonth').addEventListener('change',loadBillEditor);$('oliveAmountMode').addEventListener('change',updateOliveFields);
+function defaultCardMonth(id){
+ const c=state.cards.find(c=>c.id===id),today=dateString(new Date());let m=today.slice(0,7);
+ if(!c)return m;
+ for(let i=0;i<24&&nextJapaneseBankBusinessDay(dayInMonth(m,c.day))<=today;i++)m=monthPlus(m,1);
+ return m;
+}
+// 引落日（土日祝は翌営業日に調整後）を過ぎたカードは、入力欄を翌月分に自動で切り替える。
+function applyDefaultCardMonth(){
+ const id=$('cardName').value;if(!id)return;
+ const m=defaultCardMonth(id);
+ if($('cardMonth').value!==m){$('cardMonth').value=m;$('cardMonth').dispatchEvent(new Event('change',{bubbles:true}))}else loadBillEditor();
+ syncMonthButtons();
+}
+$('cardName').addEventListener('change',applyDefaultCardMonth);$('cardMonth').addEventListener('change',loadBillEditor);$('oliveAmountMode').addEventListener('change',updateOliveFields);
 $('cardAmount').addEventListener('input',updateOliveFields);$('oliveAhamo').addEventListener('input',updateOliveFields);$('oliveWife').addEventListener('input',updateOliveFields);
 $('saveCard').onclick=()=>{
  const amount=$('cardAmount').value,month=$('cardMonth').value,id=$('cardName').value;
@@ -1898,7 +1936,7 @@ $('checkDataIntegrity').onclick=()=>{
  }catch(err){result.textContent='点検エラー：'+err.message+'。データを初期化せず、手元のJSONバックアップを確認してください。'}
 };
 
-// ---- v0.8.3: バックアップの安全性 ----
+// ---- v0.8.4: バックアップの安全性 ----
 const BACKUP_KEY='mirai-last-backup',SAFETY_KEY='mirai-pre-restore-copy';
 function hashText(s){let x=5381;for(let i=0;i<s.length;i++)x=((x<<5)+x+s.charCodeAt(i))|0;return String(x)+':'+s.length}
 function readJsonKey(k){try{return JSON.parse(localStorage.getItem(k))}catch(_){return null}}
@@ -2075,7 +2113,7 @@ function compactEntryHelp(){
 }
 compactEntryHelp();
 
-initMoneyInputs();$('savingMonth').value=monthPlus(currentMonth,-1);$('salaryMonth').value=currentMonth;$('cardMonth').value=currentMonth;$('eventDate').value=dateString(today);renderAll();
+initMoneyInputs();$('savingMonth').value=monthPlus(currentMonth,-1);$('salaryMonth').value=currentMonth;$('cardMonth').value=currentMonth;$('eventDate').value=dateString(today);renderAll();applyDefaultCardMonth();
 
 </script><script>
 if(recoveredFromLocalSnapshot){
