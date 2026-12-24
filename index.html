@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ミライ残高 | PWA 0.8.4</title><meta name="theme-color" content="#124B42"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="ミライ残高"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png?v=0614"><style>/* THEME TOKENS: 色は役割(bg/fg/bd/sh)＋元の色コードで変数化。ダーク用の値は [data-theme=dark] で上書きする。 */
+<title>ミライ残高 | PWA 0.9.0</title><meta name="theme-color" content="#124B42"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="ミライ残高"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png?v=0614"><style>/* THEME TOKENS: 色は役割(bg/fg/bd/sh)＋元の色コードで変数化。ダーク用の値は [data-theme=dark] で上書きする。 */
 :root{--bd-16816a:#16816a;--bd-2d8c91:#2d8c91;--bd-2f897a:#2f897a;--bd-44998b:#44998b;--bd-61aa9b:#61aa9b;--bd-7ea697:#7ea697;--bd-8bbbae:#8bbbae;--bd-a4c8c1:#a4c8c1;--bd-b63e34:#b63e34;--bd-c8d8d2:#c8d8d2;--bd-c9e1dc:#c9e1dc;--bd-cbded9:#cbded9;--bd-cbe5dc:#cbe5dc;--bd-ccd7dd:#ccd7dd;--bd-cfdcd7:#cfdcd7;--bd-cfe0da:#cfe0da;--bd-d0e9dd:#d0e9dd;--bd-d3e6dd:#d3e6dd;--bd-d6e3de:#d6e3de;--bd-d7e5e0:#d7e5e0;--bd-d7e9e2:#d7e9e2;--bd-d8e8e2:#d8e8e2;--bd-d8e8e3:#d8e8e3;--bd-d9e8e2:#d9e8e2;--bd-dbe9e4:#dbe9e4;--bd-dbeae5:#dbeae5;--bd-dce7e2:#dce7e2;--bd-dce8e4:#dce8e4;--bd-dceae5:#dceae5;--bd-deebe5:#deebe5;--bd-dfe7e4:#dfe7e4;--bd-dfebe6:#dfebe6;--bd-e0ebe7:#e0ebe7;--bd-e1efea:#e1efea;--bd-e3ebe8:#e3ebe8;--bd-e3ece8:#e3ece8;--bd-e4ede8:#e4ede8;--bd-e5efeb:#e5efeb;--bd-e6eeeb:#e6eeeb;--bd-e7d7b3:#e7d7b3;--bd-e9eeee:#e9eeee;--bd-ebf0ed:#ebf0ed;--bd-ebf0ee:#ebf0ee;--bd-edf1ef:#edf1ef;--bd-edf1f2:#edf1f2;--bd-eef1f2:#eef1f2;--bd-eef4f3:#eef4f3;--bg-124b42:#124b42;--bg-133d3a:#133d3a;--bg-153e37:#153e37;--bg-16695d:#16695d;--bg-16816a:#16816a;--bg-176d5c:#176d5c;--bg-36a68b:#36a68b;--bg-cce7dd:#cce7dd;--bg-ccebd8:#ccebd8;--bg-d4e9df:#d4e9df;--bg-d4eee5:#d4eee5;--bg-e0f4e8:#e0f4e8;--bg-e2f2ec:#e2f2ec;--bg-e2f3e9:#e2f3e9;--bg-e3f1ec:#e3f1ec;--bg-e3f2ec:#e3f2ec;--bg-e4f2ec:#e4f2ec;--bg-e5eeed:#e5eeed;--bg-e6eaeb:#e6eaeb;--bg-e6eeee:#e6eeee;--bg-e6f3ef:#e6f3ef;--bg-e8f0ee:#e8f0ee;--bg-e8f4ef:#e8f4ef;--bg-eaf1ef:#eaf1ef;--bg-eaf6ef:#eaf6ef;--bg-eaf7f1:#eaf7f1;--bg-edf5f2:#edf5f2;--bg-edf7f4:#edf7f4;--bg-eff5f2:#eff5f2;--bg-eff7f5:#eff7f5;--bg-f0f5f3:#f0f5f3;--bg-f0f7f4:#f0f7f4;--bg-f2f6f5:#f2f6f5;--bg-f2f8f5:#f2f8f5;--bg-f3f6f8:#f3f6f8;--bg-f3f8f5:#f3f8f5;--bg-f4f8f7:#f4f8f7;--bg-f4f9f7:#f4f9f7;--bg-f4faf8:#f4faf8;--bg-f5faf7:#f5faf7;--bg-f5faf8:#f5faf8;--bg-f6f9f8:#f6f9f8;--bg-f6faf8:#f6faf8;--bg-f7f9f9:#f7f9f9;--bg-f7faf9:#f7faf9;--bg-f8faf9:#f8faf9;--bg-f8fbf9:#f8fbf9;--bg-fae9e7:#fae9e7;--bg-fcfdfd:#fcfdfd;--bg-fff:#fff;--bg-fff0d9:#fff0d9;--bg-fff0ef:#fff0ef;--bg-fff3dc:#fff3dc;--bg-fff5df:#fff5df;--bg-fff8f7:#fff8f7;--bg-fff9e9:#fff9e9;--fg-0b6a59:#0b6a59;--fg-0e5149:#0e5149;--fg-0e6053:#0e6053;--fg-124b42:#124b42;--fg-14584d:#14584d;--fg-145e51:#145e51;--fg-14675b:#14675b;--fg-155e50:#155e50;--fg-16695d:#16695d;--fg-167760:#167760;--fg-174e44:#174e44;--fg-17584d:#17584d;--fg-176a59:#176a59;--fg-182e2a:#182e2a;--fg-183a33:#183a33;--fg-184e43:#184e43;--fg-18705b:#18705b;--fg-1b2935:#1b2935;--fg-205b50:#205b50;--fg-205d3d:#205d3d;--fg-21574f:#21574f;--fg-216b4f:#216b4f;--fg-22524b:#22524b;--fg-225d52:#225d52;--fg-243e36:#243e36;--fg-246644:#246644;--fg-275b53:#275b53;--fg-2c5a4f:#2c5a4f;--fg-31564b:#31564b;--fg-3976ae:#3976ae;--fg-3d665d:#3d665d;--fg-426158:#426158;--fg-426b5d:#426b5d;--fg-456c62:#456c62;--fg-476a60:#476a60;--fg-48645d:#48645d;--fg-4c6860:#4c6860;--fg-4c7168:#4c7168;--fg-4e6b69:#4e6b69;--fg-506860:#506860;--fg-52616c:#52616c;--fg-547b72:#547b72;--fg-557067:#557067;--fg-566f78:#566f78;--fg-59666b:#59666b;--fg-598178:#598178;--fg-614e27:#614e27;--fg-62766f:#62766f;--fg-628079:#628079;--fg-647670:#647670;--fg-647c72:#647c72;--fg-657971:#657971;--fg-667681:#667681;--fg-667a73:#667a73;--fg-687781:#687781;--fg-697c76:#697c76;--fg-6b7e76:#6b7e76;--fg-705f3b:#705f3b;--fg-70817a:#70817a;--fg-718179:#718179;--fg-71847d:#71847d;--fg-78858a:#78858a;--fg-788780:#788780;--fg-805b16:#805b16;--fg-82958e:#82958e;--fg-8b5900:#8b5900;--fg-9a6513:#9a6513;--fg-9caea7:#9caea7;--fg-a33329:#a33329;--fg-a33f34:#a33f34;--fg-a34740:#a34740;--fg-ac443b:#ac443b;--fg-b63e34:#b63e34;--fg-b6d7d0:#b6d7d0;--fg-b95550:#b95550;--fg-b9dbd2:#b9dbd2;--fg-bcf2d9:#bcf2d9;--fg-bd3434:#bd3434;--fg-c02f36:#c02f36;--fg-c6e0d9:#c6e0d9;--fg-d6f0e8:#d6f0e8;--fg-ffc5c5:#ffc5c5;--fg-fff:#fff;--sh-092d2530:#092d2530;--sh-113b2d12:#113b2d12;--sh-122b2408:#122b2408;--sh-123e342e:#123e342e;--sh-142c2610:#142c2610;--sh-163d3210:#163d3210;--sh-18384a10:#18384a10;--sh-76a99c:#76a99c;--sh-edf1ee:#edf1ee}
 
 :root{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--fg-1b2935);background:var(--bg-f3f6f8)}*{box-sizing:border-box}body{margin:0}header{background:var(--bg-133d3a);color:var(--fg-fff);padding:20px max(20px,calc((100vw - 1080px)/2))}header h1{margin:0;font-size:24px}header small{color:var(--fg-b9dbd2)}main{max-width:1080px;margin:24px auto;padding:0 16px 50px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{background:var(--bg-fff);border-radius:16px;padding:20px;box-shadow:0 2px 12px var(--sh-18384a10);margin-bottom:16px}.card h2{font-size:17px;margin:0 0 14px}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.row>*{min-width:0}label{font-size:13px;color:var(--fg-52616c);display:block;margin:8px 0 4px}input,select{font:inherit;padding:10px;border:1px solid var(--bd-ccd7dd);border-radius:9px;background:var(--bg-fff);max-width:100%;width:100%}input[type=checkbox]{width:auto}button{font:inherit;border:0;background:var(--bg-16695d);color:var(--fg-fff);border-radius:9px;padding:10px 14px;cursor:pointer}button.secondary{background:var(--bg-e5eeed);color:var(--fg-22524b)}button.danger{background:var(--bg-fff0ef);color:var(--fg-a33329)}button:disabled{opacity:.5}.muted{color:var(--fg-687781);font-size:12px}.hero{background:var(--bg-133d3a);color:var(--fg-fff)}.hero .muted{color:var(--fg-b6d7d0)}.number{font-size:32px;font-weight:750;letter-spacing:-1px}.negative{color:var(--fg-bd3434)}.hero .negative{color:var(--fg-ffc5c5)}.smallnum{font-weight:700;font-size:20px}.stat{background:var(--bg-f4f8f7);padding:12px;border-radius:12px}.form3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.form4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}th,td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--bd-e9eeee)}th{color:var(--fg-687781);background:var(--bg-f7faf9)}td.num{text-align:right;font-variant-numeric:tabular-nums}th.num{text-align:right}.pill{border-radius:100px;background:var(--bg-fff3dc);color:var(--fg-8b5900);font-size:11px;padding:3px 7px}.pill.ok{background:var(--bg-e0f4e8);color:var(--fg-246644)}.warn{background:var(--bg-fff5df);border-radius:10px;padding:12px;color:var(--fg-805b16);font-size:13px}.bar{height:12px;background:var(--bg-e6eeee);border-radius:10px;overflow:hidden}.bar>div{height:100%;background:var(--bg-36a68b)}.monthline{padding:10px 0;border-bottom:1px solid var(--bd-eef1f2)}.monthline button{padding:4px 9px;font-size:12px}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:10px}details{margin-top:12px}summary{cursor:pointer;color:var(--fg-14675b);font-weight:600}.note{font-size:12px;color:var(--fg-667681);line-height:1.7}.toggle{display:flex;gap:8px;align-items:center;font-size:13px}.topnav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.topnav button{background:var(--bg-fff);color:var(--fg-275b53);border:1px solid var(--bd-cbded9)}.topnav button.active{background:var(--bg-16695d);color:var(--fg-fff)}.hidden{display:none!important}@media(max-width:720px){.grid,.form3,.form4{grid-template-columns:1fr}.number{font-size:27px}.card{padding:15px}main{margin-top:16px}}
@@ -486,6 +486,7 @@ header .brand{min-width:0}
 .ledger-summary-cell strong{display:block;color:var(--fg-174e44);font-variant-numeric:tabular-nums;font-size:clamp(13px,3.6vw,18px);overflow-wrap:anywhere}
 .ledger-summary-cell .outflow{color:var(--fg-a34740)}
 .ledger-summary-note{font-size:11px;line-height:1.6;color:var(--fg-657971);margin:14px 4px 0}
+.calc-keys{display:none;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:8px 0 4px}.calc-keys.open{display:grid}.calc-keys button{min-width:0!important;width:auto!important;min-height:44px!important;padding:0!important;font-size:19px;font-weight:700;border-radius:10px;background:var(--bg-eaf1ef);color:var(--fg-31564b);border:1px solid var(--bd-deebe5);box-shadow:none}
 .quick-fix #quickFixApply{width:100%;min-height:50px;border-radius:12px;font-weight:700;margin-top:6px}.quick-fix .note{margin-top:0}
 .audit-ok{margin-top:10px}.audit-ok>summary{cursor:pointer;font-size:13px;color:var(--fg-4c6860);min-height:44px;display:flex;align-items:center}.audit-ok .audit-list{margin-top:6px}
 .ledger-summary-note.warn{color:var(--fg-805b16);background:var(--bg-fff5df);border-radius:9px;padding:9px;margin-top:10px}
@@ -619,7 +620,7 @@ body.picker-visible{overflow:hidden;touch-action:none}
 #timeline .ledger-past{margin-bottom:6px;padding:0 0 4px;border-bottom:2px dashed var(--bd-cfdcd7)}
 #timeline .ledger-today-marker{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 10px;background:var(--bg-16816a);color:var(--fg-fff);border-radius:11px;padding:10px 14px;margin:10px 0 0;font-size:14px;scroll-margin-top:12px}
 #timeline .ledger-today-marker small{color:var(--fg-d6f0e8)}#timeline .lt-balance{font-weight:750;font-variant-numeric:tabular-nums}
-/* v0.8.4: 桁そろえ・タップ領域・空の画面・動き */
+/* v0.9.0: 桁そろえ・タップ領域・空の画面・動き */
 html{font-variant-numeric:tabular-nums}
 button{min-height:44px!important;min-width:44px!important}
 .date-picker-days button,.date-picker-days .empty-day{height:44px}
@@ -640,7 +641,7 @@ details>summary,.entry-notes summary{min-height:44px}
 }
 @keyframes ledgerOpen{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 @keyframes flashRing{0%{box-shadow:0 0 0 0 rgba(22,129,106,.65)}100%{box-shadow:0 0 0 16px rgba(22,129,106,0)}}
-/* v0.8.4: 切替・合計欄 */
+/* v0.9.0: 切替・合計欄 */
 .theme-choice.segmented{grid-template-columns:repeat(2,minmax(0,1fr));margin:0 0 12px}
 .segmented button[aria-selected="true"]{background:var(--seg-on-bg);color:var(--seg-on-fg);border-color:var(--seg-on-bg)}
 #salaries .section-subheading{display:none}
@@ -743,7 +744,7 @@ html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="da
 
 <button type="button" data-goto="settings"><span class="more-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.5" style="fill:var(--ic-dot)"/><circle cx="16" cy="17" r="2.5" style="fill:var(--ic-dot)"/></svg></span><span><b>設定</b><small>基準残高・給料日・カード支払日</small></span><span class="chevron">›</span></button>
 <button type="button" data-goto="data"><span class="more-ico">⇩</span><span><b>データ管理</b><small>JSONバックアップ・復元</small></span><span class="chevron">›</span></button>
-</div><p class="more-footer">PWA Ver.0.8.4 ・ オフライン対応</p>
+</div><p class="more-footer">PWA Ver.0.9.0 ・ オフライン対応</p>
 </section>
 <div id="subviewBar" class="hidden"><button id="backToMore" type="button">‹ その他に戻る</button><strong id="subviewLabel"></strong></div>
 <section id="dashboard"><div class="view-heading"><h2>残高予測</h2><p>これからの口座残高をひと目で確認</p></div>
@@ -831,7 +832,7 @@ html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="da
 <label for="jsonPaste">バックアップのJSON全文</label><textarea id="jsonPaste" spellcheck="false" placeholder='{ "baseDate": "2026-11-25", ... }'></textarea>
 <button type="button" id="restorePaste" class="secondary">貼り付けたJSONを確認して復元</button>
 </details></div></div></section>
-<footer class="note">PWA Ver.0.8.4｜端末内保存・銀行連携なし。データは自動同期されません。定期的にJSONバックアップを保存してください。</footer>
+<footer class="note">PWA Ver.0.9.0｜端末内保存・銀行連携なし。データは自動同期されません。定期的にJSONバックアップを保存してください。</footer>
 </main>
 <script>
 "use strict";
@@ -870,6 +871,27 @@ function initMoneyInputs(){
   };
   input.addEventListener('input',update);input.addEventListener('change',update);
   input.addEventListener('focus',update);
+  // iPhoneの数字キーパッドには＋−×÷が無いため、入力欄の下に計算キーを表示する。
+  const keys=document.createElement('div');keys.className='calc-keys';keys.setAttribute('role','group');keys.setAttribute('aria-label','計算キー');
+  for(const [k,label,name] of [['+','＋','足す'],['-','−','引く'],['*','×','掛ける'],['/','÷','割る'],['(','（','左かっこ'],[')','）','右かっこ'],['bs','⌫','1文字消す'],['=','＝','計算結果にする']]){
+   const b=document.createElement('button');b.type='button';b.dataset.k=k;b.textContent=label;b.setAttribute('aria-label',name);keys.appendChild(b);
+  }
+  input.insertAdjacentElement('afterend',keys);
+  let hideTimer=0,pressing=false;
+  input.addEventListener('focus',()=>{clearTimeout(hideTimer);keys.classList.add('open')});
+  input.addEventListener('blur',()=>{hideTimer=setTimeout(()=>{if(!pressing&&document.activeElement!==input)keys.classList.remove('open')},300)});
+  keys.addEventListener('pointerdown',e=>{pressing=true;if(e.target.closest('button'))e.preventDefault()});
+  const release=()=>setTimeout(()=>{pressing=false},400);
+  keys.addEventListener('pointerup',release);keys.addEventListener('pointercancel',release);
+  keys.addEventListener('click',e=>{
+   const b=e.target.closest('button[data-k]');if(!b)return;
+   clearTimeout(hideTimer);input.focus({preventScroll:true});keys.classList.add('open');
+   const k=b.dataset.k,s=input.selectionStart??input.value.length,en=input.selectionEnd??input.value.length;
+   if(k==='bs'){if(s!==en)input.setRangeText('',s,en,'end');else if(s>0)input.setRangeText('',s-1,s,'end')}
+   else if(k==='='){const n=parseAmount(input.value);if(n===null)return;input.value=String(n);input.setSelectionRange(input.value.length,input.value.length)}
+   else input.setRangeText(k==='*'?'×':k==='/'?'÷':k==='-'?'−':k,s,en,'end');
+   input.dispatchEvent(new Event('input',{bubbles:true}));release();
+  });
   // 最初の表示と編集時のプレビューは値が入ったとき更新
  });
 }
@@ -877,17 +899,26 @@ const isMonth=s=>typeof s==='string'&&/^\d{4}-(0[1-9]|1[0-2])$/.test(s);
 const isDate=s=>typeof s==='string'&&/^\d{4}-(0[1-9]|1[0-2])-([0-2]\d|3[01])$/.test(s)&&!Number.isNaN(Date.parse(s+'T00:00:00'))&&dateString(new Date(s+'T00:00:00'))===s;
 const validAmount=v=>v!==''&&v!==null&&v!==undefined&&Number.isFinite(Number(v))&&Number(v)>=0&&Number.isInteger(Number(v))&&Number(v)<=1e12;
 const validDay=v=>Number.isInteger(Number(v))&&Number(v)>=1&&Number(v)<=31;
-const defaults=()=>({baseDate:dateString(new Date()),balance:0,baseStatus:'estimate',salaryDay:25,horizon:12,averageWindow:'3',salaryEntries:{},savings:{},forecastChecks:{},sharedBalance:null,transferLead:0,cards:[{id:'olive',name:'Olive',day:26,averageEnabled:false},{id:'amex',name:'Amex',day:10,averageEnabled:false},{id:'eneos',name:'ENEOS',day:2,averageEnabled:false},{id:'paypay',name:'PayPay',day:27,averageEnabled:false},{id:'smbc',name:'三井住友',day:26,averageEnabled:false}],bills:{},events:[]});
+// データ形式の版。schemaVersion が無い旧JSON（Ver.0.6系）は 1 とみなす。
+// 2＝Ver.0.8.2で請求に任意項目 movedDate（Olive口座へ移動した日）を追加。旧形式もそのまま読める。
+const SCHEMA_VERSION=2;
+const APP_VERSION='0.9.0';
+const incomingSchema=x=>x&&typeof x==='object'&&Number.isInteger(x.schemaVersion)&&x.schemaVersion>=1?x.schemaVersion:1;
+const FUTURE_SCHEMA_MSG=v=>'このデータは、より新しい版のアプリ（データ形式 v'+v+'）で作成されています。このアプリ（データ形式 v'+SCHEMA_VERSION+'）で保存すると新しい項目が失われるおそれがあるため、アプリを最新版に更新してから操作してください。';
+let futureSchemaLocked=false;
+const defaults=()=>({schemaVersion:SCHEMA_VERSION,baseDate:dateString(new Date()),balance:0,baseStatus:'estimate',salaryDay:25,horizon:12,averageWindow:'3',salaryEntries:{},savings:{},forecastChecks:{},sharedBalance:null,transferLead:0,cards:[{id:'olive',name:'Olive',day:26,averageEnabled:false},{id:'amex',name:'Amex',day:10,averageEnabled:false},{id:'eneos',name:'ENEOS',day:2,averageEnabled:false},{id:'paypay',name:'PayPay',day:27,averageEnabled:false},{id:'smbc',name:'三井住友',day:26,averageEnabled:false}],bills:{},events:[]});
 function monthPlus(month,i){let [y,m]=month.split('-').map(Number);const idx=y*12+(m-1)+i;return `${Math.floor(idx/12)}-${pad(idx%12+1)}`}
 function monthDistance(a,b){const [y,m]=a.split('-').map(Number),[yy,mm]=b.split('-').map(Number);return (yy-y)*12+mm-m}
 function dayInMonth(month,day){let [y,m]=month.split('-').map(Number);return `${month}-${pad(Math.min(Number(day),new Date(y,m,0).getDate()))}`}
 function monthEnd(month){let [y,m]=month.split('-').map(Number);return `${month}-${pad(new Date(y,m,0).getDate())}`}
 // Expo Go Ver.0.5.9.2 と同じ銀行営業日判定を使用。
-// 国民の祝日・休日：内閣府公表の2026・2027年分（振替休日・国民の休日を含む）
+// 国民の祝日・休日：内閣府公表の2026・2027年分（振替休日・国民の休日を含む）。
+// 2028年は法令に基づく暫定データ（春分3/20・秋分9/22は国立天文台の計算値。官報告示は2027年2月ごろ）。
 // https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html
 // 年末年始の銀行休業日：12/31～1/3（銀行法施行令）
 const official = {
   2026: new Set('01-01 01-12 02-11 02-23 03-20 04-29 05-03 05-04 05-05 05-06 07-20 08-11 09-21 09-22 09-23 10-12 11-03 11-23'.split(' ').map(s=>'2026-'+s)),
+  2028: new Set('01-01 01-10 02-11 02-23 03-20 04-29 05-03 05-04 05-05 07-17 08-11 09-18 09-22 10-09 11-03 11-23'.split(' ').map(s=>'2028-'+s)),
   2027: new Set('01-01 01-11 02-11 02-23 03-21 03-22 04-29 05-03 05-04 05-05 07-19 08-11 09-20 09-23 10-11 11-03 11-23'.split(' ').map(s=>'2027-'+s)),
 };
 const iso = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
@@ -911,13 +942,13 @@ function nextJapaneseBankBusinessDay(date) {
   return iso(d);
 }
 
-function migrate(x){let s=defaults();if(x&&typeof x==='object'){s.baseStatus=(x.baseStatus==='estimate'||x.baseStatus==='actual')?x.baseStatus:'actual';for(let prop of ['baseDate','balance','baseStatus','salaryDay','horizon','cards','bills','events','averageWindow','salaryEntries','savings','forecastChecks','sharedBalance'])if(Object.prototype.hasOwnProperty.call(x,prop))s[prop]=x[prop];s.transferLead=0;if(Array.isArray(s.cards)){const olive=s.cards.find(c=>c&&c.id==='olive');if(olive)olive.day=26;for(const c of s.cards)if(typeof c.averageEnabled!=='boolean')c.averageEnabled=false}for(const [key,b] of Object.entries(s.bills||{})){if(key.endsWith('|olive')&&b&&typeof b==='object'&&!b.mode)b.mode=(b.ahamo!==null&&b.ahamo!==undefined)?'total':'personal'}if(!x.salaryEntries&&validAmount(x.salary)&&Number(x.salary)>0){let month=isDate(x.baseDate)?x.baseDate.slice(0,7):currentMonth;s.salaryEntries={[month]:{amount:Number(x.salary),status:'estimated',migrated:true}}}}return s}
+function migrate(x){let s=defaults();s.schemaVersion=SCHEMA_VERSION;if(x&&typeof x==='object'){s.baseStatus=(x.baseStatus==='estimate'||x.baseStatus==='actual')?x.baseStatus:'actual';for(let prop of ['baseDate','balance','baseStatus','salaryDay','horizon','cards','bills','events','averageWindow','salaryEntries','savings','forecastChecks','sharedBalance'])if(Object.prototype.hasOwnProperty.call(x,prop))s[prop]=x[prop];s.transferLead=0;if(Array.isArray(s.cards)){const olive=s.cards.find(c=>c&&c.id==='olive');if(olive)olive.day=26;for(const c of s.cards)if(typeof c.averageEnabled!=='boolean')c.averageEnabled=false}for(const [key,b] of Object.entries(s.bills||{})){if(key.endsWith('|olive')&&b&&typeof b==='object'&&!b.mode)b.mode=(b.ahamo!==null&&b.ahamo!==undefined)?'total':'personal'}if(!x.salaryEntries&&validAmount(x.salary)&&Number(x.salary)>0){let month=isDate(x.baseDate)?x.baseDate.slice(0,7):currentMonth;s.salaryEntries={[month]:{amount:Number(x.salary),status:'estimated',migrated:true}}}}return s}
 function validState(x){return !!(x&&isDate(x.baseDate)&&Number.isFinite(Number(x.balance))&&Math.abs(Number(x.balance))<=1e12&&['estimate','actual'].includes(x.baseStatus)&&validDay(x.salaryDay)&&[3,6,12].includes(Number(x.horizon))&&['3','6','all'].includes(String(x.averageWindow))&&x.savings&&typeof x.savings==='object'&&!Array.isArray(x.savings)&&Object.entries(x.savings).every(([m,e])=>isMonth(m)&&e&&Number.isFinite(Number(e.amount))&&Number.isInteger(Number(e.amount))&&Math.abs(Number(e.amount))<=1e12&&['actual','estimate'].includes(e.status))&&x.forecastChecks&&typeof x.forecastChecks==='object'&&!Array.isArray(x.forecastChecks)&&Object.entries(x.forecastChecks).every(([m,e])=>isMonth(m)&&e&&Number.isSafeInteger(e.amount)&&Math.abs(e.amount)<=1e12&&isDate(e.recordedAt))&&x.salaryEntries&&typeof x.salaryEntries==='object'&&!Array.isArray(x.salaryEntries)&&Object.entries(x.salaryEntries).every(([m,e])=>isMonth(m)&&e&&validAmount(e.amount)&&['confirmed','estimated'].includes(e.status))&&(x.sharedBalance===null||(Number.isInteger(Number(x.sharedBalance))&&Math.abs(Number(x.sharedBalance))<=1e12))&&[0,1,3,7].includes(Number(x.transferLead))&&Array.isArray(x.cards)&&x.cards.every(c=>c&&typeof c.id==='string'&&typeof c.name==='string'&&validDay(c.day))&&x.bills&&typeof x.bills==='object'&&!Array.isArray(x.bills)&&Object.values(x.bills).every(b=>b&&validAmount(b.amount)&&['estimated','confirmed'].includes(b.status)&&(b.ahamo===undefined||b.ahamo===null||validAmount(b.ahamo))&&(b.wifeOnly===undefined||validAmount(b.wifeOnly))&&(!b.mode||['personal','total'].includes(b.mode))&&(b.movedDate===undefined||b.movedDate===null||isDate(b.movedDate)))&&Array.isArray(x.events)&&x.events.every(e=>e&&typeof e.id==='string'&&isDate(e.date)&&typeof e.title==='string'&&validAmount(e.amount)&&['income','expense'].includes(e.type)))}
 // Preserve a single last-known-good snapshot locally for recovery from a damaged main record.
 // This is not an off-device backup; JSON exports remain necessary.
 const RECOVERY_KEY=KEY+'-recovery';
 let recoveredFromLocalSnapshot=false;
-function load(){try{const v2=localStorage.getItem(KEY);if(v2){try{let x=migrate(JSON.parse(v2));if(validState(x))return x;}catch(e){console.warn('保存データ本体を読み込めませんでした',e)}}const recovery=localStorage.getItem(RECOVERY_KEY);
+function load(){try{const v2=localStorage.getItem(KEY);if(v2){try{const raw=JSON.parse(v2);if(incomingSchema(raw)>SCHEMA_VERSION){futureSchemaLocked=true;setTimeout(()=>alert(FUTURE_SCHEMA_MSG(incomingSchema(raw))),400)}let x=migrate(raw);if(validState(x))return x;}catch(e){console.warn('保存データ本体を読み込めませんでした',e)}}const recovery=localStorage.getItem(RECOVERY_KEY);
 if(recovery){try{const previous=migrate(JSON.parse(recovery));if(validState(previous)){recoveredFromLocalSnapshot=true;return previous;}}catch(e){console.warn('予備データも読み込めませんでした',e)}}
 const v62old=localStorage.getItem(V62_KEY);if(v62old){let x=migrate(JSON.parse(v62old));if(validState(x))return x;}const v61old=localStorage.getItem(V61_KEY);if(v61old){let x=migrate(JSON.parse(v61old));if(validState(x))return x;}const v6old=localStorage.getItem(V6_KEY);if(v6old){let x=migrate(JSON.parse(v6old));if(validState(x))return x;}const v5old=localStorage.getItem(V5_KEY);if(v5old){let x=migrate(JSON.parse(v5old));if(validState(x))return x;}const v4old=localStorage.getItem(V4_KEY);if(v4old){let x=migrate(JSON.parse(v4old));if(validState(x))return x;}const v3old=localStorage.getItem(V3_KEY);if(v3old){let x=migrate(JSON.parse(v3old));if(validState(x))return x;}const v2old=localStorage.getItem(V2_KEY);if(v2old){let x=migrate(JSON.parse(v2old));if(validState(x))return x;}const v1=localStorage.getItem(OLD_KEY);if(v1){let x=migrate(JSON.parse(v1));if(validState(x))return x;}}catch(e){console.warn('保存データを読み込めませんでした',e)}return defaults()}
 let state=load();
@@ -925,6 +956,7 @@ let state=load();
 let lastSavedSnapshot=JSON.stringify(state);
 let lastSaveSucceeded=true;
 function persist(){
+ if(futureSchemaLocked){alert(FUTURE_SCHEMA_MSG('?'));return false}
  try{
   const serialized=JSON.stringify(state);
   if(!validState(state))throw Error('入力データの形式が不正です');
@@ -1303,7 +1335,8 @@ if(missingSalaryCount)alarms.push(`平均を計算できない給与月が${miss
 if(!Object.keys(state.salaryEntries).length&&!Object.keys(state.bills).length&&!state.events.length)alarms.push('給与・カードの登録データがありません。旧版に入力していた場合は、旧版のJSONバックアップを「その他」→「データ管理」から復元してください。残高基準日と給与・カードの入力状況を確認してください。');
 if(missingCardCount)alarms.push(`未入力で平均予測も使えないカード請求が${missingCardCount}件あります。未入力は計算上0円としているため、予測残高が高めに表示される可能性があります。`);
 if(r.historicalMonths.some(m=>m.incomplete))alarms.push('過去の推計には未登録の給与・カードが含まれます。実績ではありません。');if(r.unallocated.length)alarms.push('Oliveを請求総額で入力し、ahamo分が未登録の月があります（'+[...new Set(r.unallocated)].slice(-5).join('、')+'）。暫定的に全額を本人負担として計算しています。');if(r.minimum<0)alarms.push('残高がマイナスになる予定があります。');
-if(r.months.some(m=>m.month>=currentMonth&&!isSupportedHolidayYear(m.month.slice(0,4))))alarms.push('2026・2027年以外は祝日表未対応です。土日と年末年始は調整しますが、該当年の祝日による引落日変更は未反映です。');
+if(r.months.some(m=>m.month>=currentMonth&&m.month.startsWith('2028')))alarms.push('2028年の春分・秋分（3/20・9/22）は暫定日です。内閣府の発表（2027年2月ごろ）後にアプリを更新してください。それ以外の2028年の祝日は確定しています。');
+if(r.months.some(m=>m.month>=currentMonth&&!isSupportedHolidayYear(m.month.slice(0,4))))alarms.push('2026〜2028年以外は祝日表未対応です。土日と年末年始は調整しますが、該当年の祝日による引落日変更は未反映です。');
 $('alerts').textContent=alarms.length?alarms.join(' '):'給与の平均と登録済みの請求額を使って計算しています。実際の給与・未登録支出とは異なる場合があります。';
 $('alerts').style.background=alarms.length?'var(--bg-fff5df)':'var(--alerts-ok)';
 renderLineChart(r);renderShared(r);
@@ -1348,7 +1381,7 @@ function renderTimeline(r=calc()){
  const signedNet=(net>0?'+':net<0?'−':'')+yen(Math.abs(net));
  $('ledgerSummary').innerHTML=`<div class="ledger-summary-grid"><div class="ledger-summary-cell"><small>入金合計</small><strong>+${yen(inflow)}</strong></div><div class="ledger-summary-cell"><small>出金合計</small><strong class="outflow">−${yen(outflow)}</strong></div><div class="ledger-summary-cell"><small>増減合計</small><strong>${signedNet}</strong></div></div><p class="ledger-summary-note">基準日以降の登録済み予定を全期間で集計しています。未登録の生活費などは含みません。</p>`;
 }
-// ---- v0.8.4: Ver.0.6.13 で欠落していた描画関数を復元 ----
+// ---- v0.9.0: Ver.0.6.13 で欠落していた描画関数を復元 ----
 // 欠落により起動時にReferenceErrorが発生し、以降のボタン登録（JSONバックアップ等）が実行されなかった。
 const signedYen=n=>(n>0?'+':n<0?'−':'±')+yen(Math.abs(n));
 function setMoneyInput(id,value){const el=$(id);el.value=value===null||value===undefined?'':String(value);el.dispatchEvent(new Event('input'))}
@@ -1484,7 +1517,7 @@ function renderSharedTimeline(r=calc()){
  const rows=r.sharedEvents.filter(e=>e.date.slice(0,7)===month);
  $('sharedTimeline').innerHTML=rows.map(e=>`<tr><td>${esc(e.date.slice(5))}</td><td>${esc(e.title)}</td><td class="num">${e.type==='income'?'+':'−'}${yen(e.amount)}</td><td class="num">${e.balance===null||e.balance===undefined?'—':yen(e.balance)}</td></tr>`).join('')||'<tr><td colspan="4">この月の共通口座の入出金はありません。</td></tr>';
 }
-// ---- v0.8.4: 表示テーマ（ライト/ダーク/端末に合わせる） ----
+// ---- v0.9.0: 表示テーマ（ライト/ダーク/端末に合わせる） ----
 const THEME_KEY='mirai-theme';
 function currentThemeChoice(){try{const v=localStorage.getItem(THEME_KEY);return v==='dark'||v==='auto'?v:'light'}catch(_){return 'light'}}
 function applyTheme(choice){
@@ -1496,7 +1529,7 @@ function applyTheme(choice){
 document.querySelectorAll('[data-theme-choice]').forEach(b=>b.addEventListener('click',()=>{try{localStorage.setItem(THEME_KEY,b.dataset.themeChoice)}catch(_){}applyTheme(b.dataset.themeChoice)}));
 if(window.matchMedia)matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(currentThemeChoice()==='auto')applyTheme('auto')});
 applyTheme(currentThemeChoice());
-// ---- v0.8.4: 月別・貯金タブの「給与 / 貯金」切替 ----
+// ---- v0.9.0: 月別・貯金タブの「給与 / 貯金」切替 ----
 const SGROUP_KEY='mirai-salary-group';
 let salaryGroup='salary';
 try{if(localStorage.getItem(SGROUP_KEY)==='saving')salaryGroup='saving'}catch(_){}
@@ -1871,7 +1904,10 @@ $('cardRows').onclick=e=>{
  const edit=e.target.closest('[data-editbill]'),del=e.target.closest('[data-delbill]');
  if(edit){const [m,id]=edit.dataset.editbill.split('|'),b=state.bills[edit.dataset.editbill];$('cardMonth').value=m;$('cardName').value=id;$('cardAmount').value=id==='olive'&&b.mode==='total'?sharedSplit(b).mine:b.amount;$('cardStatus').value=b.status;$('oliveAmountMode').value=oliveMode(b);$('oliveAhamo').value=b.ahamo===undefined||b.ahamo===null?'':b.ahamo;$('oliveWife').value=b.wifeOnly??0;updateOliveFields();document.querySelector('#cardEntryForm').scrollIntoView({behavior:'smooth',block:'start'});syncMonthButtons()}
  const mv=e.target.closest('[data-moveolive]'),unmv=e.target.closest('[data-unmoveolive]');
- if(mv){const key=mv.dataset.moveolive,b=state.bills[key];if(!b)return;const def=dateString(new Date());const v=prompt('Olive口座へ移動した日を入力してください（YYYY-MM-DD）\n基準日以前の日付なら、基準残高に反映済みとして予測から外れます。',def);if(v===null)return;const d=v.trim();if(!isDate(d)){alert('日付は YYYY-MM-DD 形式で入力してください');return}b.movedDate=d;if(persist()){renderAll();showSavedToast('Olive口座へ移動済みにしました')}return}
+ if(mv){const key=mv.dataset.moveolive,b=state.bills[key];if(!b)return;const def=dateString(new Date());const v=prompt('Olive口座へ移動した日を入力してください（YYYY-MM-DD）\n基準日以前の日付なら、基準残高に反映済みとして予測から外れます。',def);if(v===null)return;const d=v.trim();if(!isDate(d)){alert('日付は YYYY-MM-DD 形式で入力してください');return}
+  const bm=key.split('|')[0],lo=monthPlus(bm,-1)+'-01',hi=monthEnd(monthPlus(bm,1));
+  if(d<lo||d>hi){alert('移動日は '+lo+' 〜 '+hi+' の範囲で入力してください（請求月の前後1か月）');return}
+  b.movedDate=d;if(persist()){renderAll();showSavedToast('Olive口座へ移動済みにしました')}return}
  if(unmv){const b=state.bills[unmv.dataset.unmoveolive];if(!b)return;delete b.movedDate;if(persist()){renderAll();showSavedToast('移動済みを取り消しました')}return}
  if(del&&confirm('この請求額を削除しますか？')){delete state.bills[del.dataset.delbill];persist();renderAll()}
 };
@@ -1936,7 +1972,7 @@ $('checkDataIntegrity').onclick=()=>{
  }catch(err){result.textContent='点検エラー：'+err.message+'。データを初期化せず、手元のJSONバックアップを確認してください。'}
 };
 
-// ---- v0.8.4: バックアップの安全性 ----
+// ---- v0.9.0: バックアップの安全性 ----
 const BACKUP_KEY='mirai-last-backup',SAFETY_KEY='mirai-pre-restore-copy';
 function hashText(s){let x=5381;for(let i=0;i<s.length;i++)x=((x<<5)+x+s.charCodeAt(i))|0;return String(x)+':'+s.length}
 function readJsonKey(k){try{return JSON.parse(localStorage.getItem(k))}catch(_){return null}}
@@ -1979,14 +2015,16 @@ $('export').onclick=()=>{
  let saved;
  try{saved=JSON.parse(lastSavedSnapshot)}catch(e){alert('保存済みデータを確認できません。バックアップを中断しました。');return}
  if(!validState(saved)){alert('保存済みデータの形式に問題があります。バックアップ前に「保存データを点検」をお試しください。');return}
- const blob=new Blob([JSON.stringify(saved,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='mirai_balance_backup_'+dateString(new Date())+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+ const blob=new Blob([JSON.stringify(Object.assign({app:'ミライ残高',appVersion:APP_VERSION,exportedAt:new Date().toISOString()},saved),null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='mirai_balance_backup_'+dateString(new Date())+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
  try{localStorage.setItem(BACKUP_KEY,JSON.stringify({date:dateString(new Date()),hash:hashText(lastSavedSnapshot)}))}catch(_){}
  renderBackupStatus();
 };
 // Safariのホーム画面アプリでも使える、ファイル選択と貼り付けの2経路。
 function restoreJson(raw){
  try{
-  const parsed=JSON.parse(raw),x=migrate(parsed);
+  const parsed=JSON.parse(raw);
+  if(incomingSchema(parsed)>SCHEMA_VERSION)throw Error('このJSONは、より新しい版のアプリ（データ形式 v'+incomingSchema(parsed)+'）で作成されています。アプリを最新版に更新してから復元してください');
+  const x=migrate(parsed);
   if(!validState(x))throw Error('対応していないJSON形式、または項目に不正があります');
   const issues=auditDataReferences(x);
   if(issues.length){alert('復元データに参照の不整合があります。復元は中断しました。\n'+issues.join('\n')+'\n元のJSONを保管したうえで内容を確認してください。');return false;}
